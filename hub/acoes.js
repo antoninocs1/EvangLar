@@ -1,0 +1,337 @@
+// EvangLar — botões no canto da leitura, das mensagens e dos passos do roteiro
+// (ouvir, favoritar, compartilhar, copiar), velocidade da voz, tela sempre acesa,
+// modo TV e registro no histórico. Os dados ficam só neste aparelho (localStorage).
+(() => {
+    const icons = window.EVLAR_ICONS || {};
+    const $ = (id) => document.getElementById(id);
+    const store = {
+        get(k, def) { try { const v = localStorage.getItem("evlar." + k); return v === null ? def : JSON.parse(v); } catch { return def; } },
+        set(k, v) { try { localStorage.setItem("evlar." + k, JSON.stringify(v)); } catch { /* sem armazenamento */ } },
+    };
+    const avisa = (nome) => document.dispatchEvent(new CustomEvent(nome));
+    const limpa = (t) => (t || "").replace(/\s+/g, " ").trim();
+    const corta = (t, n = 160) => { t = limpa(t); return t.length > n ? t.slice(0, n).replace(/\s+\S*$/, "") + "…" : t; };
+    const diaLocal = (d = new Date()) =>
+        `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    const enderecoApp = () => location.href.split("#")[0].split("?")[0];
+
+    // ---------- aviso rápido (rodapé) ----------
+    let tAviso = 0;
+    function aviso(msg) {
+        let t = $("aviso-rapido");
+        if (!t) {
+            t = document.createElement("div");
+            t.id = "aviso-rapido"; t.className = "aviso-rapido"; t.setAttribute("role", "status");
+            document.body.appendChild(t);
+        }
+        t.textContent = msg;
+        t.classList.add("visivel");
+        clearTimeout(tAviso);
+        tAviso = setTimeout(() => t.classList.remove("visivel"), 3200);
+    }
+
+    // ---------- textos da leitura e das mensagens ----------
+    const elementosLeitura = () => [...$("leitura").querySelectorAll("h2, p")].filter((el) => !el.closest(".autores, .notas"));
+    function textoDe(el) {
+        const c = el.cloneNode(true);
+        c.querySelectorAll("sup.chamada").forEach((s) => s.remove());
+        return limpa(c.textContent);
+    }
+    const textoLeitura = () => elementosLeitura().map(textoDe).filter(Boolean).join("\n\n");
+    const q = (box, sel) => limpa(box.querySelector(sel)?.textContent);
+    function textoMensagem(box) {
+        const num = q(box, ".msg-num");
+        return `${q(box, ".msg-texto")}\n\n— ${q(box, ".msg-livro")}${num ? ` (${num})` : ""}, ${q(box, ".msg-autor")}`;
+    }
+    function linkLeitura() {
+        const a = window.EVLAR_LEITURA?.atual?.();
+        return a ? `${enderecoApp()}#${a.id}${a.bloco ? "." + a.bloco : ""}` : enderecoApp();
+    }
+
+    // ---------- favoritos ----------
+    const favoritos = () => store.get("favoritos", []);
+    function favLeitura() {
+        const a = window.EVLAR_LEITURA?.atual?.();
+        if (!a) return null;
+        const p = elementosLeitura().find((el) => el.tagName === "P" && !el.matches(".capitulo, .titulo-cap, .meta, .assinatura"));
+        return {
+            k: `L:${a.id}.${a.bloco}`, tipo: "leitura", id: a.id, bloco: a.bloco,
+            titulo: a.titulo, sub: a.capitulo + (a.autor ? ` · ${a.autor}` : ""), trecho: p ? corta(textoDe(p)) : "",
+        };
+    }
+    function favMensagem(livro) {
+        const m = window.EVLAR_MSG?.atual?.(livro);
+        if (!m) return null;
+        return { k: `M:${livro}:${m.i}`, tipo: "msg", livro, i: m.i, titulo: `${m.livro} — Mensagem ${m.n}`, sub: m.autor, trecho: corta(m.t) };
+    }
+    function alternaFav(item) {
+        if (!item) return;
+        const lista = favoritos();
+        const j = lista.findIndex((f) => f.k === item.k);
+        if (j >= 0) { lista.splice(j, 1); aviso("Retirado dos favoritos."); }
+        else { lista.unshift({ ...item, quando: new Date().toISOString() }); aviso("Guardado nos favoritos (veja em Meu Evangelho)."); }
+        store.set("favoritos", lista);
+        avisa("evlar:favoritos");
+    }
+    function removeFav(k) { store.set("favoritos", favoritos().filter((f) => f.k !== k)); avisa("evlar:favoritos"); }
+
+    // ---------- histórico ----------
+    const historico = () => store.get("historico", []);
+    function registrar(duracao) {
+        const a = window.EVLAR_LEITURA?.atual?.();
+        const mensagens = ["minutos", "vidafeliz"].map((id) => window.EVLAR_MSG?.atual?.(id)).filter(Boolean)
+            .map((m) => ({ livro: m.id, i: m.i, titulo: `${m.livro} — Mensagem ${m.n}` }));
+        const agora = new Date();
+        const entrada = {
+            quando: agora.toISOString(), dia: diaLocal(agora),
+            leitura: a ? { id: a.id, bloco: a.bloco, titulo: a.titulo, capitulo: a.capitulo, autor: a.autor } : null,
+            mensagens, duracao: duracao || null,
+        };
+        const hist = historico();
+        const j = hist.findIndex((h) => h.dia === entrada.dia);     // um registro por dia
+        if (j >= 0) { if (!entrada.duracao) entrada.duracao = hist[j].duracao; hist[j] = entrada; }
+        else hist.unshift(entrada);
+        hist.sort((x, y) => y.quando.localeCompare(x.quando));
+        store.set("historico", hist);
+        avisa("evlar:historico");
+        aviso(j >= 0 ? "Registro de hoje atualizado no histórico." : "Registrado no histórico. Que a paz permaneça neste lar!");
+    }
+    function removeHist(quando) { store.set("historico", historico().filter((h) => h.quando !== quando)); avisa("evlar:historico"); }
+    function limpaHist() { store.set("historico", []); avisa("evlar:historico"); }
+
+    // ---------- copiar e compartilhar ----------
+    async function copiaTexto(texto) {
+        try { await navigator.clipboard.writeText(texto); return true; } catch { /* tenta o modo antigo */ }
+        const ta = document.createElement("textarea");
+        ta.value = texto; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.select();
+        let ok = false;
+        try { ok = document.execCommand("copy"); } catch { ok = false; }
+        ta.remove();
+        return ok;
+    }
+    async function compartilhar(alvo) {
+        const texto = `${alvo.texto()}\n\nLeia no EvangLar: ${alvo.link()}`;
+        if (navigator.share) {
+            try { await navigator.share({ title: alvo.titulo(), text: texto }); return; }
+            catch (e) { if (e && e.name === "AbortError") return; }
+        }
+        aviso(await copiaTexto(texto) ? "Texto e link copiados: é só colar no WhatsApp ou onde quiser." : "Não foi possível compartilhar neste navegador.");
+    }
+
+    // ---------- ouvir (leitura em voz alta, com a voz do aparelho) ----------
+    const temVoz = "speechSynthesis" in window && "SpeechSynthesisUtterance" in window;
+    const VELOC = [0.8, 1, 1.2, 1.5];
+    let veloc = store.get("voz", 1);
+    if (!VELOC.includes(veloc)) veloc = 1;
+    let sessao = null;   // { bt, caixa, itens: [{ el, texto }], idx, u }
+
+    const vozPt = () => {
+        const vs = speechSynthesis.getVoices();
+        return vs.find((v) => /^pt[-_]BR$/i.test(v.lang)) || vs.find((v) => /^pt/i.test(v.lang)) || null;
+    };
+    if (temVoz) speechSynthesis.getVoices();   // começa a carregar as vozes
+
+    // Frases curtas: alguns navegadores param de falar no meio de textos longos.
+    function junta(partes, max) {
+        const out = []; let cur = "";
+        partes.forEach((p) => { if (cur && (cur + p).length > max) { out.push(cur.trim()); cur = ""; } cur += p; });
+        if (cur.trim()) out.push(cur.trim());
+        return out;
+    }
+    const pedacos = (t) => junta(t.match(/[^.!?;:…]+[.!?;:…]*["”»)]*\s*/g) || [t], 220)
+        .flatMap((p) => (p.length > 300 ? junta(p.match(/[^,]+,?\s*/g) || [p], 220) : [p]));
+
+    function marca(el) {
+        document.querySelectorAll(".lendo").forEach((e) => e.classList.remove("lendo"));
+        if (!el) return;
+        el.classList.add("lendo");
+        const r = el.getBoundingClientRect();
+        if (r.top < 70 || r.bottom > innerHeight - 20) el.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+    function estadoOuvir(bt, st) {
+        bt.dataset.estado = st;
+        bt.innerHTML = icons[st === "falando" ? "pause" : "play"] || "";
+        const t = st === "falando" ? "Pausar a leitura em voz alta" : st === "pausado" ? "Continuar a leitura em voz alta" : "Ouvir (ler em voz alta)";
+        bt.title = t; bt.setAttribute("aria-label", t);
+        bt.classList.toggle("on", st !== "parado");
+    }
+    function parar() {
+        if (!sessao) return;
+        const s = sessao; sessao = null; s.u = null;
+        speechSynthesis.cancel();
+        marca(null);
+        estadoOuvir(s.bt, "parado");
+    }
+    function fala() {
+        const s = sessao;
+        if (!s) return;
+        if (s.idx >= s.itens.length) { parar(); return; }
+        const it = s.itens[s.idx];
+        marca(it.el);
+        const u = new SpeechSynthesisUtterance(it.texto);
+        u.lang = "pt-BR"; u.rate = veloc;
+        const v = vozPt(); if (v) u.voice = v;
+        const segue = () => { if (sessao === s && s.u === u) { s.idx++; fala(); } };
+        u.onend = segue; u.onerror = segue;
+        s.u = u;
+        speechSynthesis.speak(u);
+    }
+    function ouvir(bt, alvo) {
+        if (sessao && sessao.bt === bt) {
+            if (bt.dataset.estado === "falando") { sessao.u = null; speechSynthesis.cancel(); estadoOuvir(bt, "pausado"); }
+            else { estadoOuvir(bt, "falando"); fala(); }
+            return;
+        }
+        parar();
+        const itens = alvo.falas().flatMap((f) => (f.texto ? pedacos(f.texto).map((texto) => ({ el: f.el, texto })) : []));
+        if (!itens.length) return;
+        speechSynthesis.cancel();
+        sessao = { bt, caixa: alvo.caixa, itens, idx: 0, u: null };
+        estadoOuvir(bt, "falando");
+        fala();
+    }
+    const paraSeFor = (caixa) => { if (sessao && sessao.caixa === caixa) parar(); };
+
+    const btnVoz = $("btnVoz");
+    const mostraVeloc = () => { btnVoz.textContent = `Voz ${String(veloc).replace(".", ",")}×`; };
+    if (btnVoz) {
+        if (!temVoz) btnVoz.hidden = true;
+        mostraVeloc();
+        btnVoz.addEventListener("click", () => {
+            veloc = VELOC[(VELOC.indexOf(veloc) + 1) % VELOC.length];
+            store.set("voz", veloc); mostraVeloc();
+            aviso(`Velocidade da voz: ${String(veloc).replace(".", ",")}×`);
+        });
+    }
+
+    // ---------- alvos dos botões ----------
+    const ALVOS = {
+        leitura: () => ({
+            caixa: $("leitura"),
+            falas: () => elementosLeitura().map((el) => ({ el, texto: textoDe(el) })),
+            texto: textoLeitura, link: linkLeitura, fav: favLeitura, titulo: () => "Leitura do Evangelho",
+        }),
+        mensagem: (bt) => {
+            const box = bt.closest(".mensagem");
+            return {
+                caixa: box,
+                falas: () => [{ el: null, texto: `${q(box, ".msg-livro")}. ${q(box, ".msg-num")}.` }, { el: box.querySelector(".msg-texto"), texto: q(box, ".msg-texto") }],
+                texto: () => textoMensagem(box), link: enderecoApp, fav: () => favMensagem(box.dataset.livro), titulo: () => q(box, ".msg-livro"),
+            };
+        },
+        passo: (bt) => {
+            const p = bt.closest(".passo");
+            return {
+                caixa: p,
+                falas: () => [...p.querySelectorAll("h2, p, li")].filter((el) => !el.closest(".nao-ler, details:not([open])")).map((el) => ({ el, texto: limpa(el.textContent) })),
+            };
+        },
+    };
+
+    function atualizaEstrela(bt) {
+        const item = ALVOS[bt.closest("[data-acoes]").dataset.acoes](bt).fav?.();
+        const on = !!item && favoritos().some((f) => f.k === item.k);
+        bt.classList.toggle("on", on);
+        bt.setAttribute("aria-pressed", String(on));
+        bt.title = on ? "Tirar dos favoritos" : "Guardar nos favoritos";
+        bt.setAttribute("aria-label", bt.title);
+    }
+    const atualizaEstrelas = () => document.querySelectorAll(".acao-favorito").forEach(atualizaEstrela);
+
+    const ACAO = {
+        ouvir: (bt, alvo) => ouvir(bt, alvo),
+        favorito: (bt, alvo) => alternaFav(alvo.fav()),
+        compartilhar: (bt, alvo) => compartilhar(alvo),
+        copiar: async (bt, alvo) => {
+            const ok = await copiaTexto(alvo.texto());
+            bt.innerHTML = icons[ok ? "check" : "copy"] || "";
+            bt.classList.toggle("on", ok);
+            aviso(ok ? "Texto copiado." : "Não foi possível copiar.");
+            clearTimeout(bt._t);
+            bt._t = setTimeout(() => { bt.innerHTML = icons.copy || ""; bt.classList.remove("on"); }, 1800);
+        },
+    };
+    const ROTULO = { compartilhar: ["share", "Compartilhar"], copiar: ["copy", "Copiar o texto"], favorito: ["star", "Guardar nos favoritos"] };
+
+    document.querySelectorAll("[data-acoes]").forEach((cont) => {
+        const tipo = cont.dataset.acoes;
+        (cont.dataset.botoes || "ouvir favorito compartilhar copiar").split(" ")
+            .filter((nome) => ACAO[nome] && (nome !== "ouvir" || temVoz))
+            .forEach((nome) => {
+                const bt = document.createElement("button");
+                bt.type = "button";
+                bt.className = `acao acao-${nome}`;
+                if (nome === "ouvir") estadoOuvir(bt, "parado");
+                else { bt.innerHTML = icons[ROTULO[nome][0]] || ""; bt.title = ROTULO[nome][1]; bt.setAttribute("aria-label", ROTULO[nome][1]); }
+                bt.addEventListener("click", () => ACAO[nome](bt, ALVOS[tipo](bt)));
+                cont.appendChild(bt);
+            });
+    });
+    atualizaEstrelas();
+
+    document.addEventListener("evlar:leitura", () => { paraSeFor($("leitura")); atualizaEstrelas(); });
+    document.addEventListener("evlar:mensagem", (e) => { paraSeFor($("msg-" + e.detail.id)); atualizaEstrelas(); });
+    document.addEventListener("evlar:favoritos", atualizaEstrelas);
+    window.addEventListener("pagehide", () => temVoz && speechSynthesis.cancel());
+
+    // ---------- tela sempre acesa (Wake Lock) ----------
+    const optTela = $("optTelaAcesa");
+    let trava = null;
+    async function pedeTrava() {
+        if (!("wakeLock" in navigator) || !optTela?.checked || document.hidden || trava) return;
+        try {
+            trava = await navigator.wakeLock.request("screen");
+            trava.addEventListener("release", () => { trava = null; });
+        } catch { trava = null; }
+    }
+    if (optTela) {
+        if (!("wakeLock" in navigator)) optTela.closest("label").hidden = true;
+        optTela.checked = store.get("telaAcesa", true);
+        optTela.addEventListener("change", () => {
+            store.set("telaAcesa", optTela.checked);
+            if (optTela.checked) pedeTrava(); else { trava?.release().catch(() => {}); trava = null; }
+        });
+        document.addEventListener("visibilitychange", () => { if (!document.hidden) pedeTrava(); });
+        pedeTrava();
+        // alguns navegadores só liberam depois de um toque na página
+        document.addEventListener("pointerdown", pedeTrava, { passive: true });
+    }
+
+    // ---------- modo TV ----------
+    const sairTV = $("sairTV");
+    function modoTV(on) {
+        on = typeof on === "boolean" ? on : !document.body.classList.contains("modo-tv");
+        document.body.classList.toggle("modo-tv", on);
+        sairTV.hidden = !on;
+        try {
+            if (on) document.documentElement.requestFullscreen?.().catch(() => {});
+            else if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {});
+        } catch { /* sem tela cheia */ }
+        if (on) {
+            if ($("page-leitura").hidden) { history.pushState(null, "", enderecoApp()); dispatchEvent(new PopStateEvent("popstate")); }
+            setTimeout(() => $("leitura").scrollIntoView({ block: "start" }), 50);
+        }
+    }
+    $("btnTV")?.addEventListener("click", () => modoTV(true));
+    sairTV?.addEventListener("click", () => modoTV(false));
+    document.addEventListener("fullscreenchange", () => {
+        if (!document.fullscreenElement && document.body.classList.contains("modo-tv")) modoTV(false);
+    });
+
+    // ---------- registrar ----------
+    $("btnRegistrar")?.addEventListener("click", () => registrar());
+
+    // ---------- atalhos ----------
+    document.addEventListener("keydown", (e) => {
+        if (e.ctrlKey || e.metaKey || e.altKey) return;
+        const tag = (e.target.tagName || "").toLowerCase();
+        if (tag === "select" || tag === "input" || tag === "textarea") return;
+        if ($("page-leitura").hidden) return;
+        if (e.key === "t" || e.key === "T") modoTV();
+        else if (e.key === "Escape" && document.body.classList.contains("modo-tv")) modoTV(false);
+        else if (e.key === "o" || e.key === "O") document.querySelector('[data-acoes="leitura"] .acao-ouvir')?.click();
+    });
+
+    window.EVLAR_ACOES = { store, aviso, diaLocal, enderecoApp, favoritos, removeFav, historico, registrar, removeHist, limpaHist, parar, copiaTexto };
+})();

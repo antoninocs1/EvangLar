@@ -11,6 +11,7 @@
     };
 
     const quadros = {};
+    const atuais = {};
     Object.entries({ minutos: "msg-minutos", vidafeliz: "msg-vidafeliz" }).forEach(([id, elId]) => {
         const el = document.getElementById(elId);
         const livro = M[id];
@@ -24,12 +25,14 @@
                 do { i = sorteia(lista.length); } while (lista.length > 1 && i === anterior);
             }
             anterior = i;
+            atuais[id] = i;
             const m = lista[i];
             el.querySelector(".msg-num").textContent = m.n ? `Mensagem ${m.n}` : "";
             el.querySelector(".msg-texto").textContent = m.t;
             el.classList.remove("troca");
             void el.offsetWidth; // reinicia a animação
             el.classList.add("troca");
+            document.dispatchEvent(new CustomEvent("evlar:mensagem", { detail: { id } }));
         };
 
         el.querySelector(".msg-nova").addEventListener("click", () => mostrar());
@@ -38,7 +41,15 @@
     });
 
     // usado pela busca (hub/busca.js)
-    window.EVLAR_MSG = { mostrar(id, i) { if (quadros[id]) quadros[id](i); } };
+    window.EVLAR_MSG = {
+        mostrar(id, i) { if (quadros[id]) quadros[id](i); },
+        atual(id) {
+            const livro = M[id], i = atuais[id];
+            if (!livro || !Number.isInteger(i)) return null;
+            const m = livro.mensagens[i];
+            return { id, i, n: m.n, t: m.t, livro: livro.titulo, autor: livro.autor };
+        },
+    };
 
     document.addEventListener("keydown", (e) => {
         if (e.ctrlKey || e.metaKey || e.altKey) return;

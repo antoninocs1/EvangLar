@@ -80,7 +80,7 @@
     const total = elegiveis().length;
     const lidos = new Set(store.get('lidos', []));
     const feitos = elegiveis().filter((s) => lidos.has(s.id)).length;
-    $('infoHist').textContent = `${total} subtemas no sorteio · ${feitos} já lidos neste ciclo.`;
+    $('infoHist').textContent = `${total} subtemas em Nova Leitura · ${feitos} já lidos neste ciclo.`;
   }
 
   // ---------- montagem do texto ----------
@@ -193,6 +193,20 @@
 
     sincronizaSelects();
     atualizaInfo();
+    document.dispatchEvent(new CustomEvent('evlar:leitura'));
+  }
+
+  // Leitura que está na tela (usada pelos botões do canto, histórico e roteiro).
+  function atual() {
+    if (!estado.secao) return null;
+    const { cap, sec } = estado.secao;
+    const b = sec.blocos[estado.bloco];
+    return {
+      id: estado.secao.id, bloco: estado.bloco,
+      titulo: sec.titulo.replace(/⟨\d+⟩/g, '').trim(),
+      capitulo: cap.num ? `${cap.rotulo} – ${cap.titulo}` : cap.rotulo,
+      autor: sec.blocos.length > 1 && b.autor ? b.autor : '',
+    };
   }
 
   function mudaBloco(d) {
@@ -249,7 +263,7 @@
   });
   $('btnAbrir').addEventListener('click', folhear);
   // usado pela busca (hub/busca.js)
-  window.EVLAR_LEITURA = { secoes: SECOES, abrir(id, bloco) { const s = porId[id]; if (s) { mostrar(s, bloco || 0); folhear(); } } };
+  window.EVLAR_LEITURA = { secoes: SECOES, atual, abrir(id, bloco) { const s = porId[id]; if (s) { mostrar(s, bloco || 0); folhear(); } } };
   $('btnAnt').addEventListener('click', () => mudaBloco(-1));
   $('btnProx').addEventListener('click', () => mudaBloco(1));
   $('btnLimpar').addEventListener('click', () => { store.set('lidos', []); store.set('precesLidas', []); atualizaInfo(); });

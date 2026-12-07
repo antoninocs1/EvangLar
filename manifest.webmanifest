@@ -1,7 +1,7 @@
 {
   "name": "EvangLar - Evangelho no Lar",
   "short_name": "EvangLar",
-  "description": "Sorteia uma leitura de O Evangelho Segundo o Espiritismo, com mensagens de Minutos de Sabedoria e Vida Feliz, e ensina como fazer o Evangelho no Lar.",
+  "description": "Uma nova leitura de O Evangelho Segundo o Espiritismo, com mensagens de Minutos de Sabedoria e Vida Feliz, e ensina como fazer o Evangelho no Lar.",
   "lang": "pt-BR",
   "start_url": "./",
   "scope": "./",

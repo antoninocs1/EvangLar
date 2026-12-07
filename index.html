@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#f6f1e7">
-    <meta name="description" content="EvangLar - Evangelho no Lar: sorteia uma leitura de O Evangelho Segundo o Espiritismo, com mensagens de Minutos de Sabedoria e Vida Feliz.">
+    <meta name="description" content="EvangLar - Evangelho no Lar: uma nova leitura de O Evangelho Segundo o Espiritismo, com mensagens de Minutos de Sabedoria e Vida Feliz.">
     <title>Evangelho no Lar</title>
     <link rel="icon" type="image/svg+xml" href="assets/evanglar.svg">
     <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
@@ -23,7 +23,7 @@
             document.documentElement.setAttribute("data-theme", tema);
         })();
     </script>
-    <link rel="stylesheet" href="hub/hub.css?v=1.002">
+    <link rel="stylesheet" href="hub/hub.css?v=1.003">
 </head>
 <body>
     <div class="app">
@@ -49,6 +49,14 @@
                 <a class="menu-link" href="#como-fazer" data-page="como-fazer">
                     <span class="menu-icon" data-icon="casaLuz"></span>
                     <span class="menu-title">Como fazer<small>o Evangelho no Lar</small></span>
+                </a>
+                <a class="menu-link" href="#roteiro" data-page="roteiro">
+                    <span class="menu-icon" data-icon="roteiro"></span>
+                    <span class="menu-title">Roteiro<small>passo a passo</small></span>
+                </a>
+                <a class="menu-link" href="#meu" data-page="meu">
+                    <span class="menu-icon" data-icon="heart"></span>
+                    <span class="menu-title">Meu Evangelho<small>favoritos, histórico, lembrete</small></span>
                 </a>
                 <a class="menu-link" href="#sobre" data-page="sobre">
                     <span class="menu-icon" data-icon="info"></span>
@@ -140,7 +148,13 @@
                     <p class="ticker" aria-hidden="true"><span id="ticker-text"></span></p>
                 </header>
 
-                <section class="painel" aria-label="Sorteio">
+                <p class="faixa-lembrete" id="avisoLembrete" hidden>
+                    <span data-icon="bell"></span>
+                    <span id="avisoLembreteTexto"></span>
+                    <button type="button" id="avisoLembreteIr">Seguir o roteiro</button>
+                </p>
+
+                <section class="painel" aria-label="Nova leitura">
                     <div class="botoes">
                         <button id="btnSortear" class="principal" title="Atalho: S">↻ Nova Leitura</button>
                         <button id="btnPrece" title="Atalho: P">↻ Prece Espírita</button>
@@ -156,8 +170,9 @@
                             <label><input type="checkbox" id="optKardec" checked> Passagens do Evangelho e comentários de Allan Kardec</label>
                             <label><input type="checkbox" id="optInstr" checked> Instruções dos Espíritos</label>
                             <label><input type="checkbox" id="optIntro"> Prefácio e Introdução</label>
-                            <label><input type="checkbox" id="optPreces"> Coletânea de Preces (cap. XXVIII) no sorteio principal</label>
+                            <label><input type="checkbox" id="optPreces"> Coletânea de Preces (cap. XXVIII) em Nova Leitura</label>
                             <label><input type="checkbox" id="optRepetir" checked> Não repetir até ler todos os subtemas</label>
+                            <label><input type="checkbox" id="optTelaAcesa" checked> Manter a tela acesa enquanto o EvangLar estiver aberto</label>
                         </div>
                         <div class="manual">
                             <select id="selCap" aria-label="Capítulo"></select>
@@ -170,9 +185,12 @@
                     <section class="resultados" id="resultados" aria-live="polite" hidden></section>
                 </section>
 
-                <article id="leitura" class="leitura vazia" aria-live="polite">
-                    <p class="convite">Faça a prece inicial e, quando estiverem prontos, toque em <strong>↻ Nova Leitura</strong>.</p>
-                </article>
+                <div class="caixa-leitura">
+                    <article id="leitura" class="leitura vazia" aria-live="polite">
+                        <p class="convite">Faça a prece inicial e, quando estiverem prontos, toque em <strong>↻ Nova Leitura</strong>.</p>
+                    </article>
+                    <div class="acoes" data-acoes="leitura" aria-label="Ações da leitura"></div>
+                </div>
 
                 <nav id="navAutores" class="nav-autores" hidden>
                     <button id="btnAnt" aria-label="Mensagem anterior">← Anterior</button>
@@ -184,10 +202,13 @@
                     <button id="btnMenor" title="Diminuir letra">A−</button>
                     <button id="btnMaior" title="Aumentar letra">A+</button>
                     <button id="btnTela" title="Tela cheia (atalho: F)">Tela cheia</button>
+                    <button id="btnTV" title="Letras grandes e fundo escuro, para mostrar na TV (atalho: T)"><span data-icon="tv"></span> Modo TV</button>
+                    <button id="btnVoz" title="Velocidade da leitura em voz alta">Voz 1×</button>
+                    <button id="btnRegistrar" title="Guardar no histórico que fizemos o Evangelho hoje, com esta leitura e as mensagens"><span data-icon="check"></span> Registrar</button>
                 </div>
 
                 <section class="mensagens" id="mensagens" aria-label="Mensagens para refletir">
-                    <article class="mensagem" id="msg-minutos" aria-live="polite">
+                    <article class="mensagem" id="msg-minutos" data-livro="minutos" aria-live="polite">
                         <header class="msg-topo">
                             <span class="msg-icone" data-icon="sparkles"></span>
                             <div>
@@ -195,12 +216,13 @@
                                 <p class="msg-autor">C. Torres Pastorino</p>
                             </div>
                             <span class="msg-num"></span>
+                            <div class="acoes" data-acoes="mensagem" aria-label="Ações da mensagem"></div>
                         </header>
                         <p class="msg-texto"></p>
                         <button class="msg-nova" type="button" title="Atalho: M">↻ Nova mensagem</button>
                     </article>
 
-                    <article class="mensagem" id="msg-vidafeliz" aria-live="polite">
+                    <article class="mensagem" id="msg-vidafeliz" data-livro="vidafeliz" aria-live="polite">
                         <header class="msg-topo">
                             <span class="msg-icone" data-icon="sun"></span>
                             <div>
@@ -208,13 +230,14 @@
                                 <p class="msg-autor">Joanna de Ângelis · psicografia de Divaldo Pereira Franco</p>
                             </div>
                             <span class="msg-num"></span>
+                            <div class="acoes" data-acoes="mensagem" aria-label="Ações da mensagem"></div>
                         </header>
                         <p class="msg-texto"></p>
                         <button class="msg-nova" type="button" title="Atalho: V">↻ Nova mensagem</button>
                     </article>
                 </section>
 
-                <p class="atalhos">Atalhos: <kbd>S</kbd> nova leitura · <kbd>P</kbd> prece · <kbd>/</kbd> pesquisar · <kbd>←</kbd> <kbd>→</kbd> outros autores do tema · <kbd>M</kbd> <kbd>V</kbd> novas mensagens · <kbd>F</kbd> tela cheia</p>
+                <p class="atalhos">Atalhos: <kbd>S</kbd> nova leitura · <kbd>P</kbd> prece · <kbd>/</kbd> pesquisar · <kbd>←</kbd> <kbd>→</kbd> outros autores do tema · <kbd>M</kbd> <kbd>V</kbd> novas mensagens · <kbd>O</kbd> ouvir · <kbd>F</kbd> tela cheia · <kbd>T</kbd> modo TV</p>
                 <p class="rodape" id="fonte"></p>
                 <p class="centro-contador"><span class="visit-counter" data-visitas hidden><span data-icon="eye"></span> <span class="visit-count-label"></span></span></p>
             </section>
@@ -244,7 +267,175 @@
 
                 <p>Para outros esclarecimentos, leia a obra <em>O Evangelho no Lar</em>, elaborada pelo Conselho Doutrinário do Centro Espírita Nosso Lar – Casas André Luiz, pela Mundo Maior Editora. Em forma de perguntas e respostas, mostra, de maneira clara e de fácil compreensão, as questões mais comuns para as dúvidas de Como, Onde e Por que fazer o Evangelho no Lar (<a href="https://www.mundomaior.com.br" target="_blank" rel="noopener">www.mundomaior.com.br</a>).</p>
 
-                <p class="centro"><a class="botao principal" href="#" data-home>Ir para a leitura</a></p>
+                <p class="centro"><a class="botao principal" href="#roteiro">Seguir o roteiro passo a passo</a> <a class="botao" href="#" data-home>Ir para a leitura</a></p>
+            </section>
+
+            <!-- ==================== Roteiro ==================== -->
+            <section class="page texto-pagina" id="page-roteiro" hidden>
+                <h1>Roteiro do Evangelho no Lar</h1>
+                <p class="info">Sigam os passos com calma. O cronômetro é só uma referência: o encontro costuma durar de 30 minutos a 1 hora.</p>
+
+                <div class="roteiro-barra">
+                    <span id="rotPasso">Passo 1 de 8</span>
+                    <span class="cronometro"><span data-icon="clock"></span> <span id="rotTempo">00:00</span></span>
+                    <button type="button" id="rotCrono">Iniciar</button>
+                </div>
+                <ol class="roteiro-pontos" id="rotPontos" aria-label="Passos"></ol>
+
+                <article class="passo" data-curto="Preparação">
+                    <div class="acoes" data-acoes="passo" data-botoes="ouvir"></div>
+                    <h2>Preparação</h2>
+                    <p>Escolham um lugar tranquilo da casa. Desliguem a televisão e silenciem os celulares.</p>
+                    <p>Se quiserem, coloquem sobre a mesa uma jarra ou copos com água, para ser fluidificada pelos Amigos Espirituais durante o encontro.</p>
+                    <p>Quando todos estiverem sentados e em silêncio, toquem em <strong>Próximo</strong>: o cronômetro começa a contar.</p>
+                </article>
+
+                <article class="passo" data-curto="Prece inicial" hidden>
+                    <div class="acoes" data-acoes="passo" data-botoes="ouvir"></div>
+                    <h2>Prece inicial</h2>
+                    <p>Uma pessoa faz a prece, em voz alta, com as próprias palavras ou com esta sugestão:</p>
+                    <blockquote class="evangelho">
+                        <p>Deus, nosso Pai, antes de tudo, nós vos agradecemos pelo vosso amor e pela vossa bondade infinita. Agradecemos a Jesus, nosso Mestre e Amigo, pelos seus ensinamentos e pelo seu exemplo. E agradecemos pela vida, pela nossa família e por mais esta oportunidade de nos reunirmos em nosso lar.</p>
+                        <p>Pedimos o amparo dos Bons Espíritos para este momento de estudo e de paz. Afastai de nós as preocupações do dia e abri nossos corações aos ensinamentos do Evangelho. Que a vossa luz envolva esta casa e todos os que nela vivem. Assim seja.</p>
+                    </blockquote>
+                    <details class="pai-nosso">
+                        <summary>Pai Nosso</summary>
+                        <p>Pai Nosso, que estais nos céus, santificado seja o vosso nome; venha a nós o vosso reino; seja feita a vossa vontade, assim na terra como no céu. O pão nosso de cada dia nos dai hoje; perdoai as nossas ofensas, assim como nós perdoamos a quem nos tem ofendido; e não nos deixeis cair em tentação, mas livrai-nos do mal. Amém.</p>
+                    </details>
+                    <details class="pai-nosso">
+                        <summary>Ave Maria</summary>
+                        <p>Ave Maria, cheia de graça, o Senhor é convosco; bendita sois vós entre as mulheres, e bendito é o fruto do vosso ventre, Jesus. Santa Maria, Mãe de Deus, rogai por nós, pecadores, agora e na hora da nossa morte. Amém.</p>
+                    </details>
+                </article>
+
+                <article class="passo" data-curto="Leitura" hidden>
+                    <div class="acoes" data-acoes="passo" data-botoes="ouvir"></div>
+                    <h2>Leitura do Evangelho</h2>
+                    <p>Leitura de hoje: <strong id="rotLeitura">—</strong></p>
+                    <p class="info nao-ler" id="rotLeituraSub"></p>
+                    <p>Uma pessoa lê em voz alta, devagar, enquanto os outros acompanham. Também é possível usar o botão de ouvir no canto da leitura.</p>
+                    <div class="botoes-linha nao-ler">
+                        <button type="button" class="principal" data-rot="abrir-leitura">Abrir a leitura</button>
+                        <button type="button" data-rot="nova-leitura">↻ Nova leitura</button>
+                    </div>
+                </article>
+
+                <article class="passo" data-curto="Comentários" hidden>
+                    <div class="acoes" data-acoes="passo" data-botoes="ouvir"></div>
+                    <h2>Comentários</h2>
+                    <p>Conversem sobre o trecho lido, com simplicidade, buscando o ensino moral. Todos podem falar, inclusive as crianças.</p>
+                    <ul>
+                        <li>O que este trecho nos ensina?</li>
+                        <li>Já vivemos alguma situação parecida?</li>
+                        <li>O que podemos pôr em prática nesta semana, aqui em casa?</li>
+                    </ul>
+                </article>
+
+                <article class="passo" data-curto="Mensagem" hidden>
+                    <div class="acoes" data-acoes="passo" data-botoes="ouvir"></div>
+                    <h2>Mensagem para refletir</h2>
+                    <p>Leiam uma das mensagens abaixo, ou as duas.</p>
+                    <blockquote class="evangelho" id="rotMsg-minutos">
+                        <p class="rot-msg-texto"></p>
+                        <p class="ref rot-msg-ref"></p>
+                    </blockquote>
+                    <blockquote class="evangelho" id="rotMsg-vidafeliz">
+                        <p class="rot-msg-texto"></p>
+                        <p class="ref rot-msg-ref"></p>
+                    </blockquote>
+                    <div class="botoes-linha nao-ler">
+                        <button type="button" data-rot="msg-minutos">↻ Outra de Minutos de Sabedoria</button>
+                        <button type="button" data-rot="msg-vidafeliz">↻ Outra de Vida Feliz</button>
+                    </div>
+                </article>
+
+                <article class="passo" data-curto="Vibrações" hidden>
+                    <div class="acoes" data-acoes="passo" data-botoes="ouvir"></div>
+                    <h2>Vibrações</h2>
+                    <p>Em silêncio, de olhos fechados, mentalizemos e vibremos:</p>
+                    <ul>
+                        <li>pela harmonia do nosso lar e de todos os que nele vivem;</li>
+                        <li>pelos familiares e amigos, encarnados e desencarnados;</li>
+                        <li>pelos doentes do corpo e da alma, nos hospitais e nos lares;</li>
+                        <li>pelos que passam fome, frio e solidão;</li>
+                        <li>pelos governantes e pela paz entre os povos;</li>
+                        <li>pelas Casas Espíritas e por todos os que trabalham no bem.</li>
+                    </ul>
+                    <div class="botoes-linha nao-ler">
+                        <button type="button" id="rotSilencio">Iniciar 1 minuto de silêncio</button>
+                    </div>
+                </article>
+
+                <article class="passo" data-curto="Prece final" hidden>
+                    <div class="acoes" data-acoes="passo" data-botoes="ouvir"></div>
+                    <h2>Prece final</h2>
+                    <p>Uma pessoa encerra com uma prece de agradecimento, com as próprias palavras ou com esta sugestão:</p>
+                    <blockquote class="evangelho">
+                        <p>Deus, nosso Pai, antes de tudo, nós vos agradecemos de coração por este encontro e pela paz que sentimos. Agradecemos a Jesus, nosso Mestre e Amigo, pelos ensinamentos recebidos. Agradecemos pela vida, pela nossa família e aos Amigos Espirituais que estiveram conosco.</p>
+                        <p>Pedimos que esta água seja fluidificada, para o bem do corpo e da alma de quem a beber. Que a harmonia permaneça em nosso lar durante toda a semana e que saibamos viver o que aprendemos hoje. Assim seja.</p>
+                    </blockquote>
+                    <details class="pai-nosso">
+                        <summary>Encerrar com o Pai Nosso</summary>
+                        <p>Pai Nosso, que estais nos céus, santificado seja o vosso nome; venha a nós o vosso reino; seja feita a vossa vontade, assim na terra como no céu. O pão nosso de cada dia nos dai hoje; perdoai as nossas ofensas, assim como nós perdoamos a quem nos tem ofendido; e não nos deixeis cair em tentação, mas livrai-nos do mal. Amém.</p>
+                    </details>
+                    <details class="pai-nosso">
+                        <summary>Encerrar com a Ave Maria</summary>
+                        <p>Ave Maria, cheia de graça, o Senhor é convosco; bendita sois vós entre as mulheres, e bendito é o fruto do vosso ventre, Jesus. Santa Maria, Mãe de Deus, rogai por nós, pecadores, agora e na hora da nossa morte. Amém.</p>
+                    </details>
+                </article>
+
+                <article class="passo" data-curto="Encerramento" hidden>
+                    <div class="acoes" data-acoes="passo" data-botoes="ouvir"></div>
+                    <h2>Encerramento</h2>
+                    <p>Bebam a água fluidificada e combinem o dia do próximo encontro.</p>
+                    <p class="info" id="rotResumo"></p>
+                    <div class="botoes-linha nao-ler">
+                        <button type="button" class="principal" id="rotConcluir"><span data-icon="check"></span> Concluir e registrar no histórico</button>
+                        <button type="button" class="discreto" id="rotRecomecar">Recomeçar o roteiro</button>
+                    </div>
+                </article>
+
+                <div class="roteiro-nav">
+                    <button type="button" id="rotAnt">← Anterior</button>
+                    <button type="button" class="principal" id="rotProx">Próximo →</button>
+                </div>
+            </section>
+
+            <!-- ==================== Meu Evangelho ==================== -->
+            <section class="page texto-pagina" id="page-meu" hidden>
+                <h1>Meu Evangelho no Lar</h1>
+                <p class="info">Favoritos, histórico e lembrete ficam guardados só neste aparelho e neste navegador.</p>
+
+                <h2><span data-icon="bell"></span> Lembrete semanal</h2>
+                <div class="cartao">
+                    <div class="lembrete-campos">
+                        <label>Dia
+                            <select id="lemDia"><option value="">— desligado —</option></select>
+                        </label>
+                        <label>Horário
+                            <input type="time" id="lemHora" value="20:00">
+                        </label>
+                    </div>
+                    <label class="lembrete-avisar"><input type="checkbox" id="lemAvisar"> Avisar com uma notificação neste aparelho</label>
+                    <p class="info" id="lemInfo"></p>
+                    <div class="botoes-linha">
+                        <button type="button" class="principal" id="lemAgenda"><span data-icon="calendar"></span> Adicionar à agenda do celular</button>
+                    </div>
+                    <p class="info pequeno-info">A notificação só aparece se o EvangLar estiver aberto ou instalado. Para um aviso garantido, use <strong>Adicionar à agenda</strong>: o encontro entra na agenda toda semana, com alarme 15 minutos antes.</p>
+                </div>
+
+                <h2><span data-icon="star"></span> Favoritos <span class="contagem" id="favCont"></span></h2>
+                <p class="info" id="favVazio">Toque na estrelinha no canto de uma leitura ou mensagem para guardá-la aqui.</p>
+                <ul class="lista" id="favLista"></ul>
+
+                <h2><span data-icon="clock"></span> Histórico</h2>
+                <p class="info" id="histResumo"></p>
+                <p class="info" id="histVazio">Nenhum encontro registrado ainda. Ao terminar o Evangelho no Lar, toque em <strong>Registrar</strong> (abaixo da leitura) ou conclua o <a href="#roteiro">roteiro</a>.</p>
+                <div class="botoes-linha">
+                    <button type="button" id="histRegistrar"><span data-icon="check"></span> Registrar o Evangelho de hoje</button>
+                </div>
+                <ul class="lista" id="histLista"></ul>
+                <button type="button" class="discreto" id="histLimpar" hidden>Apagar todo o histórico</button>
             </section>
 
             <!-- ==================== Sobre ==================== -->
@@ -261,7 +452,11 @@
                     <li><strong>↻ Nova mensagem</strong> em cada quadro (teclas <kbd>M</kbd> e <kbd>V</kbd>).</li>
                     <li><strong>Pesquisar</strong> (tecla <kbd>/</kbd>): procura uma palavra ou frase nas leituras do Evangelho, em Minutos de Sabedoria e em Vida Feliz.</li>
                     <li><kbd>A−</kbd> / <kbd>A+</kbd> mudam o tamanho da letra; <kbd>F</kbd> liga a tela cheia.</li>
-                    <li>Em <strong>Opções</strong>: escolher capítulo e subtema à mão, incluir Prefácio, Introdução e preces no sorteio e recomeçar o ciclo.</li>
+                    <li>Em <strong>Opções</strong>: escolher capítulo e subtema à mão, incluir Prefácio, Introdução e preces em Nova Leitura, recomeçar o ciclo e manter a tela acesa.</li>
+                    <li>No canto da leitura e de cada mensagem: <strong>ouvir</strong> em voz alta (tecla <kbd>O</kbd>), guardar nos <strong>favoritos</strong>, <strong>compartilhar</strong> (WhatsApp e outros) e <strong>copiar</strong>.</li>
+                    <li><strong>Modo TV</strong> (tecla <kbd>T</kbd>): letras grandes e fundo escuro, para a família ler junto na TV.</li>
+                    <li><strong>Roteiro</strong>: os passos do Evangelho no Lar, da prece inicial à prece final, com cronômetro e minuto de silêncio.</li>
+                    <li><strong>Meu Evangelho</strong>: favoritos, histórico dos encontros e lembrete semanal (notificação e agenda do celular). Tudo fica guardado só neste aparelho.</li>
                 </ul>
 
                 <div class="stats">
@@ -306,17 +501,27 @@
         </div>
     </div>
 
+    <div class="roteiro-pill" id="rotPill" hidden>
+        <span data-icon="clock"></span>
+        <span id="rotPillTexto"></span>
+        <button type="button" id="rotPillVoltar">Voltar ao roteiro</button>
+    </div>
+
+    <button class="sair-tv" id="sairTV" type="button" hidden>✕ Sair do modo TV</button>
+
     <div class="update-toast" id="update-toast" role="status" hidden>
         <span>Nova versão do EvangLar disponível.</span>
         <button class="principal" id="btn-update" type="button">Atualizar</button>
     </div>
 
-    <script src="hub/icons.js?v=1.002"></script>
-    <script src="dados/evangelho.js?v=1.002"></script>
-    <script src="dados/mensagens.js?v=1.002"></script>
-    <script src="hub/hub.js?v=1.002"></script>
-    <script src="hub/leitura.js?v=1.002"></script>
-    <script src="hub/mensagens.js?v=1.002"></script>
-    <script src="hub/busca.js?v=1.002"></script>
+    <script src="hub/icons.js?v=1.003"></script>
+    <script src="dados/evangelho.js?v=1.003"></script>
+    <script src="dados/mensagens.js?v=1.003"></script>
+    <script src="hub/hub.js?v=1.003"></script>
+    <script src="hub/leitura.js?v=1.003"></script>
+    <script src="hub/mensagens.js?v=1.003"></script>
+    <script src="hub/busca.js?v=1.003"></script>
+    <script src="hub/acoes.js?v=1.003"></script>
+    <script src="hub/meu.js?v=1.003"></script>
 </body>
 </html>

@@ -2,12 +2,12 @@
 
 Aplicativo em **HTML, CSS e JavaScript puros** (sem frameworks e sem instalação), no mesmo modelo do MathAcs: menu lateral, tema claro/escuro, PWA e modo offline.
 
-**Versão 1.002**
+**Versão 1.003**
 
 ## Como usar
 Abra `index.html` com dois cliques. Funciona sem internet e sem servidor. Publicado em HTTPS (ex.: GitHub Pages), também pode ser **instalado como app** e funciona offline.
 
-- Ao abrir, a página **já sorteia uma leitura** (com a referência e a tradução logo abaixo) de *O Evangelho Segundo o Espiritismo* e, logo abaixo, uma mensagem de **Minutos de Sabedoria** (C. Torres Pastorino) e outra de **Vida Feliz** (Joanna de Ângelis / Divaldo P. Franco).
+- Ao abrir, a página **já abre uma nova leitura** (com a referência e a tradução logo abaixo) de *O Evangelho Segundo o Espiritismo* e, logo abaixo, uma mensagem de **Minutos de Sabedoria** (C. Torres Pastorino) e outra de **Vida Feliz** (Joanna de Ângelis / Divaldo P. Franco).
 - **↻ Nova Leitura** (`S`): por padrão, um subtema só volta a sair depois que todos os outros foram lidos.
 - **↻ Prece Espírita** (`P`): uma prece da Coletânea (cap. XXVIII).
 - **Pesquisar** (caixa com lupa, tecla `/`): procura palavras ou frases nas leituras, em Minutos de Sabedoria e em Vida Feliz (ignora acentos); clique no resultado para abrir.
@@ -15,7 +15,12 @@ Abra `index.html` com dois cliques. Funciona sem internet e sem servidor. Public
 - Temas das *Instruções dos Espíritos* com várias mensagens aparecem separados por autor: `←` `→`.
 - **Nova mensagem** em cada quadro (`M` Minutos de Sabedoria, `V` Vida Feliz).
 - `A−` / `A+` mudam o tamanho da letra; `F` liga a tela cheia.
-- Menu: **Leitura do Evangelho**, **Mensagens**, **Como fazer o Evangelho no Lar**, **Sobre** e **Outros apps** (MathAcs, SSena, PCF, DinoGames).
+- **Opções**: escolher capítulo e subtema à mão, incluir Prefácio, Introdução e preces em Nova Leitura, recomeçar o ciclo e manter a tela acesa.
+- No canto da leitura e de cada mensagem: **ouvir** em voz alta (`O`, com ajuste de velocidade), guardar nos **favoritos**, **compartilhar** (WhatsApp e outros) e **copiar**.
+- **Modo TV** (`T`, sai com `Esc`): letras grandes e fundo escuro, para a família ler junto na TV.
+- **Roteiro**: os passos do Evangelho no Lar, da prece inicial à prece final, com cronômetro e minuto de silêncio (`←` `→` mudam de passo).
+- **Meu Evangelho**: favoritos, histórico dos encontros (botão **Registrar** ou ao concluir o roteiro) e lembrete semanal (notificação, com o app aberto ou instalado, e evento na agenda do celular). Tudo fica guardado só neste aparelho (`localStorage`); limpar o cache pelo botão do topo não apaga esses dados.
+- Menu: **Início**, **Leitura do Evangelho**, **Mensagens**, **Como fazer o Evangelho no Lar**, **Roteiro**, **Meu Evangelho**, **Sobre** e **Outros apps** (MathAcs, SSena, PCF, DinoGames).
 - Topo: instalar como app, limpar cache e carregar a versão atual, tema claro/escuro e efeito lanterna.
 - Aviso de nova versão, letreiro e contador de acessos (só no site publicado).
 - Um link como `index.html#cap12-5` abre direto aquela leitura.
@@ -31,7 +36,7 @@ Ative em *Settings → Pages → Deploy from a branch → main / (root)*; o app 
 
 ## Estrutura
 ```
-index.html              # páginas: leitura, como fazer, sobre
+index.html              # páginas: leitura, como fazer, roteiro, meu evangelho, sobre
 manifest.webmanifest    # PWA
 sw.js                   # modo offline (aumente CACHE_VERSION a cada nova versão)
 hub/hub.css             # estilos (menu lateral + leitura + mensagens), tema claro/escuro
@@ -40,6 +45,8 @@ hub/icons.js            # ícones SVG e logo
 hub/leitura.js          # sorteio e exibição das leituras do Evangelho
 hub/mensagens.js        # mensagens aleatórias (Minutos de Sabedoria e Vida Feliz)
 hub/busca.js            # caixa de busca
+hub/acoes.js            # ouvir, favoritar, compartilhar, copiar; modo TV e tela sempre acesa
+hub/meu.js              # roteiro guiado e página Meu Evangelho (favoritos, histórico, lembrete)
 dados/evangelho.js      # o livro dividido (capítulo → subtema → mensagem por autor → parágrafos)
 dados/mensagens.js      # 288 mensagens de Minutos de Sabedoria e 200 de Vida Feliz
 assets/                 # logo (evanglar.svg) e ícones PNG do PWA

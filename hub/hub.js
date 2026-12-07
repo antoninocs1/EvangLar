@@ -9,7 +9,7 @@
     const themeMeta = document.querySelector('meta[name="theme-color"]');
     const mobileQuery = window.matchMedia("(max-width: 860px)");
 
-    const APP_VERSION = "1.002";
+    const APP_VERSION = "1.003";
     $("app-version").textContent = `EvangLar · versão ${APP_VERSION}`;
 
     const storage = {
@@ -22,11 +22,13 @@
     document.querySelectorAll("[data-logo]").forEach((el) => { el.innerHTML = window.EVLAR_LOGO || ""; });
 
     // ---------- páginas ----------
-    // Endereços #como-fazer e #sobre abrem as páginas; qualquer outro fica na leitura
+    // Endereços #como-fazer, #roteiro, #meu e #sobre abrem as páginas; qualquer outro fica na leitura
     // (inclusive #cap12-5.2, que abre uma leitura específica — tratado em leitura.js).
     const PAGES = {
         leitura: { el: $("page-leitura"), title: "Leitura do Evangelho" },
         "como-fazer": { el: $("page-como-fazer"), title: "Como fazer o Evangelho no Lar" },
+        roteiro: { el: $("page-roteiro"), title: "Roteiro do Evangelho no Lar" },
+        meu: { el: $("page-meu"), title: "Meu Evangelho no Lar" },
         sobre: { el: $("page-sobre"), title: "Sobre" },
     };
 
