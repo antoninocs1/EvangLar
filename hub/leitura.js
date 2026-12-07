@@ -230,12 +230,26 @@
   $('btnAbrir').addEventListener('click', () => { const s = porId[selSec.value]; if (s) mostrar(s, 0); });
 
   // ---------- botões ----------
+  // Ícone do título: o livro passa as páginas quando uma leitura é escolhida.
+  let tFolha = 0;
+  function folhear() {
+    const el = $('livroAnim');
+    if (!el) return;
+    el.classList.remove('folheando');
+    void el.offsetWidth;
+    el.classList.add('folheando');
+    clearTimeout(tFolha);
+    tFolha = setTimeout(() => el.classList.remove('folheando'), 2000);
+  }
   $('btnSortear').addEventListener('click', () => {
-    const s = sortear(elegiveis(), 'lidos'); if (s) mostrar(s, 0);
+    const s = sortear(elegiveis(), 'lidos'); if (s) { mostrar(s, 0); folhear(); }
   });
   $('btnPrece').addEventListener('click', () => {
-    const s = sortear(precesElegiveis(), 'precesLidas'); if (s) mostrar(s, 0);
+    const s = sortear(precesElegiveis(), 'precesLidas'); if (s) { mostrar(s, 0); folhear(); }
   });
+  $('btnAbrir').addEventListener('click', folhear);
+  // usado pela busca (hub/busca.js)
+  window.EVLAR_LEITURA = { secoes: SECOES, abrir(id, bloco) { const s = porId[id]; if (s) { mostrar(s, bloco || 0); folhear(); } } };
   $('btnAnt').addEventListener('click', () => mudaBloco(-1));
   $('btnProx').addEventListener('click', () => mudaBloco(1));
   $('btnLimpar').addEventListener('click', () => { store.set('lidos', []); store.set('precesLidas', []); atualizaInfo(); });

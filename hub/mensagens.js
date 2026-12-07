@@ -17,10 +17,12 @@
         if (!el || !livro || !livro.mensagens.length) return;
         let anterior = -1;
 
-        const mostrar = () => {
+        const mostrar = (escolhida) => {
             const lista = livro.mensagens;
-            let i;
-            do { i = sorteia(lista.length); } while (lista.length > 1 && i === anterior);
+            let i = Number.isInteger(escolhida) ? escolhida : -1;
+            if (i < 0 || i >= lista.length) {
+                do { i = sorteia(lista.length); } while (lista.length > 1 && i === anterior);
+            }
             anterior = i;
             const m = lista[i];
             el.querySelector(".msg-num").textContent = m.n ? `Mensagem ${m.n}` : "";
@@ -30,17 +32,21 @@
             el.classList.add("troca");
         };
 
-        el.querySelector(".msg-nova").addEventListener("click", mostrar);
+        el.querySelector(".msg-nova").addEventListener("click", () => mostrar());
         quadros[id] = mostrar;
         mostrar();
     });
+
+    // usado pela busca (hub/busca.js)
+    window.EVLAR_MSG = { mostrar(id, i) { if (quadros[id]) quadros[id](i); } };
 
     document.addEventListener("keydown", (e) => {
         if (e.ctrlKey || e.metaKey || e.altKey) return;
         const tag = (e.target.tagName || "").toLowerCase();
         if (tag === "select" || tag === "input" || tag === "textarea") return;
         if (document.getElementById("page-leitura").hidden) return;
-        if ((e.key === "m" || e.key === "M") && quadros.minutos) quadros.minutos();
+        if (e.key === "/") { e.preventDefault(); document.getElementById("busca")?.focus(); }
+        else if ((e.key === "m" || e.key === "M") && quadros.minutos) quadros.minutos();
         else if ((e.key === "v" || e.key === "V") && quadros.vidafeliz) quadros.vidafeliz();
     });
 })();

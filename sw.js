@@ -11,6 +11,7 @@ const APP_FILES = [
     "hub/hub.js",
     "hub/leitura.js",
     "hub/mensagens.js",
+    "hub/busca.js",
     "dados/evangelho.js",
     "dados/mensagens.js",
     "assets/evanglar.svg",

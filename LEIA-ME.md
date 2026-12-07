@@ -9,7 +9,9 @@ Abra `index.html` com dois cliques. Funciona sem internet e sem servidor. Public
 
 - Ao abrir, a página **já sorteia uma leitura** (com a referência e a tradução logo abaixo) de *O Evangelho Segundo o Espiritismo* e, logo abaixo, uma mensagem de **Minutos de Sabedoria** (C. Torres Pastorino) e outra de **Vida Feliz** (Joanna de Ângelis / Divaldo P. Franco).
 - **↻ Nova Leitura** (`S`): por padrão, um subtema só volta a sair depois que todos os outros foram lidos.
-- **Sortear prece** (`P`): uma prece da Coletânea (cap. XXVIII).
+- **↻ Prece Espírita** (`P`): uma prece da Coletânea (cap. XXVIII).
+- **Pesquisar** (caixa com lupa, tecla `/`): procura palavras ou frases nas leituras, em Minutos de Sabedoria e em Vida Feliz (ignora acentos); clique no resultado para abrir.
+- O livro ao lado do título balança e passa as páginas quando uma leitura é escolhida.
 - Temas das *Instruções dos Espíritos* com várias mensagens aparecem separados por autor: `←` `→`.
 - **Nova mensagem** em cada quadro (`M` Minutos de Sabedoria, `V` Vida Feliz).
 - `A−` / `A+` mudam o tamanho da letra; `F` liga a tela cheia.
@@ -37,6 +39,7 @@ hub/hub.js              # menu, páginas, tema, instalar como app
 hub/icons.js            # ícones SVG e logo
 hub/leitura.js          # sorteio e exibição das leituras do Evangelho
 hub/mensagens.js        # mensagens aleatórias (Minutos de Sabedoria e Vida Feliz)
+hub/busca.js            # caixa de busca
 dados/evangelho.js      # o livro dividido (capítulo → subtema → mensagem por autor → parágrafos)
 dados/mensagens.js      # 288 mensagens de Minutos de Sabedoria e 200 de Vida Feliz
 assets/                 # logo (evanglar.svg) e ícones PNG do PWA
