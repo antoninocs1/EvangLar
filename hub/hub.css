@@ -427,6 +427,8 @@ body.tela-cheia .page { max-width: 900px; padding-top: 1.5rem; }
 .pai-nosso { margin: .4rem 0; }
 .pai-nosso summary { cursor: pointer; color: var(--destaque); }
 .pai-nosso p { font-style: italic; margin: .5rem 0 0; }
+.poema p { text-align: left; margin-top: .8rem; line-height: 1.55; }
+.poema .ref { font-style: normal; font-size: .85em; color: var(--suave); text-align: right; }
 .botoes-linha { display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; margin: .8rem 0; }
 .botoes-linha button { display: inline-flex; align-items: center; gap: .35rem; }
 .botoes-linha svg { width: 1em; height: 1em; }
