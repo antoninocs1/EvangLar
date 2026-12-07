@@ -29,6 +29,17 @@
             const m = lista[i];
             el.querySelector(".msg-num").textContent = m.n ? `Mensagem ${m.n}` : "";
             el.querySelector(".msg-texto").textContent = m.t;
+            // início / fim do livro, para quem segue em sequência
+            el.querySelector(".msg-ant").disabled = i === 0;
+            el.querySelector(".msg-prox").disabled = i === lista.length - 1;
+            let aviso = el.querySelector(".msg-limite");
+            const txt = i === 0 ? `Início de ${livro.titulo}` : i === lista.length - 1 ? `Fim de ${livro.titulo}` : "";
+            if (txt && !aviso) {
+                aviso = document.createElement("p");
+                aviso.className = "msg-limite";
+                el.querySelector(".msg-texto").after(aviso);
+            }
+            if (aviso) { aviso.textContent = txt; aviso.hidden = !txt; }
             el.classList.remove("troca");
             void el.offsetWidth; // reinicia a animação
             el.classList.add("troca");
@@ -36,6 +47,10 @@
         };
 
         el.querySelector(".msg-nova").addEventListener("click", () => mostrar());
+        el.querySelector(".msg-ant").addEventListener("click", () => { if (atuais[id] > 0) mostrar(atuais[id] - 1); });
+        el.querySelector(".msg-prox").addEventListener("click", () => {
+            if (atuais[id] < livro.mensagens.length - 1) mostrar(atuais[id] + 1);
+        });
         quadros[id] = mostrar;
         mostrar();
     });
