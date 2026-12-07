@@ -2,7 +2,7 @@
 
 Aplicativo em **HTML, CSS e JavaScript puros** (sem frameworks e sem instalação), no mesmo modelo do MathAcs: menu lateral, tema claro/escuro, PWA e modo offline.
 
-**Versão 1.004**
+**Versão 1.005**
 
 ## Como usar
 Abra `index.html` com dois cliques. Funciona sem internet e sem servidor. Publicado em HTTPS (ex.: GitHub Pages), também pode ser **instalado como app** e funciona offline.
@@ -15,6 +15,7 @@ Abra `index.html` com dois cliques. Funciona sem internet e sem servidor. Public
 - Temas das *Instruções dos Espíritos* com várias mensagens aparecem separados por autor: `←` `→`.
 - **Nova mensagem** em cada quadro (`M` Minutos de Sabedoria, `V` Vida Feliz).
 - `A−` / `A+` mudam o tamanho da letra; `F` liga a tela cheia.
+- **FR · Original** (`L`): mostra o mesmo trecho no original em francês de Allan Kardec (3ª edição, 1866, domínio público); a leitura em voz alta usa uma voz francesa. **PT · Português** volta ao texto em português.
 - **Opções**: escolher capítulo e subtema à mão, incluir Prefácio, Introdução e preces em Nova Leitura, recomeçar o ciclo e manter a tela acesa.
 - No canto da leitura e de cada mensagem: **ouvir** em voz alta (`O`, com ajuste de velocidade), guardar nos **favoritos**, **compartilhar** (WhatsApp e outros) e **copiar**.
 - **Modo TV** (`T`, sai com `Esc`): letras grandes e fundo escuro, para a família ler junto na TV.
@@ -48,6 +49,7 @@ hub/busca.js            # caixa de busca
 hub/acoes.js            # ouvir, favoritar, compartilhar, copiar; modo TV e tela sempre acesa
 hub/meu.js              # roteiro guiado e página Meu Evangelho (favoritos, histórico, lembrete)
 dados/evangelho.js      # o livro dividido (capítulo → subtema → mensagem por autor → parágrafos)
+dados/evangile.js       # o original francês (3ª edição, 1866): capítulo → número do item → parágrafos
 dados/mensagens.js      # 288 mensagens de Minutos de Sabedoria e 200 de Vida Feliz
 assets/                 # logo (evanglar.svg) e ícones PNG do PWA
 ferramentas/            # scripts que geram os dados e os ícones
@@ -62,6 +64,11 @@ python ferramentas/merge.py bbox.html lines.json merged.json
 python ferramentas/build.py merged.json dados/evangelho.js
 node ferramentas/junta.js dados/evangelho.js   # junta parágrafos quebrados no meio da frase
 ```
+Original em francês — `pdftotext` (Poppler), a partir do PDF da Union Spirite Française et Francophone:
+```
+pdftotext -enc UTF-8 evangile.pdf evangile.txt
+python ferramentas/frances.py evangile.txt dados/evangile.js   # usa dados/evangelho.js para casar os itens
+```
 Mensagens — Node.js, a partir do widget de mensagens aleatórias do WordPress:
 ```
 node ferramentas/mensagens.js "widget.txt" dados/mensagens.js
@@ -70,5 +77,6 @@ node ferramentas/mensagens.js "widget.txt" dados/mensagens.js
 
 ## Fontes
 - *O Evangelho Segundo o Espiritismo* — Allan Kardec. Tradução de Guillon Ribeiro (FEB), versão digital de Ery Lopes (2007).
+- *L’Évangile selon le Spiritisme* — Allan Kardec, 3ª edição (1866), domínio público. Texto digital da Union Spirite Française et Francophone.
 - *Minutos de Sabedoria* — C. Torres Pastorino.
 - *Vida Feliz* — Joanna de Ângelis (Espírito), psicografia de Divaldo Pereira Franco.

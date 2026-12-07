@@ -31,7 +31,7 @@
     }
 
     // ---------- textos da leitura e das mensagens ----------
-    const elementosLeitura = () => [...$("leitura").querySelectorAll("h2, p")].filter((el) => !el.closest(".autores, .notas"));
+    const elementosLeitura = () => [...$("leitura").querySelectorAll("h2, h3, p")].filter((el) => !el.closest(".autores, .notas"));
     function textoDe(el) {
         const c = el.cloneNode(true);
         c.querySelectorAll("sup.chamada").forEach((s) => s.remove());
@@ -126,8 +126,10 @@
     if (!VELOC.includes(veloc)) veloc = 1;
     let sessao = null;   // { bt, caixa, itens: [{ el, texto }], idx, u }
 
-    const vozPt = () => {
+    // Voz do idioma do trecho (português; francês no texto original).
+    const vozPara = (lang) => {
         const vs = speechSynthesis.getVoices();
+        if (lang.startsWith("fr")) return vs.find((v) => /^fr[-_]FR$/i.test(v.lang)) || vs.find((v) => /^fr/i.test(v.lang)) || null;
         return vs.find((v) => /^pt[-_]BR$/i.test(v.lang)) || vs.find((v) => /^pt/i.test(v.lang)) || null;
     };
     if (temVoz) speechSynthesis.getVoices();   // começa a carregar as vozes
@@ -170,8 +172,9 @@
         const it = s.itens[s.idx];
         marca(it.el);
         const u = new SpeechSynthesisUtterance(it.texto);
-        u.lang = "pt-BR"; u.rate = veloc;
-        const v = vozPt(); if (v) u.voice = v;
+        u.lang = it.el?.closest("[lang]:not(html)")?.lang === "fr" ? "fr-FR" : "pt-BR";
+        u.rate = veloc;
+        const v = vozPara(u.lang); if (v) u.voice = v;
         const segue = () => { if (sessao === s && s.u === u) { s.idx++; fala(); } };
         u.onend = segue; u.onerror = segue;
         s.u = u;

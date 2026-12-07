@@ -23,7 +23,7 @@
             document.documentElement.setAttribute("data-theme", tema);
         })();
     </script>
-    <link rel="stylesheet" href="hub/hub.css?v=1.004">
+    <link rel="stylesheet" href="hub/hub.css?v=1.005">
 </head>
 <body>
     <div class="app">
@@ -202,6 +202,7 @@
                     <button id="btnMenor" title="Diminuir letra">A−</button>
                     <button id="btnMaior" title="Aumentar letra">A+</button>
                     <button id="btnTela" title="Tela cheia (atalho: F)">Tela cheia</button>
+                    <button id="btnIdioma" title="Ver o texto original em francês, de Allan Kardec (atalho: L)" aria-pressed="false" hidden>FR · Original</button>
                     <button id="btnTV" title="Letras grandes e fundo escuro, para mostrar na TV (atalho: T)"><span data-icon="tv"></span> Modo TV</button>
                     <button id="btnVoz" title="Velocidade da leitura em voz alta">Voz 1×</button>
                     <button id="btnRegistrar" title="Guardar no histórico que fizemos o Evangelho hoje, com esta leitura e as mensagens"><span data-icon="check"></span> Registrar</button>
@@ -237,7 +238,7 @@
                     </article>
                 </section>
 
-                <p class="atalhos">Atalhos: <kbd>S</kbd> nova leitura · <kbd>P</kbd> prece · <kbd>/</kbd> pesquisar · <kbd>←</kbd> <kbd>→</kbd> outros autores do tema · <kbd>M</kbd> <kbd>V</kbd> novas mensagens · <kbd>O</kbd> ouvir · <kbd>F</kbd> tela cheia · <kbd>T</kbd> modo TV</p>
+                <p class="atalhos">Atalhos: <kbd>S</kbd> nova leitura · <kbd>P</kbd> prece · <kbd>/</kbd> pesquisar · <kbd>←</kbd> <kbd>→</kbd> outros autores do tema · <kbd>M</kbd> <kbd>V</kbd> novas mensagens · <kbd>O</kbd> ouvir · <kbd>F</kbd> tela cheia · <kbd>T</kbd> modo TV · <kbd>L</kbd> original em francês</p>
                 <p class="rodape" id="fonte"></p>
                 <p class="centro-contador"><span class="visit-counter" data-visitas hidden><span data-icon="eye"></span> <span class="visit-count-label"></span></span></p>
             </section>
@@ -302,8 +303,49 @@
                         <summary>Pai Nosso</summary>
                         <p>Pai Nosso, que estais nos céus, santificado seja o vosso nome; venha a nós o vosso reino; seja feita a vossa vontade, assim na terra como no céu. O pão nosso de cada dia nos dai hoje; perdoai as nossas ofensas, assim como nós perdoamos a quem nos tem ofendido; e não nos deixeis cair em tentação, mas livrai-nos do mal. Amém.</p>
                     </details>
+                    <details class="pai-nosso">
+                        <summary>Ave Maria</summary>
+                        <p>Ave Maria, cheia de graça, o Senhor é convosco; bendita sois vós entre as mulheres, e bendito é o fruto do vosso ventre, Jesus. Santa Maria, Mãe de Deus, rogai por nós, pecadores, agora e na hora da nossa morte. Amém.</p>
+                    </details>
                     <details class="pai-nosso poema">
-                        <summary>Pai Nosso (Parnaso de Além-Túmulo)</summary>
+                        <summary>Prece de Cáritas</summary>
+                        <p>Deus nosso Pai,<br>
+                           que Sois todo poder e bondade,<br>
+                           dai força àqueles que passam pela provação,<br>
+                           dai luz àqueles que procuram a verdade,<br>
+                           e ponde no coração do homem a compaixão e a caridade.</p>
+                        <p>Deus,<br>
+                           dai ao viajante a estrela Guia,<br>
+                           ao aflito a consolação,<br>
+                           ao doente o repouso.</p>
+                        <p>Pai,<br>
+                           dai ao culpado o arrependimento,<br>
+                           ao espírito, a verdade,<br>
+                           à criança o guia,<br>
+                           ao órfão, o pai.<br>
+                           Que a vossa bondade se estenda sobre tudo que criaste.<br>
+                           Piedade, Senhor, para aqueles que não Vos conhecem, e<br>
+                           esperança para aqueles que sofrem.<br>
+                           Que a Vossa bondade permita aos espíritos consoladores, derramarem por toda a parte a paz, a esperança e a fé.</p>
+                        <p>Deus,<br>
+                           um raio, uma faísca do Vosso divino amor pode abrasar (iluminar) a Terra, deixai-nos beber na fonte dessa bondade fecunda e infinita, e todas as lágrimas secarão, todas as dores acalmar-se-ão.<br>
+                           Um só coração, um só pensamento subirá até Vós,<br>
+                           como um grito de reconhecimento e de amor.<br>
+                           Como Moisés sobre a montanha,<br>
+                           nós Vos esperamos com os braços abertos.<br>
+                           Oh! bondade, Oh! Poder, Oh! beleza, Oh! perfeição,<br>
+                           queremos de alguma sorte merecer Vossa misericórdia.</p>
+                        <p>Deus,<br>
+                           Dai-nos a força no progresso de subir até Vós,<br>
+                           Dai-nos a caridade pura,<br>
+                           Dai-nos a fé e a razão,<br>
+                           Dai-nos a simplicidade que fará de nossas almas<br>
+                           O espelho onde refletirá um dia a Vossa Santíssima imagem.<br>
+                           Que assim seja!</p>
+                        <p class="ref">Cáritas, 25 de dezembro de 1873.</p>
+                    </details>
+                    <details class="pai-nosso poema">
+                        <summary>Pai Nosso <small>(José Silvério Horta - Parnaso de Além-Túmulo - Francisco Cândido Xavier)</small></summary>
                         <p>Pai nosso, que estás nos Céus<br>
                            Na luz dos sóis infinitos,<br>
                            Pai de todos os aflitos<br>
@@ -343,48 +385,7 @@
                         <p class="ref">Francisco Cândido Xavier, <em>Parnaso de Além-Túmulo</em>, pelo Espírito Monsenhor José Silvério Horta.</p>
                     </details>
                     <details class="pai-nosso poema">
-                        <summary>Prece de Cáritas</summary>
-                        <p>Deus nosso Pai,<br>
-                           que Sois todo poder e bondade,<br>
-                           dai força àqueles que passam pela provação,<br>
-                           dai luz àqueles que procuram a verdade,<br>
-                           e ponde no coração do homem a compaixão e a caridade.</p>
-                        <p>Deus,<br>
-                           dai ao viajante a estrela Guia,<br>
-                           ao aflito a consolação,<br>
-                           ao doente o repouso.</p>
-                        <p>Pai,<br>
-                           dai ao culpado o arrependimento,<br>
-                           ao espírito, a verdade,<br>
-                           à criança o guia,<br>
-                           ao órfão, o pai.<br>
-                           Que a vossa bondade se estenda sobre tudo que criaste.<br>
-                           Piedade, Senhor, para aqueles que não Vos conhecem, e<br>
-                           esperança para aqueles que sofrem.<br>
-                           Que a Vossa bondade permita aos espíritos consoladores, derramarem por toda a parte a paz, a esperança e a fé.</p>
-                        <p>Deus,<br>
-                           um raio, uma faísca do Vosso divino amor pode abrasar (iluminar) a Terra, deixai-nos beber na fonte dessa bondade fecunda e infinita, e todas as lágrimas secarão, todas as dores acalmar-se-ão.<br>
-                           Um só coração, um só pensamento subirá até Vós,<br>
-                           como um grito de reconhecimento e de amor.<br>
-                           Como Moisés sobre a montanha,<br>
-                           nós Vos esperamos com os braços abertos.<br>
-                           Oh! bondade, Oh! Poder, Oh! beleza, Oh! perfeição,<br>
-                           queremos de alguma sorte merecer Vossa misericórdia.</p>
-                        <p>Deus,<br>
-                           Dai-nos a força no progresso de subir até Vós,<br>
-                           Dai-nos a caridade pura,<br>
-                           Dai-nos a fé e a razão,<br>
-                           Dai-nos a simplicidade que fará de nossas almas<br>
-                           O espelho onde refletirá um dia a Vossa Santíssima imagem.<br>
-                           Que assim seja!</p>
-                        <p class="ref">Cáritas, 25 de dezembro de 1873.</p>
-                    </details>
-                    <details class="pai-nosso">
-                        <summary>Ave Maria</summary>
-                        <p>Ave Maria, cheia de graça, o Senhor é convosco; bendita sois vós entre as mulheres, e bendito é o fruto do vosso ventre, Jesus. Santa Maria, Mãe de Deus, rogai por nós, pecadores, agora e na hora da nossa morte. Amém.</p>
-                    </details>
-                    <details class="pai-nosso poema">
-                        <summary>Ave Maria (Parnaso de Além-Túmulo)</summary>
+                        <summary>Ave Maria <small>(Amaral Ornellas - Parnaso de Além-Túmulo - Francisco Cândido Xavier)</small></summary>
                         <p>Ave Maria! Senhora<br>
                            Do Amor que ampara e redime,<br>
                            Ai do mundo se não fora<br>
@@ -491,8 +492,49 @@
                         <summary>Encerrar com o Pai Nosso</summary>
                         <p>Pai Nosso, que estais nos céus, santificado seja o vosso nome; venha a nós o vosso reino; seja feita a vossa vontade, assim na terra como no céu. O pão nosso de cada dia nos dai hoje; perdoai as nossas ofensas, assim como nós perdoamos a quem nos tem ofendido; e não nos deixeis cair em tentação, mas livrai-nos do mal. Amém.</p>
                     </details>
+                    <details class="pai-nosso">
+                        <summary>Encerrar com a Ave Maria</summary>
+                        <p>Ave Maria, cheia de graça, o Senhor é convosco; bendita sois vós entre as mulheres, e bendito é o fruto do vosso ventre, Jesus. Santa Maria, Mãe de Deus, rogai por nós, pecadores, agora e na hora da nossa morte. Amém.</p>
+                    </details>
                     <details class="pai-nosso poema">
-                        <summary>Encerrar com o Pai Nosso (Parnaso de Além-Túmulo)</summary>
+                        <summary>Encerrar com a Prece de Cáritas</summary>
+                        <p>Deus nosso Pai,<br>
+                           que Sois todo poder e bondade,<br>
+                           dai força àqueles que passam pela provação,<br>
+                           dai luz àqueles que procuram a verdade,<br>
+                           e ponde no coração do homem a compaixão e a caridade.</p>
+                        <p>Deus,<br>
+                           dai ao viajante a estrela Guia,<br>
+                           ao aflito a consolação,<br>
+                           ao doente o repouso.</p>
+                        <p>Pai,<br>
+                           dai ao culpado o arrependimento,<br>
+                           ao espírito, a verdade,<br>
+                           à criança o guia,<br>
+                           ao órfão, o pai.<br>
+                           Que a vossa bondade se estenda sobre tudo que criaste.<br>
+                           Piedade, Senhor, para aqueles que não Vos conhecem, e<br>
+                           esperança para aqueles que sofrem.<br>
+                           Que a Vossa bondade permita aos espíritos consoladores, derramarem por toda a parte a paz, a esperança e a fé.</p>
+                        <p>Deus,<br>
+                           um raio, uma faísca do Vosso divino amor pode abrasar (iluminar) a Terra, deixai-nos beber na fonte dessa bondade fecunda e infinita, e todas as lágrimas secarão, todas as dores acalmar-se-ão.<br>
+                           Um só coração, um só pensamento subirá até Vós,<br>
+                           como um grito de reconhecimento e de amor.<br>
+                           Como Moisés sobre a montanha,<br>
+                           nós Vos esperamos com os braços abertos.<br>
+                           Oh! bondade, Oh! Poder, Oh! beleza, Oh! perfeição,<br>
+                           queremos de alguma sorte merecer Vossa misericórdia.</p>
+                        <p>Deus,<br>
+                           Dai-nos a força no progresso de subir até Vós,<br>
+                           Dai-nos a caridade pura,<br>
+                           Dai-nos a fé e a razão,<br>
+                           Dai-nos a simplicidade que fará de nossas almas<br>
+                           O espelho onde refletirá um dia a Vossa Santíssima imagem.<br>
+                           Que assim seja!</p>
+                        <p class="ref">Cáritas, 25 de dezembro de 1873.</p>
+                    </details>
+                    <details class="pai-nosso poema">
+                        <summary>Encerrar com o Pai Nosso <small>(José Silvério Horta - Parnaso de Além-Túmulo - Francisco Cândido Xavier)</small></summary>
                         <p>Pai nosso, que estás nos Céus<br>
                            Na luz dos sóis infinitos,<br>
                            Pai de todos os aflitos<br>
@@ -532,48 +574,7 @@
                         <p class="ref">Francisco Cândido Xavier, <em>Parnaso de Além-Túmulo</em>, pelo Espírito Monsenhor José Silvério Horta.</p>
                     </details>
                     <details class="pai-nosso poema">
-                        <summary>Encerrar com a Prece de Cáritas</summary>
-                        <p>Deus nosso Pai,<br>
-                           que Sois todo poder e bondade,<br>
-                           dai força àqueles que passam pela provação,<br>
-                           dai luz àqueles que procuram a verdade,<br>
-                           e ponde no coração do homem a compaixão e a caridade.</p>
-                        <p>Deus,<br>
-                           dai ao viajante a estrela Guia,<br>
-                           ao aflito a consolação,<br>
-                           ao doente o repouso.</p>
-                        <p>Pai,<br>
-                           dai ao culpado o arrependimento,<br>
-                           ao espírito, a verdade,<br>
-                           à criança o guia,<br>
-                           ao órfão, o pai.<br>
-                           Que a vossa bondade se estenda sobre tudo que criaste.<br>
-                           Piedade, Senhor, para aqueles que não Vos conhecem, e<br>
-                           esperança para aqueles que sofrem.<br>
-                           Que a Vossa bondade permita aos espíritos consoladores, derramarem por toda a parte a paz, a esperança e a fé.</p>
-                        <p>Deus,<br>
-                           um raio, uma faísca do Vosso divino amor pode abrasar (iluminar) a Terra, deixai-nos beber na fonte dessa bondade fecunda e infinita, e todas as lágrimas secarão, todas as dores acalmar-se-ão.<br>
-                           Um só coração, um só pensamento subirá até Vós,<br>
-                           como um grito de reconhecimento e de amor.<br>
-                           Como Moisés sobre a montanha,<br>
-                           nós Vos esperamos com os braços abertos.<br>
-                           Oh! bondade, Oh! Poder, Oh! beleza, Oh! perfeição,<br>
-                           queremos de alguma sorte merecer Vossa misericórdia.</p>
-                        <p>Deus,<br>
-                           Dai-nos a força no progresso de subir até Vós,<br>
-                           Dai-nos a caridade pura,<br>
-                           Dai-nos a fé e a razão,<br>
-                           Dai-nos a simplicidade que fará de nossas almas<br>
-                           O espelho onde refletirá um dia a Vossa Santíssima imagem.<br>
-                           Que assim seja!</p>
-                        <p class="ref">Cáritas, 25 de dezembro de 1873.</p>
-                    </details>
-                    <details class="pai-nosso">
-                        <summary>Encerrar com a Ave Maria</summary>
-                        <p>Ave Maria, cheia de graça, o Senhor é convosco; bendita sois vós entre as mulheres, e bendito é o fruto do vosso ventre, Jesus. Santa Maria, Mãe de Deus, rogai por nós, pecadores, agora e na hora da nossa morte. Amém.</p>
-                    </details>
-                    <details class="pai-nosso poema">
-                        <summary>Encerrar com a Ave Maria (Parnaso de Além-Túmulo)</summary>
+                        <summary>Encerrar com a Ave Maria <small>(Amaral Ornellas - Parnaso de Além-Túmulo - Francisco Cândido Xavier)</small></summary>
                         <p>Ave Maria! Senhora<br>
                            Do Amor que ampara e redime,<br>
                            Ai do mundo se não fora<br>
@@ -680,6 +681,7 @@
                     <li><kbd>A−</kbd> / <kbd>A+</kbd> mudam o tamanho da letra; <kbd>F</kbd> liga a tela cheia.</li>
                     <li>Em <strong>Opções</strong>: escolher capítulo e subtema à mão, incluir Prefácio, Introdução e preces em Nova Leitura, recomeçar o ciclo e manter a tela acesa.</li>
                     <li>No canto da leitura e de cada mensagem: <strong>ouvir</strong> em voz alta (tecla <kbd>O</kbd>), guardar nos <strong>favoritos</strong>, <strong>compartilhar</strong> (WhatsApp e outros) e <strong>copiar</strong>.</li>
+                    <li><strong>FR · Original</strong> (tecla <kbd>L</kbd>): mostra o mesmo trecho no original em francês de Allan Kardec (3ª edição, 1866, domínio público); toque em <strong>PT · Português</strong> para voltar.</li>
                     <li><strong>Modo TV</strong> (tecla <kbd>T</kbd>): letras grandes e fundo escuro, para a família ler junto na TV.</li>
                     <li><strong>Roteiro</strong>: os passos do Evangelho no Lar, da prece inicial à prece final, com cronômetro e minuto de silêncio.</li>
                     <li><strong>Meu Evangelho</strong>: favoritos, histórico dos encontros e lembrete semanal (notificação e agenda do celular). Tudo fica guardado só neste aparelho.</li>
@@ -740,14 +742,15 @@
         <button class="principal" id="btn-update" type="button">Atualizar</button>
     </div>
 
-    <script src="hub/icons.js?v=1.004"></script>
-    <script src="dados/evangelho.js?v=1.004"></script>
-    <script src="dados/mensagens.js?v=1.004"></script>
-    <script src="hub/hub.js?v=1.004"></script>
-    <script src="hub/leitura.js?v=1.004"></script>
-    <script src="hub/mensagens.js?v=1.004"></script>
-    <script src="hub/busca.js?v=1.004"></script>
-    <script src="hub/acoes.js?v=1.004"></script>
-    <script src="hub/meu.js?v=1.004"></script>
+    <script src="hub/icons.js?v=1.005"></script>
+    <script src="dados/evangelho.js?v=1.005"></script>
+    <script src="dados/evangile.js?v=1.005"></script>
+    <script src="dados/mensagens.js?v=1.005"></script>
+    <script src="hub/hub.js?v=1.005"></script>
+    <script src="hub/leitura.js?v=1.005"></script>
+    <script src="hub/mensagens.js?v=1.005"></script>
+    <script src="hub/busca.js?v=1.005"></script>
+    <script src="hub/acoes.js?v=1.005"></script>
+    <script src="hub/meu.js?v=1.005"></script>
 </body>
 </html>

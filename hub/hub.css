@@ -426,6 +426,8 @@ body.tela-cheia .page { max-width: 900px; padding-top: 1.5rem; }
 .passo .evangelho p { text-align: left; }
 .pai-nosso { margin: .4rem 0; }
 .pai-nosso summary { cursor: pointer; color: var(--destaque); }
+.texto-fr .subtitulo-fr { font-size: 1em; margin: 1.2rem 0 .5rem; color: var(--destaque); }
+.pai-nosso summary small { display: block; margin-left: 1.1em; font-size: .78rem; color: var(--suave); }
 .pai-nosso p { font-style: italic; margin: .5rem 0 0; }
 .poema p { text-align: left; margin-top: .8rem; line-height: 1.55; }
 .poema .ref { font-style: normal; font-size: .85em; color: var(--suave); text-align: right; }

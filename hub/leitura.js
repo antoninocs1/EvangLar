@@ -118,6 +118,55 @@
     return html;
   }
 
+  // ---------- texto original em francês (dados/evangile.js) ----------
+  const F = window.EVANGILE || (typeof EVANGILE !== 'undefined' ? EVANGILE : null);
+  const faixaItens = (s) => {
+    const m = String(s || '').match(/^(\d+)(?:\s*a\s*(\d+))?$/);
+    if (!m) return [];
+    const a = +m[1], z = m[2] ? +m[2] : a;
+    return Array.from({ length: z - a + 1 }, (_, i) => String(a + i));
+  };
+  // Parágrafos em francês que correspondem à leitura na tela (ou null, se não houver).
+  function parasFrances(secao, b) {
+    if (!F) return null;
+    const { cap, sec } = secao;
+    if (cap.id === 'prefacio') return F.prefacio;
+    if (cap.id === 'introducao') {
+      const m = sec.titulo.match(/^(I{1,3}|IV)\s*–/);
+      return F.introducao[m ? m[1] : 'resumo'] || null;
+    }
+    const fc = F.capitulos[cap.id];
+    if (!fc) return null;
+    const paras = faixaItens(b.itens || sec.itens).flatMap((i) => fc.itens[i] || []);
+    return paras.length ? paras : null;
+  }
+  const ehCitacao = (t) => /\((Saint|Saints|St\.?) [^()]*ch\.[^()]*\)\s*$/.test(t);
+  function htmlFrances(paras) {
+    let html = '<div class="texto-fr" lang="fr">';
+    paras.forEach((p, i) => {
+      if (p[0] === '§') { if (i > 0) html += `<h3 class="subtitulo-fr">${esc(p.slice(1))}</h3>`; }
+      else if (ehCitacao(p)) html += `<blockquote class="evangelho"><p>${esc(p)}</p></blockquote>`;
+      else html += `<p>${esc(p)}</p>`;
+    });
+    return html + '</div>';
+  }
+  let idioma = F && store.get('idioma', 'pt') === 'fr' ? 'fr' : 'pt';
+  function atualizaBotaoIdioma() {
+    const bt = $('btnIdioma');
+    if (!bt) return;
+    bt.hidden = !F;
+    bt.textContent = idioma === 'fr' ? 'PT · Português' : 'FR · Original';
+    bt.title = idioma === 'fr' ? 'Voltar ao texto em português (atalho: L)' : 'Ver o texto original em francês, de Allan Kardec (atalho: L)';
+    bt.setAttribute('aria-pressed', String(idioma === 'fr'));
+  }
+  function trocaIdioma() {
+    if (!F) return;
+    idioma = idioma === 'fr' ? 'pt' : 'fr';
+    store.set('idioma', idioma);
+    atualizaBotaoIdioma();
+    if (estado.secao) mostrar(estado.secao, estado.bloco);
+  }
+
   const estado = { secao: null, bloco: 0 };
 
   function nomeParte(s) {
@@ -150,9 +199,11 @@
       html += '</div>';
     }
 
-    html += htmlParagrafos(b.paras, mapa);
+    const fr = idioma === 'fr' ? parasFrances(secao, b) : null;
+    if (fr) html += htmlFrances(fr);
+    else html += htmlParagrafos(b.paras, mapa);
 
-    const mostraAutor = sec.parte === 'instrucoes' || cap.id === 'prefacio';
+    const mostraAutor = !fr && (sec.parte === 'instrucoes' || cap.id === 'prefacio');   // em francês a assinatura já vem no texto
     if (mostraAutor && b.autor && b.autor !== 'Allan Kardec') {
       html += `<p class="assinatura">— ${esc(b.autor)}${b.local ? ` <span class="local">(${esc(b.local)})</span>` : ''}</p>`;
     } else if (mostraAutor && b.autor === 'Allan Kardec' && sec.parte === 'instrucoes') {
@@ -175,7 +226,10 @@
     if (itensRef) ref += `, ${/\D/.test(itensRef) ? 'itens' : 'item'} ${itensRef}`;
     html += '<footer class="referencia">' +
       `<p><span class="ref-rotulo">Referência:</span> <em>O Evangelho Segundo o Espiritismo</em> — Allan Kardec. ${comChamadas(ref, {})}.</p>` +
-      '<p><span class="ref-rotulo">Tradução da 3ª edição por:</span> Guillon Ribeiro.</p>' +
+      (fr
+        ? '<p><span class="ref-rotulo">Texto original:</span> <em lang="fr">L’Évangile selon le Spiritisme</em>, 3ª edição (1866), domínio público. Texto digital da Union Spirite Française et Francophone.</p>'
+        : '<p><span class="ref-rotulo">Tradução da 3ª edição por:</span> Guillon Ribeiro.</p>') +
+      (idioma === 'fr' && !fr ? '<p class="info">Este trecho não foi encontrado no original em francês; mostrando em português.</p>' : '') +
       '</footer>';
 
     leitura.classList.remove('vazia');
@@ -284,6 +338,8 @@
     } catch (e) { /* ignora */ }
   }
   $('btnTela').addEventListener('click', telaCheia);
+  $('btnIdioma')?.addEventListener('click', trocaIdioma);
+  atualizaBotaoIdioma();
   // saiu da tela cheia pelo navegador (Esc): volta ao layout normal
   document.addEventListener('fullscreenchange', () => {
     if (!document.fullscreenElement && document.body.classList.contains('tela-cheia')) {
@@ -303,6 +359,7 @@
     else if (k === 's' || k === 'S') $('btnSortear').click();
     else if (k === 'p' || k === 'P') $('btnPrece').click();
     else if (k === 'f' || k === 'F') telaCheia();
+    else if (k === 'l' || k === 'L') trocaIdioma();
     else if (k === 'Escape' && document.body.classList.contains('tela-cheia')) telaCheia();
   });
 
