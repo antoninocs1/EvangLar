@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f6f1e7">
+    <meta name="description" content="EvangLar - Evangelho no Lar: sorteia uma leitura de O Evangelho Segundo o Espiritismo, com mensagens de Minutos de Sabedoria e Vida Feliz.">
+    <title>Evangelho no Lar</title>
+    <link rel="icon" type="image/svg+xml" href="assets/evanglar.svg">
+    <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+    <link rel="manifest" href="manifest.webmanifest">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="EvangLar">
+    <script>
+        // Aplica o tema antes da renderização para evitar "piscar".
+        (function () {
+            var tema = "light";
+            try {
+                tema = localStorage.getItem("evlar.tema") ||
+                    (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+            } catch (e) { /* armazenamento indisponível */ }
+            document.documentElement.setAttribute("data-theme", tema);
+        })();
+    </script>
+    <link rel="stylesheet" href="hub/hub.css?v=1.000">
+</head>
+<body>
+    <div class="app">
+        <aside class="sidebar" id="sidebar" aria-label="Menu">
+            <a class="brand" href="#" data-home>
+                <span class="brand-icon" data-logo></span>
+                <span class="brand-text">Evang<strong>Lar</strong></span>
+            </a>
+
+            <nav class="menu" aria-label="Páginas">
+                <a class="menu-link" href="#" data-home data-page="leitura">
+                    <span class="menu-icon" data-icon="book"></span>
+                    <span class="menu-title">Leitura<small>do Evangelho</small></span>
+                </a>
+                <a class="menu-link" href="#mensagens" data-ir="mensagens" data-page="mensagens">
+                    <span class="menu-icon" data-icon="sparkles"></span>
+                    <span class="menu-title">Mensagens<small>para refletir</small></span>
+                </a>
+                <a class="menu-link" href="#como-fazer" data-page="como-fazer">
+                    <span class="menu-icon" data-icon="home"></span>
+                    <span class="menu-title">Como fazer<small>o Evangelho no Lar</small></span>
+                </a>
+                <a class="menu-link" href="#sobre" data-page="sobre">
+                    <span class="menu-icon" data-icon="info"></span>
+                    <span class="menu-title">Sobre</span>
+                </a>
+            </nav>
+
+            <p class="sidebar-label">Outros apps</p>
+            <nav class="menu" aria-label="Outros apps">
+                <a class="menu-link" href="https://antoninocs1.github.io/MathAcs/" target="_blank" rel="noopener" title="MathAcs - Matemática e Conversões">
+                    <span class="menu-icon"><img src="assets/mathacs.svg" alt="" width="22" height="22"></span>
+                    <span class="menu-title">MathAcs</span>
+                    <span class="menu-ext" data-icon="external"></span>
+                </a>
+                <a class="menu-link" href="https://antoninocs1.github.io/SSena/" target="_blank" rel="noopener" title="SSena - Loterias e Probabilidades">
+                    <span class="menu-icon"><img src="assets/ssena.svg" alt="" width="22" height="22"></span>
+                    <span class="menu-title">SSena</span>
+                    <span class="menu-ext" data-icon="external"></span>
+                </a>
+                <a class="menu-link" href="https://antoninocs1.github.io/pcf/" target="_blank" rel="noopener" title="PCF - Planejamento para Controle Pessoal">
+                    <span class="menu-icon"><img src="assets/logo-pcf.png" alt="" width="22" height="22"></span>
+                    <span class="menu-title">PCF</span>
+                    <span class="menu-ext" data-icon="external"></span>
+                </a>
+                <a class="menu-link" href="https://antoninocs1.github.io/DinoGames/" target="_blank" rel="noopener" title="DinoGames - coleção de jogos">
+                    <span class="menu-icon"><img src="assets/dino.svg" alt="" width="22" height="22"></span>
+                    <span class="menu-title">DinoGames</span>
+                    <span class="menu-ext" data-icon="external"></span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="social" aria-label="Redes sociais">
+                    <a class="social-link" href="https://github.com/antoninocs1" target="_blank" rel="noopener noreferrer" title="GitHub" aria-label="GitHub"><span data-icon="github"></span></a>
+                    <a class="social-link" href="https://instagram.com/promoverobem" target="_blank" rel="noopener noreferrer" title="Instagram @promoverobem" aria-label="Instagram"><span data-icon="instagram"></span></a>
+                    <a class="social-link" href="https://promoverobem.blogspot.com/" target="_blank" rel="noopener noreferrer" title="Blog" aria-label="Blog"><span data-icon="globe"></span></a>
+                    <a class="social-link" href="mailto:antoninocs@yahoo.com.br" title="E-mail: antoninocs@yahoo.com.br" aria-label="E-mail"><span data-icon="mail"></span></a>
+                </div>
+                <button class="sidebar-collapse" id="sidebar-collapse" type="button" aria-label="Recolher menu" title="Recolher menu">«</button>
+            </div>
+            <span class="app-version" id="app-version"></span>
+        </aside>
+
+        <div class="backdrop" id="backdrop" hidden></div>
+
+        <main class="main">
+            <header class="topbar">
+                <button class="icon-btn" id="menu-toggle" type="button" aria-label="Abrir menu" aria-controls="sidebar" aria-expanded="false">☰</button>
+                <span class="topbar-title" id="topbar-title">Leitura do Evangelho</span>
+                <div class="topbar-tools">
+                    <button class="icon-btn install-btn" id="btn-install" type="button" title="Instalar o EvangLar como app" hidden>
+                        <span data-icon="download"></span><span class="install-label">Instalar</span>
+                    </button>
+                    <button class="icon-btn" id="btn-refresh-cache" type="button" title="Limpar cookies/cache e carregar a versão atual" aria-label="Limpar cookies e cache e carregar a versão atual">
+                        <span data-icon="refresh"></span>
+                    </button>
+                    <button class="icon-btn" id="btn-theme" type="button" title="Alternar tema claro/escuro" aria-label="Alternar tema claro/escuro">
+                        <span class="icon-sun" data-icon="sun"></span>
+                        <span class="icon-moon" data-icon="moon"></span>
+                    </button>
+                    <button class="icon-btn glow-toggle-button" id="btn-glow" type="button" title="Ativar efeito lanterna" aria-label="Alternar efeito lanterna" aria-pressed="false">
+                        <span data-icon="flashlight"></span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- ==================== Leitura ==================== -->
+            <section class="page" id="page-leitura">
+                <header class="topo">
+                    <h1>Evangelho no Lar</h1>
+                    <p class="sub">O Evangelho Segundo o Espiritismo — Allan Kardec</p>
+                    <p class="ticker" aria-hidden="true"><span id="ticker-text"></span></p>
+                </header>
+
+                <section class="painel" aria-label="Sorteio">
+                    <div class="botoes">
+                        <button id="btnSortear" class="principal" title="Atalho: S">↻ Nova Leitura</button>
+                        <button id="btnPrece" title="Atalho: P">Sortear prece</button>
+                    </div>
+
+                    <details class="opcoes">
+                        <summary>Opções e escolha manual</summary>
+                        <div class="grade">
+                            <label><input type="checkbox" id="optKardec" checked> Passagens do Evangelho e comentários de Allan Kardec</label>
+                            <label><input type="checkbox" id="optInstr" checked> Instruções dos Espíritos</label>
+                            <label><input type="checkbox" id="optIntro"> Prefácio e Introdução</label>
+                            <label><input type="checkbox" id="optPreces"> Coletânea de Preces (cap. XXVIII) no sorteio principal</label>
+                            <label><input type="checkbox" id="optRepetir" checked> Não repetir até ler todos os subtemas</label>
+                        </div>
+                        <div class="manual">
+                            <select id="selCap" aria-label="Capítulo"></select>
+                            <select id="selSec" aria-label="Subtema"></select>
+                            <button id="btnAbrir">Abrir</button>
+                        </div>
+                        <p class="info" id="infoHist"></p>
+                        <button id="btnLimpar" class="discreto">Recomeçar o ciclo de leituras</button>
+                    </details>
+                </section>
+
+                <article id="leitura" class="leitura vazia" aria-live="polite">
+                    <p class="convite">Faça a prece inicial e, quando estiverem prontos, toque em <strong>↻ Nova Leitura</strong>.</p>
+                </article>
+
+                <nav id="navAutores" class="nav-autores" hidden>
+                    <button id="btnAnt" aria-label="Mensagem anterior">← Anterior</button>
+                    <span id="posAutor"></span>
+                    <button id="btnProx" aria-label="Próxima mensagem">Próxima →</button>
+                </nav>
+
+                <div class="ferramentas">
+                    <button id="btnMenor" title="Diminuir letra">A−</button>
+                    <button id="btnMaior" title="Aumentar letra">A+</button>
+                    <button id="btnTela" title="Tela cheia (atalho: F)">Tela cheia</button>
+                </div>
+
+                <section class="mensagens" id="mensagens" aria-label="Mensagens para refletir">
+                    <article class="mensagem" id="msg-minutos" aria-live="polite">
+                        <header class="msg-topo">
+                            <span class="msg-icone" data-icon="sparkles"></span>
+                            <div>
+                                <h2 class="msg-livro">Minutos de Sabedoria</h2>
+                                <p class="msg-autor">C. Torres Pastorino</p>
+                            </div>
+                            <span class="msg-num"></span>
+                        </header>
+                        <p class="msg-texto"></p>
+                        <button class="msg-nova" type="button" title="Atalho: M">↻ Nova mensagem</button>
+                    </article>
+
+                    <article class="mensagem" id="msg-vidafeliz" aria-live="polite">
+                        <header class="msg-topo">
+                            <span class="msg-icone" data-icon="sun"></span>
+                            <div>
+                                <h2 class="msg-livro">Vida Feliz</h2>
+                                <p class="msg-autor">Joanna de Ângelis · psicografia de Divaldo Pereira Franco</p>
+                            </div>
+                            <span class="msg-num"></span>
+                        </header>
+                        <p class="msg-texto"></p>
+                        <button class="msg-nova" type="button" title="Atalho: V">↻ Nova mensagem</button>
+                    </article>
+                </section>
+
+                <p class="atalhos">Atalhos: <kbd>S</kbd> nova leitura · <kbd>P</kbd> prece · <kbd>←</kbd> <kbd>→</kbd> outros autores do tema · <kbd>M</kbd> <kbd>V</kbd> novas mensagens · <kbd>F</kbd> tela cheia</p>
+                <p class="rodape" id="fonte"></p>
+            </section>
+
+            <!-- ==================== Como fazer ==================== -->
+            <section class="page texto-pagina" id="page-como-fazer" hidden>
+                <h1>Como fazer o Evangelho no Lar</h1>
+
+                <blockquote class="evangelho epigrafe">
+                    <p>Disse Jesus: “Porque onde estiverem dois ou três reunidos em meu nome, ali estarei no meio deles”.</p>
+                    <p class="ref">(Mateus, Cap. XVIII, item 20)</p>
+                </blockquote>
+
+                <h2>Sugestões para realizar o Evangelho no Lar</h2>
+                <ol class="passos">
+                    <li>Defina um <strong>dia e horário fixo</strong> da semana, de sua conveniência, para não ser interrompido.</li>
+                    <li>Coloque, se preferir, uma <strong>jarra com água</strong> para ser fluidificada durante o estudo e a prece; ao fim da reunião, ela será oferecida aos presentes.</li>
+                    <li>Ao iniciar o estudo, faça uma <strong>prece</strong>, rogando o amparo dos Amigos Espirituais.</li>
+                    <li>Realize a <strong>leitura</strong> de um trecho de <em>O Evangelho Segundo o Espiritismo</em>, mantendo a ordem sequencial dos capítulos, evitando assim abrir no mesmo capítulo sucessivas vezes.</li>
+                    <li><strong>Comente</strong> com os integrantes do estudo o assunto lido, evidenciando o ensino moral. Ao término da explanação, peça a Deus, a Jesus e aos Espíritos de Luz em favor da harmonia do lar e dos familiares presentes e desencarnados. Neste momento, mentalize a paz entre os povos, os governantes e aqueles que sofrem (do corpo e da alma).</li>
+                    <li>Ao encerrar, profira uma <strong>prece</strong>, agradecendo a proteção dos Amigos Espirituais.</li>
+                </ol>
+
+                <p class="aviso"><strong>Obs.:</strong> A prática do Evangelho no Lar não é uma reunião mediúnica. Os médiuns que desejem trabalhar nas reuniões mediúnicas, especializadas nesse assunto, devem dirigir-se às Casas Espíritas.</p>
+
+                <p>À medida que o grupo vai se fortalecendo, os familiares podem ser convidados a se revezar na leitura e na prece durante o Evangelho no Lar.</p>
+
+                <p>Para outros esclarecimentos, leia a obra <em>O Evangelho no Lar</em>, elaborada pelo Conselho Doutrinário do Centro Espírita Nosso Lar – Casas André Luiz, pela Mundo Maior Editora. Em forma de perguntas e respostas, mostra, de maneira clara e de fácil compreensão, as questões mais comuns para as dúvidas de Como, Onde e Por que fazer o Evangelho no Lar (<a href="https://www.mundomaior.com.br" target="_blank" rel="noopener">www.mundomaior.com.br</a>).</p>
+
+                <p class="centro"><a class="botao principal" href="#" data-home>Ir para a leitura</a></p>
+            </section>
+
+            <!-- ==================== Sobre ==================== -->
+            <section class="page texto-pagina sobre" id="page-sobre" hidden>
+                <span class="about-logo" data-logo></span>
+                <span class="badge">Sobre</span>
+                <h1>Sobre o EvangLar</h1>
+                <p class="lead">Leituras de <em>O Evangelho Segundo o Espiritismo</em> e mensagens para refletir no Evangelho no Lar, em JavaScript, HTML e CSS, sem instalação.</p>
+                <p>Ao abrir, o EvangLar já escolhe uma leitura ao acaso e, logo abaixo, uma mensagem de <em>Minutos de Sabedoria</em> e outra de <em>Vida Feliz</em>.</p>
+                <ul>
+                    <li><strong>↻ Nova Leitura</strong> (tecla <kbd>S</kbd>): por padrão, um subtema só volta a sair depois que todos os outros foram lidos.</li>
+                    <li><strong>Sortear prece</strong> (tecla <kbd>P</kbd>): uma prece da Coletânea (cap. XXVIII).</li>
+                    <li>Temas das <em>Instruções dos Espíritos</em> com várias mensagens aparecem separados por autor; use <kbd>←</kbd> <kbd>→</kbd>.</li>
+                    <li><strong>↻ Nova mensagem</strong> em cada quadro (teclas <kbd>M</kbd> e <kbd>V</kbd>).</li>
+                    <li><kbd>A−</kbd> / <kbd>A+</kbd> mudam o tamanho da letra; <kbd>F</kbd> liga a tela cheia.</li>
+                    <li>Em <strong>Opções</strong>: escolher capítulo e subtema à mão, incluir Prefácio, Introdução e preces no sorteio e recomeçar o ciclo.</li>
+                </ul>
+
+                <div class="stats">
+                    <div class="stat"><span class="stat-number" id="stat-temas">—</span><span class="stat-label">Subtemas</span></div>
+                    <div class="stat"><span class="stat-number" id="stat-msgs">—</span><span class="stat-label">Mensagens</span></div>
+                    <div class="stat"><span class="stat-number">100%</span><span class="stat-label">Gratuito</span></div>
+                    <div class="stat"><span class="stat-number">📱💻</span><span class="stat-label">Celular e PC</span></div>
+                </div>
+
+                <h2>Fontes</h2>
+                <ul>
+                    <li><em>O Evangelho Segundo o Espiritismo</em> — Allan Kardec. Tradução da 3ª edição por: Guillon Ribeiro (FEB). Versão digital de Ery Lopes (2007).</li>
+                    <li><em>Minutos de Sabedoria</em> — C. Torres Pastorino.</li>
+                    <li><em>Vida Feliz</em> — Joanna de Ângelis (Espírito), psicografia de Divaldo Pereira Franco.</li>
+                </ul>
+
+                <h2>Autoria</h2>
+                <p><strong>Antonino Costa da Silva</strong> · Salvador-BA</p>
+
+                <h2>Instale como app</h2>
+                <p>O EvangLar funciona offline e pode ser instalado no celular ou no computador. No Android/Chrome use o botão <strong>Instalar</strong> no topo (ou o menu do navegador → “Instalar app”). No iPhone/iPad, abra no Safari, toque em <strong>Compartilhar</strong> e depois em <strong>Adicionar à Tela de Início</strong>.</p>
+
+                <h2>Contato e redes sociais</h2>
+                <div class="contacts">
+                    <a class="contact-btn" href="mailto:antoninocs@yahoo.com.br"><span data-icon="mail"></span> antoninocs@yahoo.com.br</a>
+                    <a class="contact-btn" href="https://github.com/antoninocs1/EvangLar" target="_blank" rel="noopener noreferrer"><span data-icon="github"></span> GitHub</a>
+                    <a class="contact-btn" href="https://promoverobem.blogspot.com/" target="_blank" rel="noopener noreferrer"><span data-icon="globe"></span> Blog</a>
+                    <a class="contact-btn" href="https://instagram.com/promoverobem" target="_blank" rel="noopener noreferrer"><span data-icon="instagram"></span> @promoverobem</a>
+                </div>
+
+                <p class="visit-counter" id="visit-counter" hidden><span data-icon="eye"></span> <span id="visit-count-label"></span></p>
+            </section>
+        </main>
+    </div>
+
+    <div class="modal" id="install-modal" hidden>
+        <div class="modal-caixa" role="dialog" aria-modal="true" aria-labelledby="install-titulo">
+            <h2 id="install-titulo">Instalar o EvangLar</h2>
+            <ol id="install-steps"></ol>
+            <p class="info" id="install-note"></p>
+            <button class="principal" id="install-ok" type="button">Entendi</button>
+        </div>
+    </div>
+
+    <div class="update-toast" id="update-toast" role="status" hidden>
+        <span>Nova versão do EvangLar disponível.</span>
+        <button class="principal" id="btn-update" type="button">Atualizar</button>
+    </div>
+
+    <script src="hub/icons.js?v=1.000"></script>
+    <script src="dados/evangelho.js?v=1.000"></script>
+    <script src="dados/mensagens.js?v=1.000"></script>
+    <script src="hub/hub.js?v=1.000"></script>
+    <script src="hub/leitura.js?v=1.000"></script>
+    <script src="hub/mensagens.js?v=1.000"></script>
+</body>
+</html>

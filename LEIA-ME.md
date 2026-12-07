@@ -1,0 +1,63 @@
+# EvangLar — Evangelho no Lar
+
+Aplicativo em **HTML, CSS e JavaScript puros** (sem frameworks e sem instalação), no mesmo modelo do MathAcs: menu lateral, tema claro/escuro, PWA e modo offline.
+
+**Versão 1.000**
+
+## Como usar
+Abra `index.html` com dois cliques. Funciona sem internet e sem servidor. Publicado em HTTPS (ex.: GitHub Pages), também pode ser **instalado como app** e funciona offline.
+
+- Ao abrir, a página **já sorteia uma leitura** (com a referência e a tradução logo abaixo) de *O Evangelho Segundo o Espiritismo* e, logo abaixo, uma mensagem de **Minutos de Sabedoria** (C. Torres Pastorino) e outra de **Vida Feliz** (Joanna de Ângelis / Divaldo P. Franco).
+- **↻ Nova Leitura** (`S`): por padrão, um subtema só volta a sair depois que todos os outros foram lidos.
+- **Sortear prece** (`P`): uma prece da Coletânea (cap. XXVIII).
+- Temas das *Instruções dos Espíritos* com várias mensagens aparecem separados por autor: `←` `→`.
+- **Nova mensagem** em cada quadro (`M` Minutos de Sabedoria, `V` Vida Feliz).
+- `A−` / `A+` mudam o tamanho da letra; `F` liga a tela cheia.
+- Menu: **Leitura do Evangelho**, **Mensagens**, **Como fazer o Evangelho no Lar**, **Sobre** e **Outros apps** (MathAcs, SSena, PCF, DinoGames).
+- Topo: instalar como app, limpar cache e carregar a versão atual, tema claro/escuro e efeito lanterna.
+- Aviso de nova versão, letreiro e contador de acessos (só no site publicado).
+- Um link como `index.html#cap12-5` abre direto aquela leitura.
+
+## Rodar localmente e nova versão
+```
+npm start                 # ou: node server.js  ->  http://localhost:8080
+npm run versao            # 1.000 -> 1.001: rodapé, cache do PWA e ?v= dos arquivos
+```
+
+## Publicar (GitHub Pages)
+Ative em *Settings → Pages → Deploy from a branch → main / (root)*; o app fica em `https://antoninocs1.github.io/EvangLar/`.
+
+## Estrutura
+```
+index.html              # páginas: leitura, como fazer, sobre
+manifest.webmanifest    # PWA
+sw.js                   # modo offline (aumente CACHE_VERSION a cada nova versão)
+hub/hub.css             # estilos (menu lateral + leitura + mensagens), tema claro/escuro
+hub/hub.js              # menu, páginas, tema, instalar como app
+hub/icons.js            # ícones SVG e logo
+hub/leitura.js          # sorteio e exibição das leituras do Evangelho
+hub/mensagens.js        # mensagens aleatórias (Minutos de Sabedoria e Vida Feliz)
+dados/evangelho.js      # o livro dividido (capítulo → subtema → mensagem por autor → parágrafos)
+dados/mensagens.js      # 288 mensagens de Minutos de Sabedoria e 200 de Vida Feliz
+assets/                 # logo (evanglar.svg) e ícones PNG do PWA
+ferramentas/            # scripts que geram os dados e os ícones
+```
+
+## Como gerar os dados de novo (opcional)
+Evangelho — Python 3, `pdfplumber` (pip) e `pdftotext` (Poppler):
+```
+pdftotext -bbox-layout livro.pdf bbox.html
+python ferramentas/lines.py livro.pdf lines.json
+python ferramentas/merge.py bbox.html lines.json merged.json
+python ferramentas/build.py merged.json dados/evangelho.js
+```
+Mensagens — Node.js, a partir do widget de mensagens aleatórias do WordPress:
+```
+node ferramentas/mensagens.js "widget.txt" dados/mensagens.js
+```
+Ícones — Python com Pillow: `python ferramentas/icones.py assets/icons`
+
+## Fontes
+- *O Evangelho Segundo o Espiritismo* — Allan Kardec. Tradução de Guillon Ribeiro (FEB), versão digital de Ery Lopes (2007).
+- *Minutos de Sabedoria* — C. Torres Pastorino.
+- *Vida Feliz* — Joanna de Ângelis (Espírito), psicografia de Divaldo Pereira Franco.

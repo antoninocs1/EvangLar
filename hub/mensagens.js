@@ -1,0 +1,46 @@
+// EvangLar — mensagens aleatórias de "Minutos de Sabedoria" e "Vida Feliz"
+// (mesma ideia do widget de mensagens aleatórias). Dados: dados/mensagens.js.
+(() => {
+    const M = window.MENSAGENS;
+    if (!M) return;
+
+    const sorteia = (n) => {
+        const a = new Uint32Array(1);
+        (window.crypto || window.msCrypto).getRandomValues(a);
+        return a[0] % n;
+    };
+
+    const quadros = {};
+    Object.entries({ minutos: "msg-minutos", vidafeliz: "msg-vidafeliz" }).forEach(([id, elId]) => {
+        const el = document.getElementById(elId);
+        const livro = M[id];
+        if (!el || !livro || !livro.mensagens.length) return;
+        let anterior = -1;
+
+        const mostrar = () => {
+            const lista = livro.mensagens;
+            let i;
+            do { i = sorteia(lista.length); } while (lista.length > 1 && i === anterior);
+            anterior = i;
+            const m = lista[i];
+            el.querySelector(".msg-num").textContent = m.n ? `Mensagem ${m.n}` : "";
+            el.querySelector(".msg-texto").textContent = m.t;
+            el.classList.remove("troca");
+            void el.offsetWidth; // reinicia a animação
+            el.classList.add("troca");
+        };
+
+        el.querySelector(".msg-nova").addEventListener("click", mostrar);
+        quadros[id] = mostrar;
+        mostrar();
+    });
+
+    document.addEventListener("keydown", (e) => {
+        if (e.ctrlKey || e.metaKey || e.altKey) return;
+        const tag = (e.target.tagName || "").toLowerCase();
+        if (tag === "select" || tag === "input" || tag === "textarea") return;
+        if (document.getElementById("page-leitura").hidden) return;
+        if ((e.key === "m" || e.key === "M") && quadros.minutos) quadros.minutos();
+        else if ((e.key === "v" || e.key === "V") && quadros.vidafeliz) quadros.vidafeliz();
+    });
+})();

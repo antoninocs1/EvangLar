@@ -1,0 +1,11 @@
+{
+  "name": "evanglar",
+  "version": "1.0.0",
+  "private": true,
+  "description": "EvangLar - Evangelho no Lar: leituras de O Evangelho Segundo o Espiritismo e mensagens de Minutos de Sabedoria e Vida Feliz, em JavaScript/HTML/CSS.",
+  "scripts": {
+    "start": "node server.js",
+    "versao": "node scripts/bump-version.js",
+    "icones": "python ferramentas/icones.py assets/icons"
+  }
+}
