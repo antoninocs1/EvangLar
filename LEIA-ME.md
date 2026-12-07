@@ -2,7 +2,7 @@
 
 Aplicativo em **HTML, CSS e JavaScript puros** (sem frameworks e sem instalação), no mesmo modelo do MathAcs: menu lateral, tema claro/escuro, PWA e modo offline.
 
-**Versão 1.001**
+**Versão 1.002**
 
 ## Como usar
 Abra `index.html` com dois cliques. Funciona sem internet e sem servidor. Publicado em HTTPS (ex.: GitHub Pages), também pode ser **instalado como app** e funciona offline.
@@ -53,6 +53,7 @@ pdftotext -bbox-layout livro.pdf bbox.html
 python ferramentas/lines.py livro.pdf lines.json
 python ferramentas/merge.py bbox.html lines.json merged.json
 python ferramentas/build.py merged.json dados/evangelho.js
+node ferramentas/junta.js dados/evangelho.js   # junta parágrafos quebrados no meio da frase
 ```
 Mensagens — Node.js, a partir do widget de mensagens aleatórias do WordPress:
 ```

@@ -4747,12 +4747,7 @@ const EVANGELHO = {
         },
         {
          "t": "tx",
-         "x": "5. Caridade e humildade, tal a senda única da salvação. Egoísmo e orgulho, tal a da perdição. Este princípio se acha formulado nos seguintes precisos termos: “Amarás a Deus de toda a tua alma e a teu próximo como a ti mesmo; toda a lei e os profetas se acham contidos nesses dois mandamentos.” E, para que não haja equívoco sobre a interpretação do amor de Deus e do próximo, acrescenta: “E aqui está o segundo mandamento que é semelhante ao primeiro”, isto é, que não se pode verdadeiramente amar a Deus sem amar o próximo, nem amar o próximo sem amar a Deus. Logo, tudo o que se faça contra o próximo o mesmo é que fazê-lo contra Deus. Não podendo amar a Deus sem praticar a caridade para com o próximo, todos os deveres do homem se resumem nesta máxima: FORA DA CARIDADE NÃO HÁ"
-        },
-        {
-         "t": "tx",
-         "x": "SALVAÇÃO.",
-         "p": 1
+         "x": "5. Caridade e humildade, tal a senda única da salvação. Egoísmo e orgulho, tal a da perdição. Este princípio se acha formulado nos seguintes precisos termos: “Amarás a Deus de toda a tua alma e a teu próximo como a ti mesmo; toda a lei e os profetas se acham contidos nesses dois mandamentos.” E, para que não haja equívoco sobre a interpretação do amor de Deus e do próximo, acrescenta: “E aqui está o segundo mandamento que é semelhante ao primeiro”, isto é, que não se pode verdadeiramente amar a Deus sem amar o próximo, nem amar o próximo sem amar a Deus. Logo, tudo o que se faça contra o próximo o mesmo é que fazê-lo contra Deus. Não podendo amar a Deus sem praticar a caridade para com o próximo, todos os deveres do homem se resumem nesta máxima: FORA DA CARIDADE NÃO HÁ SALVAÇÃO."
         }
        ],
        "itens": "4 a 5"
@@ -4919,12 +4914,7 @@ const EVANGELHO = {
        "paras": [
         {
          "t": "ev",
-         "x": "4. Tendo Jesus entrado em Jericó, passava pela cidade e havia ali um homem chamado Zaqueu, chefe dos publicanos e muito rico, o qual, desejoso de ver a Jesus, para conhecê-lo, não o conseguia devido à multidão, por ser ele de estatura muito baixa. Por isso, correu à frente da turba e subiu a um sicômoro, para o ver, porquanto ele tinha de passar por ali. Chegando a esse lugar, Jesus dirigiu paro o alto o olhar e, vendo-o, disse-lhe: “Zaqueu, dá-te pressa em descer, porquanto preciso que me hospedes hoje em tua casa”. Zaqueu desceu imediatamente e o recebeu jubiloso. Vendo isso, todos murmuravam, a dizer: “Ele foi hospedar-se em",
-         "p": 1
-        },
-        {
-         "t": "tx",
-         "x": "casa de um homem de má vida”. (Veja-se: “Introdução”, artigo – Publicanos)",
+         "x": "4. Tendo Jesus entrado em Jericó, passava pela cidade e havia ali um homem chamado Zaqueu, chefe dos publicanos e muito rico, o qual, desejoso de ver a Jesus, para conhecê-lo, não o conseguia devido à multidão, por ser ele de estatura muito baixa. Por isso, correu à frente da turba e subiu a um sicômoro, para o ver, porquanto ele tinha de passar por ali. Chegando a esse lugar, Jesus dirigiu paro o alto o olhar e, vendo-o, disse-lhe: “Zaqueu, dá-te pressa em descer, porquanto preciso que me hospedes hoje em tua casa”. Zaqueu desceu imediatamente e o recebeu jubiloso. Vendo isso, todos murmuravam, a dizer: “Ele foi hospedar-se em casa de um homem de má vida”. (Veja-se: “Introdução”, artigo – Publicanos)",
          "p": 1
         },
         {
@@ -6633,12 +6623,7 @@ const EVANGELHO = {
         },
         {
          "t": "tx",
-         "x": "Cumpre, ao demais, se atenda aos costumes e ao caráter dos povos, pelo muito que influem sobre o gênio particular de seus idiomas. Sem esse conhecimento, escapa amiúde o sentido verdadeiro de certas palavras. De uma língua para outra, o mesmo termo se reveste de maior ou menor energia. Pode, numa, envolver injúria ou blasfêmia, e carecer de importância noutra, conforme a idéia que suscite. Na mesma língua, algumas palavras perdem seu valor com o correr dos séculos. Por isso é que uma tradução rigorosamente literal nem sempre exprime perfeitamente o pensamento e que, para manter a exatidão, se tem às vezes de empregar, não termos correspondentes, mas outros equivalentes, ou perífrases. Estas notas encontram aplicação especial na interpretação das Santas Escrituras e, em particular, dos Evangelhos. Se se não tiver em conta o meio em que Jesus vivia, fica-se exposto a equívocos sobre o valor de certas expressões e de certos fatos, em conseqüência do hábito em que se está de assimilar os outros a si próprio. Em todo caso, cumpre despojar o termo odiar da sua acepção moderna, como contrária ao espírito do"
-        },
-        {
-         "t": "tx",
-         "x": "ensino de Jesus. (Veja-se também o cap. XIV, nº 5 e seguintes)",
-         "p": 1
+         "x": "Cumpre, ao demais, se atenda aos costumes e ao caráter dos povos, pelo muito que influem sobre o gênio particular de seus idiomas. Sem esse conhecimento, escapa amiúde o sentido verdadeiro de certas palavras. De uma língua para outra, o mesmo termo se reveste de maior ou menor energia. Pode, numa, envolver injúria ou blasfêmia, e carecer de importância noutra, conforme a idéia que suscite. Na mesma língua, algumas palavras perdem seu valor com o correr dos séculos. Por isso é que uma tradução rigorosamente literal nem sempre exprime perfeitamente o pensamento e que, para manter a exatidão, se tem às vezes de empregar, não termos correspondentes, mas outros equivalentes, ou perífrases. Estas notas encontram aplicação especial na interpretação das Santas Escrituras e, em particular, dos Evangelhos. Se se não tiver em conta o meio em que Jesus vivia, fica-se exposto a equívocos sobre o valor de certas expressões e de certos fatos, em conseqüência do hábito em que se está de assimilar os outros a si próprio. Em todo caso, cumpre despojar o termo odiar da sua acepção moderna, como contrária ao espírito do ensino de Jesus. (Veja-se também o cap. XIV, nº 5 e seguintes)"
         }
        ],
        "itens": "1 a 3",
@@ -7095,12 +7080,7 @@ const EVANGELHO = {
         },
         {
          "t": "tx",
-         "x": "4. Em virtude desse princípio é que os Espíritos não acorrem a poupar o homem ao trabalho das pesquisas, trazendo-lhe, já feitas e prontas a ser utilizadas, descobertas e invenções, de modo a não ter ele mais do que tomar o que lhe ponham nas mãos, sem o incômodo, sequer, de abaixar-se para apanhar, nem mesmo o de pensar. Se assim fosse, o mais preguiçoso poderia enriquecer-se e o mais ignorante tornar-se sábio à custa de nada e ambos se atribuírem o mérito do que não fizeram. Não, os Espíritos não vêm isentar o homem da lei do trabalho: vêm unicamente mostrar-lhe a meta que lhe cumpre atingir e o caminho que a ela conduz, dizendo-lhe: Anda e chegarás. Toparás com pedras; olha e afasta-as tu mesmo. Nós te daremos a força"
-        },
-        {
-         "t": "tx",
-         "x": "necessária, se a quiseres empregar. (O Livro dos Médiuns, 2ª Parte, cap. XXVI, nos 291 e seguintes)",
-         "p": 1
+         "x": "4. Em virtude desse princípio é que os Espíritos não acorrem a poupar o homem ao trabalho das pesquisas, trazendo-lhe, já feitas e prontas a ser utilizadas, descobertas e invenções, de modo a não ter ele mais do que tomar o que lhe ponham nas mãos, sem o incômodo, sequer, de abaixar-se para apanhar, nem mesmo o de pensar. Se assim fosse, o mais preguiçoso poderia enriquecer-se e o mais ignorante tornar-se sábio à custa de nada e ambos se atribuírem o mérito do que não fizeram. Não, os Espíritos não vêm isentar o homem da lei do trabalho: vêm unicamente mostrar-lhe a meta que lhe cumpre atingir e o caminho que a ela conduz, dizendo-lhe: Anda e chegarás. Toparás com pedras; olha e afasta-as tu mesmo. Nós te daremos a força necessária, se a quiseres empregar. (O Livro dos Médiuns, 2ª Parte, cap. XXVI, nos 291 e seguintes)"
         },
         {
          "t": "tx",
@@ -7144,12 +7124,7 @@ const EVANGELHO = {
         },
         {
          "t": "tx",
-         "x": "Não se deve, portanto, ver, nessas palavras, mais do que uma poética alegoria da Providência, que nunca deixa ao abandono os que nela confiam, querendo, todavia, que esses, por seu lado, trabalhem. Se ela nem sempre acode com um auxílio material, inspira as idéias com que se encontram os meios de sair da"
-        },
-        {
-         "t": "tx",
-         "x": "dificuldade. (Cap. XXVII, nº 8)",
-         "p": 1
+         "x": "Não se deve, portanto, ver, nessas palavras, mais do que uma poética alegoria da Providência, que nunca deixa ao abandono os que nela confiam, querendo, todavia, que esses, por seu lado, trabalhem. Se ela nem sempre acode com um auxílio material, inspira as idéias com que se encontram os meios de sair da dificuldade. (Cap. XXVII, nº 8)"
         },
         {
          "t": "tx",
@@ -7205,12 +7180,7 @@ const EVANGELHO = {
         },
         {
          "t": "tx",
-         "x": "O mesmo diz hoje o Espiritismo a seus adeptos: não violenteis nenhuma consciência; a ninguém forceis para que deixe a sua crença, a fim de adotar a vossa; não anatematizeis os que não pensem como vós; acolhei os que venham ter convosco e deixai tranqüilos os que vos repelem. Lembrai-vos das palavras do Cristo. Outrora, o céu era tomado com violência; hoje o é pela brandura. (Cap. IV, nos"
-        },
-        {
-         "t": "tx",
-         "x": "10 e 11)",
-         "p": 1
+         "x": "O mesmo diz hoje o Espiritismo a seus adeptos: não violenteis nenhuma consciência; a ninguém forceis para que deixe a sua crença, a fim de adotar a vossa; não anatematizeis os que não pensem como vós; acolhei os que venham ter convosco e deixai tranqüilos os que vos repelem. Lembrai-vos das palavras do Cristo. Outrora, o céu era tomado com violência; hoje o é pela brandura. (Cap. IV, nos 10 e 11)"
         }
        ],
        "itens": "9 a 11"
@@ -7330,12 +7300,7 @@ const EVANGELHO = {
         },
         {
          "t": "tx",
-         "x": "9. A par da questão moral, apresenta-se uma consideração efetiva não menos importante, que entende com a natureza mesma da faculdade. A mediunidade séria não pode ser e não o será nunca uma profissão, não só porque se desacreditaria moralmente, identificada para logo com a dos ledores da boa sorte, como também porque um obstáculo a isso se opõe. É que se trata de uma faculdade essencialmente móvel, fugidia e mutável, com cuja perenidade, pois, ninguém pode contar. Constituiria, portanto, para o explorador, uma fonte absolutamente incerta de receitas, de natureza a poder faltar-lhe no momento exato em que mais necessária lhe fosse. Coisa diversa é o talento adquirido pelo estudo, pelo trabalho e que, por essa razão mesma, representa uma propriedade da qual naturalmente lícito é, ao seu possuidor, tirar partido. A mediunidade, porém, não é uma arte, nem um talento, pelo que não pode tornar-se uma profissão. Ela não existe sem o concurso dos Espíritos; faltando estes, já não há mediunidade. Pode subsistir a aptidão, mas o seu exercício se anula. Daí vem não haver no mundo um único médium capaz de garantir a obtenção de qualquer fenômeno espírita em dado instante. Explorar alguém a mediunidade é, conseguintemente, dispor de uma coisa da qual não é realmente dono. Afirmar o contrário é enganar a quem paga. Há mais: não é de si próprio que o explorador dispõe; é do concurso dos Espíritos, das almas dos mortos, que ele põe a preço de moeda. Essa idéia causa instintiva repugnância. Foi esse tráfico, degenerado em abuso, explorado pelo charlatanismo, pela ignorância, pela credulidade e pela superstição que motivou a proibição de Moisés. O moderno Espiritismo, compreendendo o lado sério da questão, pelo descrédito a que lançou essa exploração, elevou a mediunidade à categoria de missão. (Veja-se: O Livro dos"
-        },
-        {
-         "t": "tx",
-         "x": "Médiuns, 2ª Parte, cap. XXVIII. – O Céu e o Inferno, 1ª Parte, cap. XI)",
-         "p": 1
+         "x": "9. A par da questão moral, apresenta-se uma consideração efetiva não menos importante, que entende com a natureza mesma da faculdade. A mediunidade séria não pode ser e não o será nunca uma profissão, não só porque se desacreditaria moralmente, identificada para logo com a dos ledores da boa sorte, como também porque um obstáculo a isso se opõe. É que se trata de uma faculdade essencialmente móvel, fugidia e mutável, com cuja perenidade, pois, ninguém pode contar. Constituiria, portanto, para o explorador, uma fonte absolutamente incerta de receitas, de natureza a poder faltar-lhe no momento exato em que mais necessária lhe fosse. Coisa diversa é o talento adquirido pelo estudo, pelo trabalho e que, por essa razão mesma, representa uma propriedade da qual naturalmente lícito é, ao seu possuidor, tirar partido. A mediunidade, porém, não é uma arte, nem um talento, pelo que não pode tornar-se uma profissão. Ela não existe sem o concurso dos Espíritos; faltando estes, já não há mediunidade. Pode subsistir a aptidão, mas o seu exercício se anula. Daí vem não haver no mundo um único médium capaz de garantir a obtenção de qualquer fenômeno espírita em dado instante. Explorar alguém a mediunidade é, conseguintemente, dispor de uma coisa da qual não é realmente dono. Afirmar o contrário é enganar a quem paga. Há mais: não é de si próprio que o explorador dispõe; é do concurso dos Espíritos, das almas dos mortos, que ele põe a preço de moeda. Essa idéia causa instintiva repugnância. Foi esse tráfico, degenerado em abuso, explorado pelo charlatanismo, pela ignorância, pela credulidade e pela superstição que motivou a proibição de Moisés. O moderno Espiritismo, compreendendo o lado sério da questão, pelo descrédito a que lançou essa exploração, elevou a mediunidade à categoria de missão. (Veja-se: O Livro dos Médiuns, 2ª Parte, cap. XXVIII. – O Céu e o Inferno, 1ª Parte, cap. XI)"
         },
         {
          "t": "tx",
@@ -7573,12 +7538,7 @@ const EVANGELHO = {
        "paras": [
         {
          "t": "tx",
-         "x": "18. Os Espíritos sofredores reclamam preces e estas lhes são proveitosas, porque, verificando que há quem neles pense, menos abandonados se sentem, menos infelizes. Entretanto, a prece tem sobre eles ação mais direta: reanima-os, incute-lhes o desejo de se elevarem pelo arrependimento e pela reparação e, possivelmente, desvia-lhes do mal o pensamento. É nesse sentido que lhes pode não só aliviar,"
-        },
-        {
-         "t": "tx",
-         "x": "como abreviar os sofrimentos. (Veja-se: O Céu e o Inferno, 2ª Parte – “Exemplos”)",
-         "p": 1
+         "x": "18. Os Espíritos sofredores reclamam preces e estas lhes são proveitosas, porque, verificando que há quem neles pense, menos abandonados se sentem, menos infelizes. Entretanto, a prece tem sobre eles ação mais direta: reanima-os, incute-lhes o desejo de se elevarem pelo arrependimento e pela reparação e, possivelmente, desvia-lhes do mal o pensamento. É nesse sentido que lhes pode não só aliviar, como abreviar os sofrimentos. (Veja-se: O Céu e o Inferno, 2ª Parte – “Exemplos”)"
         },
         {
          "t": "tx",
@@ -7618,12 +7578,7 @@ const EVANGELHO = {
         },
         {
          "t": "tx",
-         "x": "Assim, o Espírito culpado e infeliz pode sempre salvar-se a si mesmo: a lei de Deus estabelece a condição em que se lhe torna possível fazê-lo. O que as mais das vezes lhe falta é a vontade, a força, a coragem. Se, por nossas preces, lhe inspiramos essa vontade, se o amparamos e animamos; se, pelos nossos conselhos, lhe damos as luzes de que carece, em lugar de pedirmos a Deus que derrogue a sua lei, tornamo-nos instrumentos da execução de outra lei, também sua, a de amor e de caridade, execução em que, desse modo, ele nos permite participar, dando nós"
-        },
-        {
-         "t": "tx",
-         "x": "mesmos, com isso, uma prova de caridade. (Veja-se O Céu e o Inferno, 1ª Parte, caps. IV, VII, VIII.)",
-         "p": 1
+         "x": "Assim, o Espírito culpado e infeliz pode sempre salvar-se a si mesmo: a lei de Deus estabelece a condição em que se lhe torna possível fazê-lo. O que as mais das vezes lhe falta é a vontade, a força, a coragem. Se, por nossas preces, lhe inspiramos essa vontade, se o amparamos e animamos; se, pelos nossos conselhos, lhe damos as luzes de que carece, em lugar de pedirmos a Deus que derrogue a sua lei, tornamo-nos instrumentos da execução de outra lei, também sua, a de amor e de caridade, execução em que, desse modo, ele nos permite participar, dando nós mesmos, com isso, uma prova de caridade. (Veja-se O Céu e o Inferno, 1ª Parte, caps. IV, VII, VIII.)"
         }
        ],
        "itens": "18 a 21"
@@ -7860,12 +7815,7 @@ const EVANGELHO = {
         },
         {
          "t": "tx",
-         "x": "Preserva-nos, ó meu Deus, de invejar os que possuem o que não temos, nem mesmo os que dispõem do supérfluo, ao passo que a nós nos falta o necessário. Perdoa-lhes, se esquecem a lei de caridade e de amor do próximo, que lhes"
-        },
-        {
-         "t": "tx",
-         "x": "ensinaste. (Cap. XVI, nº 8)",
-         "p": 1
+         "x": "Preserva-nos, ó meu Deus, de invejar os que possuem o que não temos, nem mesmo os que dispõem do supérfluo, ao passo que a nós nos falta o necessário. Perdoa-lhes, se esquecem a lei de caridade e de amor do próximo, que lhes ensinaste. (Cap. XVI, nº 8)"
         },
         {
          "t": "tx",
@@ -7905,21 +7855,11 @@ const EVANGELHO = {
         },
         {
          "t": "tx",
-         "x": "Cada imperfeição é uma porta aberta à influência deles, ao passo que são impotentes e renunciam a toda tentativa contra os seres perfeitos. É inútil tudo o que possamos fazer para afastá-los, se não lhes opusermos decidida e inabalável vontade de permanecer no bem e absoluta renunciação ao mal. Contra nós mesmos, pois, é que precisamos dirigir os nossos esforços e, se o fizermos, os maus Espíritos naturalmente se afastarão, porquanto o mal é que os atrai, ao passo que o bem os"
+         "x": "Cada imperfeição é uma porta aberta à influência deles, ao passo que são impotentes e renunciam a toda tentativa contra os seres perfeitos. É inútil tudo o que possamos fazer para afastá-los, se não lhes opusermos decidida e inabalável vontade de permanecer no bem e absoluta renunciação ao mal. Contra nós mesmos, pois, é que precisamos dirigir os nossos esforços e, se o fizermos, os maus Espíritos naturalmente se afastarão, porquanto o mal é que os atrai, ao passo que o bem os repele. (Veja-se aqui adiante: “Preces pelos obsidiados”.)"
         },
         {
          "t": "tx",
-         "x": "repele. (Veja-se aqui adiante: “Preces pelos obsidiados”.)",
-         "p": 1
-        },
-        {
-         "t": "tx",
-         "x": "Senhor, ampara-nos em nossa fraqueza; inspira-nos, pelos nossos anjos guardiães e pelos bons Espíritos, a vontade de nos corrigirmos de todas as imperfeições a fim de obstarmos aos Espíritos maus o acesso à nossa alma. (Veja-se"
-        },
-        {
-         "t": "tx",
-         "x": "aqui adiante o nº 11.)",
-         "p": 1
+         "x": "Senhor, ampara-nos em nossa fraqueza; inspira-nos, pelos nossos anjos guardiães e pelos bons Espíritos, a vontade de nos corrigirmos de todas as imperfeições a fim de obstarmos aos Espíritos maus o acesso à nossa alma. (Veja-se aqui adiante o nº 11.)"
         },
         {
          "t": "tx",
@@ -8741,12 +8681,7 @@ const EVANGELHO = {
         },
         {
          "t": "tx",
-         "x": "Desejo, para experimentar a sinceridade do que digo, que ocasião se me apresente de lhe ser útil; mas, sobretudo, ó meu Deus, preserva-me de fazê-lo por orgulho ou ostentação, abatendo-o com uma generosidade humilhante, o que me acarretaria a perda do fruto da minha ação, pois, nesse caso, eu mereceria me fossem aplicadas estas palavras do Cristo: Já recebeste a tua recompensa. (Cap. XIII, nº 1 e"
-        },
-        {
-         "t": "tx",
-         "x": "seguintes)",
-         "p": 1
+         "x": "Desejo, para experimentar a sinceridade do que digo, que ocasião se me apresente de lhe ser útil; mas, sobretudo, ó meu Deus, preserva-me de fazê-lo por orgulho ou ostentação, abatendo-o com uma generosidade humilhante, o que me acarretaria a perda do fruto da minha ação, pois, nesse caso, eu mereceria me fossem aplicadas estas palavras do Cristo: Já recebeste a tua recompensa. (Cap. XIII, nº 1 e seguintes)"
         }
        ],
        "itens": "46 a 47"
@@ -8880,12 +8815,7 @@ const EVANGELHO = {
         },
         {
          "t": "tx",
-         "x": "Bons Espíritos que presidistes ao seu nascimento e que tendes de acompanhá-lo no curso de sua existência, não o abandoneis. Afastai dele os maus Espíritos que tentem orientá-lo para o mal. Dai-lhe forças para lhes resistir às sugestões e coragem para sofrer com paciência e resignação as provas que o esperam"
-        },
-        {
-         "t": "tx",
-         "x": "na Terra. (Cap. XIV, nº 9)",
-         "p": 1
+         "x": "Bons Espíritos que presidistes ao seu nascimento e que tendes de acompanhá-lo no curso de sua existência, não o abandoneis. Afastai dele os maus Espíritos que tentem orientá-lo para o mal. Dai-lhe forças para lhes resistir às sugestões e coragem para sofrer com paciência e resignação as provas que o esperam na Terra. (Cap. XIV, nº 9)"
         },
         {
          "t": "tx",
@@ -9342,12 +9272,7 @@ const EVANGELHO = {
         },
         {
          "t": "tx",
-         "x": "Dá, ó meu Deus, que esta enfermidade seja para mim um aviso salutar e me leve a refletir sobre a minha conduta. Aceito-a como uma expiação do passado e como uma prova para a minha fé e a minha submissão à tua santa vontade. (Veja-se a"
-        },
-        {
-         "t": "tx",
-         "x": "prece nº 40.)",
-         "p": 1
+         "x": "Dá, ó meu Deus, que esta enfermidade seja para mim um aviso salutar e me leve a refletir sobre a minha conduta. Aceito-a como uma expiação do passado e como uma prova para a minha fé e a minha submissão à tua santa vontade. (Veja-se a prece nº 40.)"
         },
         {
          "t": "tx",
@@ -9359,12 +9284,7 @@ const EVANGELHO = {
         },
         {
          "t": "tx",
-         "x": "Inspirai-lhe a paciência e a submissão à vontade de Deus; dai-lhe a força de suportar suas dores com resignação cristã, a fim de que não perca o fruto desta"
-        },
-        {
-         "t": "tx",
-         "x": "prova. (Veja-se a prece nº 57.)",
-         "p": 1
+         "x": "Inspirai-lhe a paciência e a submissão à vontade de Deus; dai-lhe a força de suportar suas dores com resignação cristã, a fim de que não perca o fruto desta prova. (Veja-se a prece nº 57.)"
         },
         {
          "t": "tx",
