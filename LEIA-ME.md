@@ -2,14 +2,15 @@
 
 Aplicativo em **HTML, CSS e JavaScript puros** (sem frameworks e sem instalação), no mesmo modelo do MathAcs: menu lateral, tema claro/escuro, PWA e modo offline.
 
-**Versão 1.006**
+**Versão 1.007**
 
 ## Como usar
-Abra `index.html` com dois cliques. Funciona sem internet e sem servidor. Publicado em HTTPS (ex.: GitHub Pages), também pode ser **instalado como app** e funciona offline.
+Abra `index.html` com dois cliques. Funciona sem internet e sem servidor. Publicado em HTTPS (GitHub Pages ou Vercel), também pode ser **instalado como app** e funciona offline.
 
 - Ao abrir, a página **já abre uma nova leitura** (com a referência e a tradução logo abaixo) de *O Evangelho Segundo o Espiritismo* e, logo abaixo, uma mensagem de **Minutos de Sabedoria** (C. Torres Pastorino) e outra de **Vida Feliz** (Joanna de Ângelis / Divaldo P. Franco).
 - **↻ Nova Leitura** (`S`): por padrão, um subtema só volta a sair depois que todos os outros foram lidos.
 - **↻ Prece Espírita** (`P`): uma prece da Coletânea (cap. XXVIII).
+- **← Trecho anterior / Próximo trecho →** (`←` `→`): segue o livro na ordem, mensagem por mensagem; no começo e no fim de cada capítulo aparece *Início do Capítulo …* / *Fim do Capítulo …*.
 - **Pesquisar** (caixa com lupa, tecla `/`): procura palavras ou frases nas leituras, em Minutos de Sabedoria e em Vida Feliz (ignora acentos); clique no resultado para abrir.
 - O livro ao lado do título balança e passa as páginas quando uma leitura é escolhida.
 - Temas das *Instruções dos Espíritos* com várias mensagens aparecem separados por autor: `←` `→`.
@@ -32,8 +33,13 @@ npm start                 # ou: node server.js  ->  http://localhost:8080
 npm run versao            # 1.000 -> 1.001: rodapé, cache do PWA e ?v= dos arquivos
 ```
 
-## Publicar (GitHub Pages)
-Ative em *Settings → Pages → Deploy from a branch → main / (root)*; o app fica em `https://antoninocs1.github.io/EvangLar/`.
+## Publicar
+Cada `git push` no `main` atualiza os dois endereços:
+
+- **GitHub Pages** — `https://antoninocs1.github.io/EvangLar/`. Ative em *Settings → Pages → Deploy from a branch → main / (root)*.
+- **Vercel** — `https://evanglar1.vercel.app/`. Projeto ligado ao repositório em *Settings → Git*; em *Build and Deployment*, **Framework Preset: Other**, sem comando de build e com a raiz (`./`) como pasta. (Com o preset *Node*, detectado por causa do `package.json`, o site dá 404.)
+
+Os dados do navegador (favoritos, histórico, lembrete) ficam em cada endereço e não passam de um para o outro.
 
 ## Estrutura
 ```

@@ -23,6 +23,9 @@
     });
   });
   const porId = Object.fromEntries(SECOES.map((s) => [s.id, s]));
+  // O livro em sequência, mensagem por mensagem: [{ s: subtema, b: índice da mensagem }].
+  const SEQ = SECOES.flatMap((s) => s.sec.blocos.map((_, b) => ({ s, b })));
+  const posSeq = Object.fromEntries(SEQ.map((x, i) => [x.s.id + '.' + x.b, i]));
 
   const ehPrece = (s) => s.cap.id === 'cap28';
   const ehIntro = (s) => s.cap.id === 'prefacio' || s.cap.id === 'introducao';
@@ -221,7 +224,15 @@
     const fr = idioma === 'fr' ? parasFrances(secao, b) : null;
     const tf = fr ? titulosFrances(secao, b) : null;
 
+    // Início / fim do capítulo, para quem segue o livro em sequência.
+    const iSeq = posSeq[secao.id + '.' + estado.bloco];
+    const limite = {
+      inicio: iSeq === 0 || SEQ[iSeq - 1].s.cap !== cap,
+      fim: iSeq === SEQ.length - 1 || SEQ[iSeq + 1].s.cap !== cap,
+    };
+
     let html = '';
+    if (limite.inicio) html += `<p class="limite-cap"${tf ? ' lang="fr"' : ''}>${esc(avisoLimite('inicio', !!tf))}</p>`;
     if (tf) {
       html += `<div lang="fr"><p class="capitulo">${esc(tf.rotulo)}${tf.grupo ? ' · ' + esc(tf.grupo) : ''}</p>`;
       if (cap.num) html += `<p class="titulo-cap">${esc(tf.capitulo)}</p>`;
@@ -247,6 +258,7 @@
 
     if (fr) html += htmlFrances(fr);
     else html += htmlParagrafos(b.paras, mapa);
+    if (limite.fim) html += `<p class="limite-cap fim"${fr ? ' lang="fr"' : ''}>${esc(avisoLimite('fim', !!fr))}</p>`;
 
     const mostraAutor = !fr && (sec.parte === 'instrucoes' || cap.id === 'prefacio');   // em francês a assinatura já vem no texto
     if (mostraAutor && b.autor && b.autor !== 'Allan Kardec') {
@@ -290,6 +302,12 @@
       $('btnProx').disabled = estado.bloco === blocos.length - 1;
     } else nav.hidden = true;
 
+    const doCap = SEQ.filter((x) => x.s.cap === cap);
+    $('navSeq').hidden = false;
+    $('posSeq').textContent = `${cap.num ? cap.rotulo : cap.titulo} · trecho ${doCap.findIndex((x) => x.s === secao && x.b === estado.bloco) + 1} de ${doCap.length}`;
+    $('btnSeqAnt').disabled = iSeq === 0;
+    $('btnSeqProx').disabled = iSeq === SEQ.length - 1;
+
     sincronizaSelects();
     atualizaInfo();
     document.dispatchEvent(new CustomEvent('evlar:leitura'));
@@ -306,6 +324,28 @@
       capitulo: cap.num ? `${cap.rotulo} – ${cap.titulo}` : cap.rotulo,
       autor: sec.blocos.length > 1 && b.autor ? b.autor : '',
     };
+  }
+
+  // "Início do Capítulo V – ..." / "Fim do Capítulo V – ..." (em francês quando o original está na tela).
+  function avisoLimite(qual, emFrances) {
+    const { cap } = estado.secao;
+    if (emFrances) {
+      const nome = cap.id === 'prefacio' ? 'la Préface' : cap.id === 'introducao' ? 'l’Introduction'
+        : `${cap.rotulo.replace('Capítulo', 'Chapitre')} – ${F.capitulos[cap.id]?.titulo || cap.titulo}`;
+      return (qual === 'inicio' ? 'Début ' : 'Fin ') + (cap.num ? 'du ' + nome : 'de ' + nome);
+    }
+    const nome = cap.id === 'prefacio' ? 'do Prefácio' : cap.id === 'introducao' ? 'da Introdução'
+      : `do ${cap.rotulo} – ${cap.titulo}`;
+    return (qual === 'inicio' ? 'Início ' : 'Fim ') + nome;
+  }
+
+  // Trecho anterior / próximo do livro (passa pelas mensagens de cada tema e segue para o tema seguinte).
+  function seguir(d) {
+    if (!estado.secao) return;
+    const x = SEQ[posSeq[estado.secao.id + '.' + estado.bloco] + d];
+    if (!x) return;
+    mostrar(x.s, x.b);
+    leitura.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
   function mudaBloco(d) {
@@ -365,6 +405,8 @@
   window.EVLAR_LEITURA = { secoes: SECOES, atual, abrir(id, bloco) { const s = porId[id]; if (s) { mostrar(s, bloco || 0); folhear(); } } };
   $('btnAnt').addEventListener('click', () => mudaBloco(-1));
   $('btnProx').addEventListener('click', () => mudaBloco(1));
+  $('btnSeqAnt').addEventListener('click', () => seguir(-1));
+  $('btnSeqProx').addEventListener('click', () => seguir(1));
   $('btnLimpar').addEventListener('click', () => { store.set('lidos', []); store.set('precesLidas', []); atualizaInfo(); });
 
   let tam = store.get('tam', 1.15);
@@ -399,8 +441,8 @@
     if (tag === 'select' || tag === 'input' || tag === 'textarea') return;
     if ($('page-leitura').hidden) return;
     const k = e.key;
-    if (k === 'ArrowRight' || k === 'n' || k === 'N') { mudaBloco(1); e.preventDefault(); }
-    else if (k === 'ArrowLeft') { mudaBloco(-1); e.preventDefault(); }
+    if (k === 'ArrowRight' || k === 'n' || k === 'N') { seguir(1); e.preventDefault(); }
+    else if (k === 'ArrowLeft') { seguir(-1); e.preventDefault(); }
     else if (k === 's' || k === 'S') $('btnSortear').click();
     else if (k === 'p' || k === 'P') $('btnPrece').click();
     else if (k === 'f' || k === 'F') telaCheia();

@@ -23,7 +23,7 @@
             document.documentElement.setAttribute("data-theme", tema);
         })();
     </script>
-    <link rel="stylesheet" href="hub/hub.css?v=1.006">
+    <link rel="stylesheet" href="hub/hub.css?v=1.007">
 </head>
 <body>
     <div class="app">
@@ -198,6 +198,12 @@
                     <button id="btnProx" aria-label="Próxima mensagem">Próxima →</button>
                 </nav>
 
+                <nav id="navSeq" class="nav-seq" aria-label="Seguir o livro em sequência" hidden>
+                    <button id="btnSeqAnt" title="Trecho anterior do livro (atalho: ←)">← Trecho anterior</button>
+                    <span id="posSeq"></span>
+                    <button id="btnSeqProx" title="Próximo trecho do livro (atalho: →)">Próximo trecho →</button>
+                </nav>
+
                 <div class="ferramentas">
                     <button id="btnMenor" title="Diminuir letra">A−</button>
                     <button id="btnMaior" title="Aumentar letra">A+</button>
@@ -238,7 +244,7 @@
                     </article>
                 </section>
 
-                <p class="atalhos">Atalhos: <kbd>S</kbd> nova leitura · <kbd>P</kbd> prece · <kbd>/</kbd> pesquisar · <kbd>←</kbd> <kbd>→</kbd> outros autores do tema · <kbd>M</kbd> <kbd>V</kbd> novas mensagens · <kbd>O</kbd> ouvir · <kbd>F</kbd> tela cheia · <kbd>T</kbd> modo TV · <kbd>L</kbd> original em francês</p>
+                <p class="atalhos">Atalhos: <kbd>S</kbd> nova leitura · <kbd>P</kbd> prece · <kbd>/</kbd> pesquisar · <kbd>←</kbd> <kbd>→</kbd> trecho anterior / próximo · <kbd>M</kbd> <kbd>V</kbd> novas mensagens · <kbd>O</kbd> ouvir · <kbd>F</kbd> tela cheia · <kbd>T</kbd> modo TV · <kbd>L</kbd> original em francês</p>
                 <p class="rodape" id="fonte"></p>
                 <p class="centro-contador"><span class="visit-counter" data-visitas hidden><span data-icon="eye"></span> <span class="visit-count-label"></span></span></p>
             </section>
@@ -676,6 +682,7 @@
                     <li><strong>↻ Nova Leitura</strong> (tecla <kbd>S</kbd>): por padrão, um subtema só volta a sair depois que todos os outros foram lidos.</li>
                     <li><strong>↻ Prece Espírita</strong> (tecla <kbd>P</kbd>): uma prece da Coletânea (cap. XXVIII).</li>
                     <li>Temas das <em>Instruções dos Espíritos</em> com várias mensagens aparecem separados por autor; use <kbd>←</kbd> <kbd>→</kbd>.</li>
+                    <li><strong>← Trecho anterior</strong> e <strong>Próximo trecho →</strong> seguem o livro na ordem, mensagem por mensagem; no começo e no fim de cada capítulo aparece o aviso <em>Início do Capítulo…</em> / <em>Fim do Capítulo…</em>.</li>
                     <li><strong>↻ Nova mensagem</strong> em cada quadro (teclas <kbd>M</kbd> e <kbd>V</kbd>).</li>
                     <li><strong>Pesquisar</strong> (tecla <kbd>/</kbd>): procura uma palavra ou frase nas leituras do Evangelho, em Minutos de Sabedoria e em Vida Feliz.</li>
                     <li><kbd>A−</kbd> / <kbd>A+</kbd> mudam o tamanho da letra; <kbd>F</kbd> liga a tela cheia.</li>
@@ -742,15 +749,15 @@
         <button class="principal" id="btn-update" type="button">Atualizar</button>
     </div>
 
-    <script src="hub/icons.js?v=1.006"></script>
-    <script src="dados/evangelho.js?v=1.006"></script>
-    <script src="dados/evangile.js?v=1.006"></script>
-    <script src="dados/mensagens.js?v=1.006"></script>
-    <script src="hub/hub.js?v=1.006"></script>
-    <script src="hub/leitura.js?v=1.006"></script>
-    <script src="hub/mensagens.js?v=1.006"></script>
-    <script src="hub/busca.js?v=1.006"></script>
-    <script src="hub/acoes.js?v=1.006"></script>
-    <script src="hub/meu.js?v=1.006"></script>
+    <script src="hub/icons.js?v=1.007"></script>
+    <script src="dados/evangelho.js?v=1.007"></script>
+    <script src="dados/evangile.js?v=1.007"></script>
+    <script src="dados/mensagens.js?v=1.007"></script>
+    <script src="hub/hub.js?v=1.007"></script>
+    <script src="hub/leitura.js?v=1.007"></script>
+    <script src="hub/mensagens.js?v=1.007"></script>
+    <script src="hub/busca.js?v=1.007"></script>
+    <script src="hub/acoes.js?v=1.007"></script>
+    <script src="hub/meu.js?v=1.007"></script>
 </body>
 </html>
