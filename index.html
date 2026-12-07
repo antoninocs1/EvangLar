@@ -23,7 +23,7 @@
             document.documentElement.setAttribute("data-theme", tema);
         })();
     </script>
-    <link rel="stylesheet" href="hub/hub.css?v=1.008">
+    <link rel="stylesheet" href="hub/hub.css?v=1.009">
 </head>
 <body>
     <div class="app">
@@ -253,13 +253,20 @@
                 </section>
 
                 <p class="atalhos">Atalhos: <kbd>S</kbd> nova leitura · <kbd>P</kbd> prece · <kbd>/</kbd> pesquisar · <kbd>←</kbd> <kbd>→</kbd> trecho anterior / próximo · <kbd>M</kbd> <kbd>V</kbd> novas mensagens · <kbd>O</kbd> ouvir · <kbd>F</kbd> tela cheia · <kbd>T</kbd> modo TV · <kbd>L</kbd> original em francês</p>
-                <p class="rodape" id="fonte"></p>
-                <p class="centro-contador"><span class="visit-counter" data-visitas hidden><span data-icon="eye"></span> <span class="visit-count-label"></span></span></p>
-                <!-- visitantes por país (Flag Counter); some sem internet -->
-                <div class="flag-counter">
-                    <a href="https://info.flagcounter.com/2GiF" target="_blank" rel="noopener"><img src="https://s05.flagcounter.com/count2/2GiF/bg_FFFFFF/txt_000000/border_CCCCCC/columns_2/maxflags_10/viewers_0/labels_0/pageviews_0/flags_0/percent_0/" alt="Visitantes por país (Flag Counter)" width="230" onerror="this.closest('.flag-counter').hidden = true"></a>
-                    <a class="flag-mais" href="https://s05.flagcounter.com/more/2GiF/" target="_blank" rel="noopener">Ver todos os países e estatísticas →</a>
-                </div>
+                <footer class="rodape-site">
+                    <p class="rodape" id="fonte"></p>
+                    <!-- visitantes: contador de acessos e Flag Counter (só no site publicado) -->
+                    <section class="visitas" id="visitas" aria-labelledby="visitasTitulo" hidden>
+                        <h2 class="visitas-titulo" id="visitasTitulo"><span data-icon="eye"></span> Visitantes</h2>
+                        <p class="centro-contador"><span class="visit-counter" data-visitas hidden><span class="visit-count-label"></span></span></p>
+                        <div class="flag-counter" hidden>
+                            <a class="flag-quadro" href="https://s05.flagcounter.com/more/2GiF/" target="_blank" rel="noopener" title="Ver todos os países e estatísticas">
+                                <img data-src="https://s05.flagcounter.com/count2/2GiF/bg_FFFFFF/txt_000000/border_CCCCCC/columns_2/maxflags_10/viewers_0/labels_0/pageviews_0/flags_0/percent_0/" alt="Visitantes por país (Flag Counter)" width="230">
+                            </a>
+                            <a class="flag-mais" href="https://s05.flagcounter.com/more/2GiF/" target="_blank" rel="noopener">Ver todos os países e estatísticas →</a>
+                        </div>
+                    </section>
+                </footer>
             </section>
 
             <!-- ==================== Como fazer ==================== -->
@@ -762,15 +769,15 @@
         <button class="principal" id="btn-update" type="button">Atualizar</button>
     </div>
 
-    <script src="hub/icons.js?v=1.008"></script>
-    <script src="dados/evangelho.js?v=1.008"></script>
-    <script src="dados/evangile.js?v=1.008"></script>
-    <script src="dados/mensagens.js?v=1.008"></script>
-    <script src="hub/hub.js?v=1.008"></script>
-    <script src="hub/leitura.js?v=1.008"></script>
-    <script src="hub/mensagens.js?v=1.008"></script>
-    <script src="hub/busca.js?v=1.008"></script>
-    <script src="hub/acoes.js?v=1.008"></script>
-    <script src="hub/meu.js?v=1.008"></script>
+    <script src="hub/icons.js?v=1.009"></script>
+    <script src="dados/evangelho.js?v=1.009"></script>
+    <script src="dados/evangile.js?v=1.009"></script>
+    <script src="dados/mensagens.js?v=1.009"></script>
+    <script src="hub/hub.js?v=1.009"></script>
+    <script src="hub/leitura.js?v=1.009"></script>
+    <script src="hub/mensagens.js?v=1.009"></script>
+    <script src="hub/busca.js?v=1.009"></script>
+    <script src="hub/acoes.js?v=1.009"></script>
+    <script src="hub/meu.js?v=1.009"></script>
 </body>
 </html>

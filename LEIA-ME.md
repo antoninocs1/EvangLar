@@ -2,7 +2,7 @@
 
 Aplicativo em **HTML, CSS e JavaScript puros** (sem frameworks e sem instalação), no mesmo modelo do MathAcs: menu lateral, tema claro/escuro, PWA e modo offline.
 
-**Versão 1.008**
+**Versão 1.009**
 
 ## Como usar
 Abra `index.html` com dois cliques. Funciona sem internet e sem servidor. Publicado em HTTPS (GitHub Pages ou Vercel), também pode ser **instalado como app** e funciona offline.
@@ -24,7 +24,7 @@ Abra `index.html` com dois cliques. Funciona sem internet e sem servidor. Public
 - **Meu Evangelho**: favoritos, histórico dos encontros (botão **Registrar** ou ao concluir o roteiro) e lembrete semanal (notificação, com o app aberto ou instalado, e evento na agenda do celular). Tudo fica guardado só neste aparelho (`localStorage`); limpar o cache pelo botão do topo não apaga esses dados.
 - Menu: **Início**, **Leitura do Evangelho**, **Mensagens**, **Como fazer o Evangelho no Lar**, **Roteiro**, **Meu Evangelho**, **Sobre** e **Outros apps** (MathAcs, SSena, PCF, DinoGames).
 - Topo: instalar como app, limpar cache e carregar a versão atual, tema claro/escuro e efeito lanterna.
-- Aviso de nova versão, letreiro e contador de acessos (só no site publicado); no fim da página, o quadro de **visitantes por país** (Flag Counter) com o link *Ver todos os países e estatísticas*.
+- Aviso de nova versão e letreiro. No rodapé, o cartão **Visitantes** junta o contador de acessos e o quadro de visitantes por país (Flag Counter, com o link *Ver todos os países e estatísticas*); os dois só aparecem e só contam no site publicado (abrir o arquivo no computador não conta visita).
 - Um link como `index.html#cap12-5` abre direto aquela leitura.
 
 ## Rodar localmente e nova versão

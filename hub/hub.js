@@ -9,7 +9,7 @@
     const themeMeta = document.querySelector('meta[name="theme-color"]');
     const mobileQuery = window.matchMedia("(max-width: 860px)");
 
-    const APP_VERSION = "1.008";
+    const APP_VERSION = "1.009";
     $("app-version").textContent = `EvangLar · versão ${APP_VERSION}`;
 
     const storage = {
@@ -210,9 +210,20 @@
     window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); installPrompt = e; syncInstall(); });
     window.addEventListener("appinstalled", () => { installPrompt = null; syncInstall(); });
 
-    // ---------- contador de acessos (Abacus, sem cadastro) ----------
+    // ---------- contador de acessos (Abacus, sem cadastro) e Flag Counter ----------
+    // Só no site publicado: abrir o arquivo no computador não conta visita.
+    const publicado = !(location.protocol === "file:" || location.hostname === "localhost" || location.hostname === "127.0.0.1");
+    const mostraVisitas = () => { const v = $("visitas"); if (v) v.hidden = false; };
+    const flagCounter = () => {
+        const bloco = document.querySelector(".flag-counter");
+        const img = bloco?.querySelector("img[data-src]");
+        if (!publicado || !img) return;
+        img.addEventListener("load", () => { bloco.hidden = false; mostraVisitas(); }, { once: true });
+        img.addEventListener("error", () => { bloco.hidden = true; }, { once: true });   // sem internet
+        img.src = img.dataset.src;
+    };
     const countVisit = async () => {
-        if (location.protocol === "file:" || location.hostname === "localhost" || location.hostname === "127.0.0.1") return;
+        if (!publicado) return;
         try {
             const res = await fetch("https://abacus.jasoncameron.dev/hit/evanglar-app/visits", { cache: "no-store" });
             if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -222,6 +233,7 @@
                 el.querySelector(".visit-count-label").textContent = texto;
                 el.hidden = false;
             });
+            mostraVisitas();
         } catch (err) {
             console.warn("[EvangLar] Contador de acessos indisponível:", err.message);
         }
@@ -245,4 +257,5 @@
     window.addEventListener("popstate", route);
     route();
     countVisit();
+    flagCounter();
 })();

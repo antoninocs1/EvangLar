@@ -210,7 +210,7 @@ sup.chamada a { color: var(--destaque); text-decoration: none; font-size: .75em;
 
 /* ---------- tela cheia: só a leitura e as mensagens ---------- */
 body.tela-cheia .sidebar, body.tela-cheia .topbar, body.tela-cheia .topo,
-body.tela-cheia .painel, body.tela-cheia .atalhos, body.tela-cheia .rodape { display: none; }
+body.tela-cheia .painel, body.tela-cheia .atalhos, body.tela-cheia .rodape-site { display: none; }
 body.tela-cheia .page { max-width: 900px; padding-top: 1.5rem; }
 
 /* ---------- celular ---------- */
@@ -229,7 +229,7 @@ body.tela-cheia .page { max-width: 900px; padding-top: 1.5rem; }
   .topo h1 { font-size: 1.7rem; }
 }
 @media print {
-  .sidebar, .topbar, .painel, .flag-counter, .nav-autores, .nav-seq, .ferramentas, .atalhos, .topo .sub, .msg-nav, .acoes, .roteiro-pill, .faixa-lembrete { display: none !important; }
+  .sidebar, .topbar, .painel, .visitas, .nav-autores, .nav-seq, .ferramentas, .atalhos, .topo .sub, .msg-nav, .acoes, .roteiro-pill, .faixa-lembrete { display: none !important; }
   .leitura, .mensagem { border: none; padding: 0; box-shadow: none; }
 }
 
@@ -362,14 +362,24 @@ body.tela-cheia .page { max-width: 900px; padding-top: 1.5rem; }
 .livro-anim { width: 2.9rem; }
 @media (prefers-reduced-motion: reduce) { .livro-anim .raios { animation: none; } }
 
-/* contador de acessos (igual aos outros apps) */
-.centro-contador { text-align: center; margin: .8rem 0 0; }
-.centro-contador .visit-counter { display: inline-flex; margin: 0; font-size: .78rem; }
-.flag-counter { display: flex; flex-direction: column; align-items: center; gap: .35rem; margin: .8rem 0 0; }
-.flag-counter[hidden] { display: none; }
-.flag-counter img { display: block; max-width: 100%; height: auto; border-radius: 4px; }
-.flag-mais { font-size: .78rem; color: var(--suave); }
-.flag-mais:hover { color: var(--destaque); }
+/* rodapé: fonte do texto e visitantes (contador de acessos + Flag Counter) */
+.rodape-site { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--linha); }
+.visitas {
+  display: flex; flex-direction: column; align-items: center; gap: .55rem;
+  width: fit-content; max-width: 100%; margin: 1rem auto 0; padding: .9rem 1.4rem 1rem;
+  background: var(--papel); border: 1px solid var(--linha); border-radius: 12px; box-shadow: var(--sombra);
+}
+.visitas[hidden], .flag-counter[hidden] { display: none; }
+.visitas-titulo { display: flex; align-items: center; gap: .4rem; margin: 0; font-size: .8rem; font-weight: normal; letter-spacing: .08em; text-transform: uppercase; color: var(--destaque); }
+.visitas-titulo svg { width: 15px; height: 15px; }
+.centro-contador { text-align: center; margin: 0; }
+.centro-contador .visit-counter { display: inline-flex; margin: 0; font-size: .85rem; color: var(--tinta); }
+.flag-counter { display: flex; flex-direction: column; align-items: center; gap: .4rem; }
+.flag-quadro { display: block; padding: .4rem; background: #fff; border: 1px solid var(--linha); border-radius: 8px; line-height: 0; }
+.flag-quadro:hover { border-color: var(--destaque); }
+.flag-quadro img { display: block; max-width: 100%; height: auto; }
+.flag-mais { font-size: .78rem; color: var(--suave); text-decoration: none; }
+.flag-mais:hover { color: var(--destaque); text-decoration: underline; }
 .visit-counter svg { width: 13px; height: 13px; opacity: .7; }
 
 /* ---------- mensagens: botões do canto no celular ---------- */
@@ -491,7 +501,7 @@ body.modo-tv {
   background: #111; color: var(--tinta);
 }
 body.modo-tv .sidebar, body.modo-tv .topbar, body.modo-tv .topo, body.modo-tv .painel, body.modo-tv .atalhos,
-body.modo-tv .rodape, body.modo-tv .centro-contador, body.modo-tv .flag-counter, body.modo-tv .ferramentas, body.modo-tv .acoes,
+body.modo-tv .rodape-site, body.modo-tv .ferramentas, body.modo-tv .acoes,
 body.modo-tv .msg-nav, body.modo-tv .faixa-lembrete, body.modo-tv .roteiro-pill { display: none !important; }
 body.modo-tv .page { max-width: 1200px; padding-top: 1.5rem; }
 body.modo-tv .leitura, body.modo-tv .mensagem { font-size: clamp(1.5rem, 2.4vw, 2.6rem); border-color: transparent; }
