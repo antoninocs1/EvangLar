@@ -315,3 +315,9 @@ body.tela-cheia .page { max-width: 900px; padding-top: 1.5rem; }
   100% { opacity: 0; transform: scaleX(-1); }
 }
 @media (prefers-reduced-motion: reduce) { .livro-anim, .livro-anim .folha { animation: none !important; } }
+
+/* casinha do "Como fazer": os tracinhos de luz vibram como no logo */
+.menu-icon .raios { animation: vibra 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
+.menu-link:hover .raios { animation-duration: .8s; }
+@keyframes vibra { 0%, 100% { opacity: 1; transform: translateY(0); } 50% { opacity: .45; transform: translateY(-1px); } }
+@media (prefers-reduced-motion: reduce) { .menu-icon .raios { animation: none; } }
