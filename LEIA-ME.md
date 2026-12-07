@@ -2,7 +2,7 @@
 
 Aplicativo em **HTML, CSS e JavaScript puros** (sem frameworks e sem instalação), no mesmo modelo do MathAcs: menu lateral, tema claro/escuro, PWA e modo offline.
 
-**Versão 1.009**
+**Versão 1.010**
 
 ## Como usar
 Abra `index.html` com dois cliques. Funciona sem internet e sem servidor. Publicado em HTTPS (GitHub Pages ou Vercel), também pode ser **instalado como app** e funciona offline.
@@ -14,7 +14,8 @@ Abra `index.html` com dois cliques. Funciona sem internet e sem servidor. Public
 - **Pesquisar** (caixa com lupa, tecla `/`): procura palavras ou frases nas leituras, em Minutos de Sabedoria e em Vida Feliz (ignora acentos); clique no resultado para abrir.
 - O livro ao lado do título balança e passa as páginas quando uma leitura é escolhida.
 - Temas das *Instruções dos Espíritos* com várias mensagens aparecem separados por autor: `←` `→`.
-- **Nova mensagem** em cada quadro (`M` Minutos de Sabedoria, `V` Vida Feliz); **← Anterior** e **Próxima →** seguem a ordem do livro, com aviso de *Início* e *Fim* do livro.
+- **Nova mensagem** em cada quadro (`M` Minutos de Sabedoria, `V` Vida Feliz); **← Anterior** e **Próxima →** seguem a ordem do livro, com aviso de *Início* e *Fim* do livro; em **nº** digite o número da mensagem (em Vida Feliz, que o livro numera em romanos, vale `200` ou `CC`; aparece *Mensagem CC (200)*). Compartilhar uma mensagem manda o link dela (`#minutos-193`, `#vidafeliz-200`).
+- **Compartilhar com o grupo**: um só link com a leitura e as duas mensagens da tela (`#cap12-5.1&minutos-193&vidafeliz-200`); quem abrir vê exatamente o mesmo — para o Evangelho em grupo pela internet (WhatsApp, Meet, Zoom...).
 - `A−` / `A+` mudam o tamanho da letra; `F` liga a tela cheia.
 - **FR · Original** (`L`): mostra o mesmo trecho, com os títulos, no original em francês de Allan Kardec (3ª edição, 1866, domínio público); a leitura em voz alta usa uma voz francesa. **PT · Português** volta ao texto em português.
 - **Opções**: escolher capítulo e subtema à mão, incluir Prefácio, Introdução e preces em Nova Leitura, recomeçar o ciclo e manter a tela acesa.

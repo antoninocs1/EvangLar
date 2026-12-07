@@ -66,7 +66,7 @@
             const box = $("rotMsg-" + id);
             if (!box || !m) return;
             box.querySelector(".rot-msg-texto").textContent = m.t;
-            box.querySelector(".rot-msg-ref").textContent = `${m.livro} — Mensagem ${m.n}`;
+            box.querySelector(".rot-msg-ref").textContent = `${m.livro} — ${m.rotulo}`;
         });
     }
     function preencheFim() {

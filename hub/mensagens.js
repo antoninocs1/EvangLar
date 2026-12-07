@@ -12,6 +12,29 @@
 
     const quadros = {};
     const atuais = {};
+    const livros = {};
+
+    // Vida Feliz é numerada em romanos no livro: mostra também o número decimal.
+    const ROM = { M: 1000, CM: 900, D: 500, CD: 400, C: 100, XC: 90, L: 50, XL: 40, X: 10, IX: 9, V: 5, IV: 4, I: 1 };
+    const deRomano = (t) => {
+        let s = String(t).toUpperCase(), n = 0;
+        if (!/^[MDCLXVI]+$/.test(s)) return NaN;
+        for (const [r, v] of Object.entries(ROM)) while (s.startsWith(r)) { n += v; s = s.slice(r.length); }
+        return s ? NaN : n;
+    };
+    const ehRomano = (n) => /^[MDCLXVI]+$/.test(String(n));
+    const rotulo = (m, i) => (ehRomano(m.n) ? `Mensagem ${m.n} (${i + 1})` : `Mensagem ${m.n || i + 1}`);
+    // "200", "CC" ou "cc" → posição na lista (ou -1)
+    const posicao = (livro, txt) => {
+        const t = String(txt || "").trim();
+        if (!t) return -1;
+        const n = /^\d+$/.test(t) ? +t : deRomano(t);
+        if (!(n >= 1)) return -1;
+        const lista = livro.mensagens;
+        const i = lista.findIndex((m) => String(m.n).toUpperCase() === t.toUpperCase());
+        if (i >= 0) return i;
+        return n <= lista.length ? n - 1 : -1;
+    };
     Object.entries({ minutos: "msg-minutos", vidafeliz: "msg-vidafeliz" }).forEach(([id, elId]) => {
         const el = document.getElementById(elId);
         const livro = M[id];
@@ -27,7 +50,7 @@
             anterior = i;
             atuais[id] = i;
             const m = lista[i];
-            el.querySelector(".msg-num").textContent = m.n ? `Mensagem ${m.n}` : "";
+            el.querySelector(".msg-num").textContent = rotulo(m, i);
             el.querySelector(".msg-texto").textContent = m.t;
             // início / fim do livro, para quem segue em sequência
             el.querySelector(".msg-ant").disabled = i === 0;
@@ -51,20 +74,48 @@
         el.querySelector(".msg-prox").addEventListener("click", () => {
             if (atuais[id] < livro.mensagens.length - 1) mostrar(atuais[id] + 1);
         });
+        const form = el.querySelector(".msg-ir");
+        form?.addEventListener("submit", (e) => {
+            e.preventDefault();
+            const inp = form.querySelector("input");
+            const i = posicao(livro, inp.value);
+            if (i < 0) {
+                window.EVLAR_ACOES?.aviso(`Número não encontrado em ${livro.titulo}: use de 1 a ${livro.mensagens.length}.`);
+                inp.select();
+                return;
+            }
+            mostrar(i);
+            inp.value = "";
+            inp.blur();
+        });
+        livros[id] = livro;
         quadros[id] = mostrar;
         mostrar();
     });
 
-    // usado pela busca (hub/busca.js)
+    // usado pela busca (hub/busca.js), favoritos e compartilhar (hub/acoes.js)
     window.EVLAR_MSG = {
         mostrar(id, i) { if (quadros[id]) quadros[id](i); },
         atual(id) {
             const livro = M[id], i = atuais[id];
             if (!livro || !Number.isInteger(i)) return null;
             const m = livro.mensagens[i];
-            return { id, i, n: m.n, t: m.t, livro: livro.titulo, autor: livro.autor };
+            return { id, i, n: m.n, t: m.t, livro: livro.titulo, autor: livro.autor, rotulo: rotulo(m, i) };
         },
+        // "minutos-193" / "vidafeliz-200": parte do endereço que abre esta mensagem
+        ancora(id) { return Number.isInteger(atuais[id]) ? `${id}-${atuais[id] + 1}` : ""; },
     };
+
+    // Abre as mensagens indicadas no endereço: #minutos-193, #vidafeliz-200
+    // ou junto com a leitura: #cap12-5.2&minutos-193&vidafeliz-200 (link do grupo).
+    const abrePeloEndereco = () => {
+        decodeURIComponent((location.hash || "").slice(1)).split("&").forEach((parte) => {
+            const m = parte.match(/^(minutos|vidafeliz)-(\d+)$/);
+            if (m && quadros[m[1]] && +m[2] >= 1 && +m[2] <= livros[m[1]].mensagens.length) quadros[m[1]](+m[2] - 1);
+        });
+    };
+    abrePeloEndereco();
+    window.addEventListener("hashchange", abrePeloEndereco);
 
     document.addEventListener("keydown", (e) => {
         if (e.ctrlKey || e.metaKey || e.altKey) return;

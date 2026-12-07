@@ -41,7 +41,28 @@
     const q = (box, sel) => limpa(box.querySelector(sel)?.textContent);
     function textoMensagem(box) {
         const num = q(box, ".msg-num");
-        return `${q(box, ".msg-texto")}\n\n— ${q(box, ".msg-livro")}${num ? ` (${num})` : ""}, ${q(box, ".msg-autor")}`;
+        return `${q(box, ".msg-texto")}\n\n— ${q(box, ".msg-livro")}${num ? `, ${num}` : ""} · ${q(box, ".msg-autor")}`;
+    }
+    const linkMensagem = (livro) => {
+        const a = window.EVLAR_MSG?.ancora?.(livro);
+        return a ? `${enderecoApp()}#${a}` : enderecoApp();
+    };
+    // Um só link com a leitura e as duas mensagens (Evangelho em grupo pela internet).
+    function linkGrupo() {
+        const a = window.EVLAR_LEITURA?.atual?.();
+        const partes = [a ? `${a.id}${a.bloco ? "." + a.bloco : ""}` : "",
+            window.EVLAR_MSG?.ancora?.("minutos"), window.EVLAR_MSG?.ancora?.("vidafeliz")].filter(Boolean);
+        return partes.length ? `${enderecoApp()}#${partes.join("&")}` : enderecoApp();
+    }
+    function textoGrupo() {
+        const a = window.EVLAR_LEITURA?.atual?.();
+        const linhas = ["Evangelho no Lar de hoje"];
+        if (a) linhas.push(`• Leitura: ${a.capitulo} — ${a.titulo}${a.autor ? ` (${a.autor})` : ""}`);
+        ["minutos", "vidafeliz"].forEach((id) => {
+            const m = window.EVLAR_MSG?.atual?.(id);
+            if (m) linhas.push(`• ${m.livro}: ${m.rotulo}`);
+        });
+        return linhas.join("\n");
     }
     function linkLeitura() {
         const a = window.EVLAR_LEITURA?.atual?.();
@@ -62,7 +83,7 @@
     function favMensagem(livro) {
         const m = window.EVLAR_MSG?.atual?.(livro);
         if (!m) return null;
-        return { k: `M:${livro}:${m.i}`, tipo: "msg", livro, i: m.i, titulo: `${m.livro} — Mensagem ${m.n}`, sub: m.autor, trecho: corta(m.t) };
+        return { k: `M:${livro}:${m.i}`, tipo: "msg", livro, i: m.i, titulo: `${m.livro} — ${m.rotulo}`, sub: m.autor, trecho: corta(m.t) };
     }
     function alternaFav(item) {
         if (!item) return;
@@ -80,7 +101,7 @@
     function registrar(duracao) {
         const a = window.EVLAR_LEITURA?.atual?.();
         const mensagens = ["minutos", "vidafeliz"].map((id) => window.EVLAR_MSG?.atual?.(id)).filter(Boolean)
-            .map((m) => ({ livro: m.id, i: m.i, titulo: `${m.livro} — Mensagem ${m.n}` }));
+            .map((m) => ({ livro: m.id, i: m.i, titulo: `${m.livro} — ${m.rotulo}` }));
         const agora = new Date();
         const entrada = {
             quando: agora.toISOString(), dia: diaLocal(agora),
@@ -110,8 +131,8 @@
         ta.remove();
         return ok;
     }
-    async function compartilhar(alvo) {
-        const texto = `${alvo.texto()}\n\nLeia no EvangLar: ${alvo.link()}`;
+    async function compartilhar(alvo, chamada = "Leia no EvangLar") {
+        const texto = `${alvo.texto()}\n\n${chamada}: ${alvo.link()}`;
         if (navigator.share) {
             try { await navigator.share({ title: alvo.titulo(), text: texto }); return; }
             catch (e) { if (e && e.name === "AbortError") return; }
@@ -220,7 +241,7 @@
             return {
                 caixa: box,
                 falas: () => [{ el: null, texto: `${q(box, ".msg-livro")}. ${q(box, ".msg-num")}.` }, { el: box.querySelector(".msg-texto"), texto: q(box, ".msg-texto") }],
-                texto: () => textoMensagem(box), link: enderecoApp, fav: () => favMensagem(box.dataset.livro), titulo: () => q(box, ".msg-livro"),
+                texto: () => textoMensagem(box), link: () => linkMensagem(box.dataset.livro), fav: () => favMensagem(box.dataset.livro), titulo: () => q(box, ".msg-livro"),
             };
         },
         passo: (bt) => {
@@ -324,6 +345,8 @@
 
     // ---------- registrar ----------
     $("btnRegistrar")?.addEventListener("click", () => registrar());
+    $("btnGrupo")?.addEventListener("click", () =>
+        compartilhar({ texto: textoGrupo, link: linkGrupo, titulo: () => "Evangelho no Lar de hoje" }, "Abra no EvangLar"));
 
     // ---------- atalhos ----------
     document.addEventListener("keydown", (e) => {

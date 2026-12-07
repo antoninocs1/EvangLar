@@ -9,7 +9,7 @@
     const themeMeta = document.querySelector('meta[name="theme-color"]');
     const mobileQuery = window.matchMedia("(max-width: 860px)");
 
-    const APP_VERSION = "1.009";
+    const APP_VERSION = "1.010";
     $("app-version").textContent = `EvangLar · versão ${APP_VERSION}`;
 
     const storage = {
@@ -225,7 +225,7 @@
     const countVisit = async () => {
         if (!publicado) return;
         try {
-            const res = await fetch("https://abacus.jasoncameron.dev/hit/evanglar-app/visits", { cache: "no-store" });
+            const res = await fetch("https://abacus.jasoncameron.dev/hit/evanglar-app/acessos", { cache: "no-store" });
             if (!res.ok) throw new Error(`HTTP ${res.status}`);
             const count = Number((await res.json()).value) || 1;
             const texto = count === 1 ? "1 acesso registrado" : `${count.toLocaleString("pt-BR")} acessos registrados`;

@@ -454,7 +454,7 @@
 
   // Abre a leitura indicada no endereço (#cap12-5.2), se houver (link compartilhado).
   function abrePeloEndereco() {
-    const h = decodeURIComponent((location.hash || '').slice(1));
+    const h = decodeURIComponent((location.hash || '').slice(1)).split('&')[0];
     if (!h) return false;
     const [id, b] = h.split('.');
     if (!porId[id]) return false;

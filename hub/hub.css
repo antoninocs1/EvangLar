@@ -136,7 +136,7 @@ sup.chamada a { color: var(--destaque); text-decoration: none; font-size: .75em;
 .limite-cap { text-align: center; font-variant: small-caps; letter-spacing: .04em; color: var(--destaque); border: 1px dashed var(--destaque); border-radius: 8px; padding: .35rem .8rem; margin: 0 auto 1rem; max-width: 34rem; }
 .limite-cap.fim { margin: 1.4rem auto .6rem; }
 .leitura > .limite-cap:first-child { margin: 0 8.6rem 1rem 0; }  /* espaço para os ícones do canto */
-.ferramentas { display: flex; gap: .5rem; justify-content: flex-end; margin-top: .8rem; }
+.ferramentas { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: flex-end; margin-top: .8rem; }
 .ferramentas button { padding: .3rem .7rem; font-size: .85rem; }
 
 /* ---------- botões do canto: ouvir, favorito, compartilhar, copiar ---------- */
@@ -178,6 +178,11 @@ sup.chamada a { color: var(--destaque); text-decoration: none; font-size: .75em;
 .msg-nav { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: .5rem; }
 .msg-ant, .msg-prox { border-radius: 99px; font-size: .85rem; padding: .4rem .9rem; }
 .msg-ant:disabled, .msg-prox:disabled { opacity: .4; cursor: default; }
+.msg-ir { display: inline-flex; align-items: center; gap: .3rem; margin: 0; }
+.msg-ir label { display: inline-flex; align-items: center; gap: .3rem; font-size: .8rem; color: var(--suave); }
+.msg-ir input { width: 5.6rem; padding: .35rem .5rem; border: 1px solid var(--linha); border-radius: 99px; background: var(--papel); color: var(--tinta); font: inherit; font-size: .85rem; text-align: center; }
+.msg-ir input:focus { outline: 2px solid var(--destaque); outline-offset: 1px; }
+.msg-ir button { border-radius: 99px; font-size: .85rem; padding: .4rem .8rem; }
 .msg-limite { margin: -.4rem 0 .9rem; font-size: .8rem; font-variant: small-caps; letter-spacing: .04em; color: var(--destaque); }
 .mensagem.troca .msg-texto { animation: aparece .35s ease; }
 @keyframes aparece { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
