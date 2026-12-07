@@ -321,3 +321,12 @@ body.tela-cheia .page { max-width: 900px; padding-top: 1.5rem; }
 .menu-link:hover .raios { animation-duration: .8s; }
 @keyframes vibra { 0%, 100% { opacity: 1; transform: translateY(0); } 50% { opacity: .45; transform: translateY(-1px); } }
 @media (prefers-reduced-motion: reduce) { .menu-icon .raios { animation: none; } }
+
+/* livro do título: três tracinhos de luz (vibram) e ondinhas de texto mais claras que a borda */
+.livro-anim .raios path { stroke: #d4a017; stroke-width: 3; stroke-linecap: round; fill: none; }
+:root[data-theme="dark"] .livro-anim .raios path { stroke: #e6c25a; }
+.livro-anim .raios { animation: vibra 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
+.livro-anim.folheando .raios { animation-duration: .6s; }
+.livro-anim .linhas path { fill: none; stroke: var(--destaque); stroke-opacity: .38; stroke-width: 1.3; stroke-linecap: round; }
+.livro-anim { width: 2.9rem; }
+@media (prefers-reduced-motion: reduce) { .livro-anim .raios { animation: none; } }
