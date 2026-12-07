@@ -141,11 +141,11 @@ const EVANGILE = {
  },
  "capitulos": {
   "cap1": {
-   "titulo": "JE NE SUIS POINT VENU DETRUIRE LA LOI.",
+   "titulo": "Je ne suis point venu détruire la loi",
    "itens": {
     "1": [
      "1. Ne pensez point que je sois venu détruire la loi ou les prophètes ; je ne suis point venu les détruire, mais les accomplir ; - car je vous dis en vérité que le ciel et la terre ne passeront point que tout ce qui est dans la loi ne soit accompli parfaitement, jusqu’à un seul iota et à un seul point. (Saint Matthieu, ch. V, v. 17, 18.)",
-     "Moïse."
+     "§Moïse."
     ],
     "2": [
      "2. Il y a deux parties distinctes dans la loi mosaïque : la loi de Dieu promulguée sur le mont Sinaï, et la loi civile ou disciplinaire établie par Moïse ; l’une est invariable ; l’autre, appropriée aux moeurs et au caractère du peuple, se modifie avec le temps.",
@@ -197,7 +197,7 @@ const EVANGILE = {
    }
   },
   "cap2": {
-   "titulo": "MON ROYAUME N’EST PAS DE CE MONDE.",
+   "titulo": "Mon royaume n’est pas de ce monde",
    "itens": {
     "1": [
      "1. Pilate, étant donc rentré dans le palais, et ayant fait venir Jésus, lui dit : Etesvous le roi des Juifs ? - Jésus lui répondit : Mon royaume n’est pas de ce monde. Si mon royaume était de ce monde, mes gens auraient combattu pour m’empêcher de tomber dans les mains des Juifs ; mais mon royaume n’est point ici.",
@@ -243,11 +243,11 @@ const EVANGILE = {
    }
   },
   "cap3": {
-   "titulo": "IL Y A PLUSIEURS DEMEURES DANS LA MAISON DE MON PERE.",
+   "titulo": "Il y a plusieurs demeures dans la maison de mon Père",
    "itens": {
     "1": [
      "1. Que votre coeur ne se trouble point. - Vous croyez en Dieu, croyez aussi en moi. - Il y a plusieurs demeures dans la maison de mon Père ; si cela n’était, je vous l’aurais déjà dit, car je m’en vais pour préparer le lieu ; - et après que je m’en serai allé et que je vous aurai préparé le lieu, je reviendrai, et vous retirerai à moi, afin que là où je serai, vous y soyez aussi. (Saint Jean, ch. XIV, v. 1, 2, 3.)",
-     "Différents états de l’âme dans l’erraticité."
+     "§Différents états de l’âme dans l’erraticité."
     ],
     "2": [
      "2. La maison du Père, c’est l’univers ; les différentes demeures sont les mondes qui circulent dans l’espace infini, et offrent aux Esprits incarnés des séjours appropriés à leur avancement.",
@@ -322,7 +322,7 @@ const EVANGILE = {
    }
   },
   "cap4": {
-   "titulo": "PERSONNE NE PEUT VOIR LE ROYAUME DE DIEU S’IL NE NAIT DE NOUVEAU.",
+   "titulo": "Personne ne peut voir le royaume de Dieu s’il ne naît de nouveau",
    "itens": {
     "1": [
      "§L’incarnation est-elle un châtiment ?",
@@ -333,7 +333,7 @@ const EVANGILE = {
     ],
     "3": [
      "3. (Après la transfiguration.) Ses disciples l’interrogèrent alors et lui dirent : Pourquoi donc les scribes disent-ils qu’il faut qu’Elie revienne auparavant ? - Mais Jésus leur répondit : Il est vrai qu’Elie doit revenir et rétablir toutes choses ; - mais je vous déclare qu’Elie est déjà venu, et ils ne l’ont point connu, mais ils l’ont traité comme il leur a plu. C’est ainsi qu’ils feront souffrir le Fils de l’Homme. - Alors ses disciples comprirent que c’était de Jean-Baptiste qu’il leur avait parlé. (Saint Mathieu, ch. XVIII, v, de 10 à 13 ; saint Marc, ch. IX, v. 10, 11, 12.)",
-     "Résurrection et réincarnation."
+     "§Résurrection et réincarnation."
     ],
     "4": [
      "4. La réincarnation faisait partie des dogmes juifs sous le nom de résurrection ; seuls les Sadducéens, qui pensaient que tout finit à la mort, n’y croyaient pas. Les idées des Juifs sur ce point, comme sur beaucoup d’autres, n’étaient pas clairement définies, parce qu’ils n’avaient que des notions vagues et incomplètes sur l’âme et sa liaison avec le corps. Ils croyaient qu’un homme qui a vécu pouvait revivre, sans se rendre un compte précis de la manière dont la chose pouvait avoir lieu ; ils désignaient par le mot résurrection ce que le spiritisme appelle plus judicieusement réincarnation. En effet, la résurrection suppose le retour à la vie du corps qui est mort, ce que la science démontre être matériellement impossible, surtout quand les éléments de ce corps sont depuis longtemps dispersés et absorbés. La réincarnation est le retour de l’âme ou Esprit à la vie corporelle, mais dans un autre corps nouvellement formé pour lui, et qui n’a rien de commun avec l’ancien. Le mot résurrection pouvait ainsi s’appliquer à Lazare, mais non à Elie, ni aux autres prophètes. Si donc, selon leur croyance, Jean-Baptiste était Elie, le corps de Jean ne pouvait être celui d’Elie, puisqu’on avait vu Jean enfant et que l’on connaissait son père et sa mère. Jean pouvait donc être Elie réincarné, mais non ressuscité."
@@ -432,7 +432,7 @@ const EVANGILE = {
    }
   },
   "cap5": {
-   "titulo": "BIENHEUREUX LES AFFLIGES.",
+   "titulo": "Bienheureux les affligés",
    "itens": {
     "1": [
      "1. Bienheureux ceux qui pleurent, parce qu’ils seront consolés. - Bienheureux ceux qui sont affamés et altérés de justice, parce qu’ils seront rassasiés. Bienheureux ceux qui souffrent persécution pour la justice, parce que le royaume des cieux est à eux. (Saint Matthieu, ch. V, v. 5, 6, 10.)"
@@ -440,7 +440,7 @@ const EVANGILE = {
     "2": [
      "2. Vous êtes bienheureux, vous qui êtes pauvres, parce que le royaume des cieux est à vous. - Vous êtes bienheureux, vous qui avez faim maintenant, parce que vous serez rassasiés. - Vous êtes heureux, vous qui pleurez maintenant, parce que vous rirez. (Saint Luc, ch. VI, v. 20, 21.)",
      "Mais malheur à vous, riches ! parce que vous avez votre consolation dans le monde. - Malheur à vous qui êtes rassasiés, parce que vous aurez faim. - Malheur à vous qui riez maintenant, parce que vous serez réduits aux pleurs et aux larmes. (Saint Luc, ch. VI, v. 24, 25.)",
-     "Justice des afflictions."
+     "§Justice des afflictions."
     ],
     "3": [
      "3. Les compensations que Jésus promet aux affligés de la terre ne peuvent avoir lieu que dans la vie future ; sans la certitude de l’avenir, ces maximes seraient un non-sens, bien plus, ce serait un leurre. Avec cette certitude même on comprend difficilement l’utilité de souffrir pour être heureux. C’est, dit-on, pour avoir plus de mérite ; mais alors on se demande pourquoi les uns souffrent plus que les autres ; pourquoi les uns naissent dans la misère et les autres dans l’opulence, sans avoir rien fait pour justifier cette position ; pourquoi aux uns rien ne réussit, tandis qu’à d’autres tout semble sourire ? Mais ce que l’on comprend encore moins, c’est de voir les biens et les maux si inégalement partagés entre le vice et la vertu ; de voir les hommes vertueux souffrir à côté des méchants qui prospèrent. La foi en l’avenir peut consoler et faire prendre patience, mais elle n’explique pas ces anomalies qui semblent démentir la justice de Dieu.",
@@ -616,7 +616,7 @@ const EVANGILE = {
    }
   },
   "cap6": {
-   "titulo": "LE CHRIST CONSOLATEUR.",
+   "titulo": "Le Christ consolateur",
    "itens": {
     "1": [
      "§Le joug léger.",
@@ -658,7 +658,7 @@ const EVANGILE = {
    }
   },
   "cap7": {
-   "titulo": "BIENHEUREUX LES PAUVRES D’ESPRIT.",
+   "titulo": "Bienheureux les pauvres d’esprit",
    "itens": {
     "1": [
      "§Ce qu’il faut entendre par les pauvres d’esprit.",
@@ -733,7 +733,7 @@ const EVANGILE = {
    }
   },
   "cap8": {
-   "titulo": "BIENHEUREUX CEUX QUI ONT LE COEUR PUR.",
+   "titulo": "Bienheureux ceux qui ont le cœur pur",
    "itens": {
     "1": [
      "§Laissez venir à moi les petits enfants.",
@@ -818,8 +818,7 @@ const EVANGILE = {
     ],
     "19": [
      "19. Laissez venir à moi les petits enfants, car je possède le lait qui fortifie les faibles. Laissez venir à moi ceux qui, craintifs et débiles, ont besoin d’appui et de consolation. Laissez venir à moi les ignorants pour que je les éclaire ; laissez venir à moi tous ceux qui souffrent, la multitude des affligés et des malheureux ; je leur enseignerai le grand remède pour adoucir les maux de la vie, je leur donnerai le secret de guérir leurs blessures ! Quel est-il, mes amis, ce baume souverain, possédant la vertu par excellence, ce baume qui s’applique sur toutes les plaies du coeur et les ferme ? C’est l’amour, c’est la charité ! Si vous avez ce feu divin, que craindrez-vous ? Vous direz à tous les instants de votre vie : Mon père, que votre volonté soit faite et non la mienne ; s’il vous plaît de m’éprouver par la douleur et les tribulations, soyez béni, car c’est pour mon bien, je le sais, que votre main s’appesantit sur moi. S’il vous convient, Seigneur, d’avoir pitié de votre faible créature, si vous donnez à son coeur les joies permises, soyez encore béni ; mais faites que l’amour divin ne s’endorme pas dans son âme, et que sans cesse elle fasse monter à vos pieds la voix de sa reconnaissance !...",
-     "Si vous avez l’amour, vous aurez tout ce qui est à désirer sur votre terre, vous posséderez la perle par excellence que ni les événements, ni les méchancetés de ceux qui vous haïssent et vous persécutent ne pourront vous ravir. Si vous avez l’amour, vous aurez placé vos trésors là où les vers et la rouille ne peuvent les atteindre, et vous verrez s’effacer insensiblement de votre âme tout ce qui peut en souiller la pureté ; vous sentirez le poids de la matière s’alléger de jour en jour, et, pareil à l’oiseau qui plane dans les airs et ne se souvient plus de la terre, vous monterez sans cesse, vous monterez toujours, jusqu’à ce que votre âme enivrée puisse s’abreuver à son élément de vie dans le sein du Seigneur. (UN ESPRIT PROTECTEUR. Bordeaux, 1861.)",
-     "Bienheureux ceux qui ont les yeux fermés5."
+     "Si vous avez l’amour, vous aurez tout ce qui est à désirer sur votre terre, vous posséderez la perle par excellence que ni les événements, ni les méchancetés de ceux qui vous haïssent et vous persécutent ne pourront vous ravir. Si vous avez l’amour, vous aurez placé vos trésors là où les vers et la rouille ne peuvent les atteindre, et vous verrez s’effacer insensiblement de votre âme tout ce qui peut en souiller la pureté ; vous sentirez le poids de la matière s’alléger de jour en jour, et, pareil à l’oiseau qui plane dans les airs et ne se souvient plus de la terre, vous monterez sans cesse, vous monterez toujours, jusqu’à ce que votre âme enivrée puisse s’abreuver à son élément de vie dans le sein du Seigneur. (UN ESPRIT PROTECTEUR. Bordeaux, 1861.)"
     ],
     "20": [
      "20. Mes bons amis, vous m’avez appelé, pourquoi ? Est-ce pour me faire imposer les mains sur la pauvre souffrante qui est ici, et la guérir ? Eh ! quelle souffrance, bon Dieu ! Elle a perdu la vue, et les ténèbres se font pour elle. Pauvre enfant ! qu’elle prie et qu’elle espère ; je ne sais point faire de miracles, moi, sans la volonté du bon Dieu. Toutes les guérisons que j’ai pu obtenir, et qui vous ont été signalées, ne les attribuez qu’à celui qui est notre Père à tous. Dans vos afflictions, regardez donc toujours le ciel, et dites du fond de votre coeur : «Mon Père, guérissez-moi, mais faites que mon âme malade soit guérie avant les infirmités de mon corps ; que ma chair soit châtiée, s’il le faut, pour que mon âme s’élève vers vous avec la blancheur qu’elle avait quand vous l’avez créée.» Après cette prière, mes bons amis, que le bon Dieu entendra toujours, la force et le courage vous seront donnés, et peut-être aussi cette guérison que vous n’aurez demandée que craintivement, en récompense de votre abnégation.",
@@ -836,7 +835,7 @@ const EVANGILE = {
    }
   },
   "cap9": {
-   "titulo": "BIENHEUREUX CEUX QUI SONT DOUX ET PACIFIQUES.",
+   "titulo": "Bienheureux ceux qui sont doux et pacifiques",
    "itens": {
     "1": [
      "§Injures et violences.",
@@ -891,7 +890,7 @@ const EVANGILE = {
    }
   },
   "cap10": {
-   "titulo": "BIENHEUREUX CEUX QUI SONT MISERICORDIEUX.",
+   "titulo": "Bienheureux ceux qui sont miséricordieux",
    "itens": {
     "1": [
      "§Pardonnez pour que Dieu vous pardonne.",
@@ -986,7 +985,7 @@ const EVANGILE = {
    }
   },
   "cap11": {
-   "titulo": "AIMER SON PROCHAIN COMME SOI-MEME.",
+   "titulo": "Aimer son prochain comme soi-même",
    "itens": {
     "1": [
      "§Le plus grand commandement.",
@@ -1069,7 +1068,7 @@ const EVANGILE = {
    }
   },
   "cap12": {
-   "titulo": "AIMEZ VOS ENNEMIS.",
+   "titulo": "Aimez vos ennemis",
    "itens": {
     "1": [
      "§Rendre le bien pour le mal.",
@@ -1140,7 +1139,7 @@ const EVANGILE = {
    }
   },
   "cap13": {
-   "titulo": "QUE VOTRE MAIN GAUCHE NE SACHE PAS CE QUE DONNE VOTRE MAIN DROITE.",
+   "titulo": "Que votre main gauche ne sache pas ce que donne votre main droite",
    "itens": {
     "1": [
      "§Faire le bien sans ostentation.",
@@ -1257,14 +1256,14 @@ const EVANGILE = {
    }
   },
   "cap14": {
-   "titulo": "HONOREZ VOTRE PERE ET VOTRE MERE.",
+   "titulo": "Honorez votre père et votre mère",
    "itens": {
     "1": [
      "1. Vous savez les commandements : vous ne commettrez point d’adultère ; vous ne tuerez point ; vous ne déroberez point ; vous ne porterez point de faux témoignage ; vous ne ferez tort à personne ; honorez votre père et votre mère. (Saint Marc, ch. X, v. 19 ; saint Luc, ch. XVIII, v. 20 ; saint Matthieu, ch. XIX, v. 19.)"
     ],
     "2": [
      "2. Honorez votre père et votre mère, afin que vous viviez longtemps sur la terre que le Seigneur votre Dieu vous donnera. (Décalogue ; Exode, ch. XX, v. 12.)",
-     "Piété filiale."
+     "§Piété filiale."
     ],
     "3": [
      "3. Le commandement : «Honorez votre père et votre mère,» est une conséquence de la loi générale de charité et d’amour du prochain, car on ne peut aimer son prochain sans aimer son père et sa mère ; mais le mot honorez renferme un devoir de plus à leur égard, celui de la piété filiale. Dieu a voulu montrer par là qu’à l’amour il faut ajouter le respect, les égards, la soumission et la condescendance, ce qui implique l’obligation d’accomplir envers eux d’une manière plus rigoureuse encore tout ce que la charité commande envers le prochain. Ce devoir s’étend naturellement aux personnes qui tiennent lieu de père et de mère, et qui en ont d’autant plus de mérite, que leur dévouement est moins obligatoire. Dieu punit toujours d’une manière rigoureuse toute violation de ce commandement.",
@@ -1316,7 +1315,7 @@ const EVANGILE = {
    }
   },
   "cap15": {
-   "titulo": "HORS LA CHARITE POINT DE SALUT.",
+   "titulo": "Hors la charité point de salut",
    "itens": {
     "1": [
      "§Ce qu’il faut pour être sauvé. Parabole du bon Samaritain.",
@@ -1369,7 +1368,7 @@ const EVANGILE = {
    }
   },
   "cap16": {
-   "titulo": "ON NE PEUT SERVIR DIEU ET MAMMON.",
+   "titulo": "On ne peut servir Dieu et Mammon",
    "itens": {
     "1": [
      "§Salut des riches.",
@@ -1460,7 +1459,7 @@ const EVANGILE = {
    }
   },
   "cap17": {
-   "titulo": "SOYEZ PARFAITS.",
+   "titulo": "Soyez parfaits",
    "itens": {
     "1": [
      "§Caractères de la perfection.",
@@ -1562,7 +1561,7 @@ const EVANGILE = {
    }
   },
   "cap18": {
-   "titulo": "BEAUCOUP D’APPELES ET PEU D’ELUS.",
+   "titulo": "Beaucoup d’appelés et peu d’élus",
    "itens": {
     "1": [
      "§Parabole du festin de noces.",
@@ -1648,7 +1647,7 @@ const EVANGILE = {
    }
   },
   "cap19": {
-   "titulo": "LA FOI TRANSPORTE LES MONTAGNES.",
+   "titulo": "La foi transporte les montagnes",
    "itens": {
     "1": [
      "§Puissance de la foi.",
@@ -1707,7 +1706,7 @@ const EVANGILE = {
    }
   },
   "cap20": {
-   "titulo": "LES OUVRIERS DE LA DERNIERE HEURE.",
+   "titulo": "Les ouvriers de la dernière heure",
    "itens": {
     "1": [
      "1. Le royaume des cieux est semblable à un père de famille, qui sortit dès le grand matin, afin de louer des ouvriers pour travailler à sa vigne ; - étant convenu avec les ouvriers qu’ils auraient un denier pour leur journée, il les envoya à la vigne. - Il sortit encore sur la troisième heure du jour, et en ayant vu d’autres qui se tenaient dans la place sans rien faire, - leur dit : Allez-vous-en aussi, vous autres, à ma vigne, et je vous donnerai ce qui sera raisonnable ; - et ils s’en allèrent. Il sortit encore sur la sixième et sur la neuvième heure du jour, et fit la même chose. - Et étant sorti sur la onzième heure, il en trouva d’autres qui étaient là sans rien faire, auxquels il dit : Pourquoi demeurez-vous là tout le long du jour sans travailler ? C’est, lui dirent-ils, que personne ne nous a loués, et il leur dit : Allez-vous-en aussi, vous autres, à ma vigne.",
@@ -1752,7 +1751,7 @@ const EVANGILE = {
    }
   },
   "cap21": {
-   "titulo": "IL Y AURA DE FAUX CHRISTS ET DE FAUX PROPHETES.",
+   "titulo": "Il y aura de faux christs et de faux prophètes",
    "itens": {
     "1": [
      "§On connaît l’arbre à son fruit.",
@@ -1822,7 +1821,7 @@ const EVANGILE = {
    }
   },
   "cap22": {
-   "titulo": "NE SEPAREZ PAS CE QUE DIEU A JOINT.",
+   "titulo": "Ne séparez pas ce que Dieu a joint",
    "itens": {
     "1": [
      "§Indissolubilité du mariage.",
@@ -1848,7 +1847,7 @@ const EVANGILE = {
    }
   },
   "cap23": {
-   "titulo": "MORALE ETRANGE.",
+   "titulo": "Morale étrange",
    "itens": {
     "1": [
      "§Qui ne hait pas son père et sa mère.",
@@ -1927,7 +1926,7 @@ const EVANGILE = {
    }
   },
   "cap24": {
-   "titulo": "NE METTEZ PAS LA LAMPE SOUS LE BOISSEAU.",
+   "titulo": "Ne mettez pas la lampe sous le boisseau",
    "itens": {
     "1": [
      "§Lampe sous le boisseau. Pourquoi Jésus parle en paraboles.",
@@ -2005,7 +2004,7 @@ const EVANGILE = {
    }
   },
   "cap25": {
-   "titulo": "CHERCHEZ ET VOUS TROUVEREZ.",
+   "titulo": "Cherchez et vous trouverez",
    "itens": {
     "1": [
      "§Aide-toi, le ciel t’aidera.",
@@ -2062,7 +2061,7 @@ const EVANGILE = {
    }
   },
   "cap26": {
-   "titulo": "DONNEZ GRATUITEMENT CE QUE VOUS AVEZ REÇU GRATUITEMENT.",
+   "titulo": "Donnez gratuitement ce que vous avez reçu gratuitement",
    "itens": {
     "1": [
      "§Don de guérir.",
@@ -2104,7 +2103,7 @@ const EVANGILE = {
    }
   },
   "cap27": {
-   "titulo": "DEMANDEZ ET VOUS OBTIENDREZ.",
+   "titulo": "Demandez et vous obtiendrez",
    "itens": {
     "1": [
      "§Qualités de la prière.",
@@ -2212,7 +2211,7 @@ const EVANGILE = {
    }
   },
   "cap28": {
-   "titulo": "RECUEIL DE PRIERES SPIRITES.",
+   "titulo": "Recueil de prières spirites",
    "itens": {
     "1": [
      "§Préambule.",
@@ -2711,6 +2710,262 @@ const EVANGILE = {
      "L’obsession longtemps prolongée peut occasionner des désordres pathologiques, et requiert parfois un traitement simultané ou consécutif soit magnétique, soit médical, pour rétablir l’organisme. La cause étant détruite, il reste à combattre les effets. (V. Livre des médiums, ch. XXIII ; de l’obsession. - Revue spirite, février et mars 1864 ; avril 1865 : exemples de cures d’obsessions.)"
     ]
    }
+  }
+ },
+ "titulos": {
+  "cap1": {
+   "1": "Moïse.",
+   "3": "Christ.",
+   "5": "Le Spiritisme.",
+   "8": "Alliance de la science et de la religion.",
+   "9": "L’ère nouvelle."
+  },
+  "cap2": {
+   "1": "Mon royaume n’est pas de ce monde.",
+   "2": "La vie future.",
+   "4": "La royauté de Jésus.",
+   "5": "Le point de vue.",
+   "8": "Une royauté terrestre."
+  },
+  "cap3": {
+   "1": "Différents états de l’âme dans l’erraticité.",
+   "3": "Différents catégories de mondes habités.",
+   "6": "Destination de la terre. Causes des misères humaines.",
+   "8": "Mondes inférieurs et mondes supérieurs.",
+   "13": "Mondes d’expiations et d’épreuves.",
+   "16": "Mondes régénérateurs.",
+   "19": "Progression des mondes."
+  },
+  "cap4": {
+   "1": "Résurrection et réincarnation.",
+   "18": "Les liens de famille fortifiés par la réincarnation et brisés par l’unité d’existence.",
+   "24": "Limite de l’incarnation.",
+   "25": "Nécessité de l’incarnation."
+  },
+  "cap5": {
+   "1": "Justice des afflictions.",
+   "4": "Causes actuelles des afflictions.",
+   "6": "Causes antérieures des afflictions.",
+   "11": "Oubli du passé.",
+   "12": "Motifs de résignation.",
+   "14": "Le suicide et la folie.",
+   "18": "Bien et mal souffrir.",
+   "19": "Le mal et le remède.",
+   "20": "Le bonheur n’est pas de ce monde.",
+   "21": "Pertes de personnes aimées. Morts prématurées.",
+   "22": "Si c’était un homme de bien, il se serait tué.",
+   "23": "Les tourments volontaires.",
+   "24": "Le malheur réel.",
+   "25": "La mélancolie.",
+   "26": "Epreuves volontaires. Le vrai cilice.",
+   "27": "Doit-on mettre un terme aux épreuves de son prochain ?",
+   "28": "Est-il permis d’abréger la vie d’un malade qui souffre sans espoir de guérison ?",
+   "29": "Sacrifice de sa propre vie.",
+   "31": "Profit des souffrances pour autrui."
+  },
+  "cap6": {
+   "1": "Le joug léger.",
+   "3": "Consolateur promis.",
+   "5": "Avènement de l’Esprit de Vérité."
+  },
+  "cap7": {
+   "1": "Ce qu’il faut entendre par les pauvres d’esprit.",
+   "3": "Quiconque s’élève sera abaissé.",
+   "7": "Mystères cachés aux sages et aux prudents.",
+   "11": "L’orgueil et l’humilité.",
+   "13": "Mission de l’homme intelligent sur la terre."
+  },
+  "cap8": {
+   "1": "Laissez venir à moi les petits enfants.",
+   "5": "Péché en pensées. Adultère.",
+   "8": "Vraie pureté. Mains non lavées.",
+   "11": "Scandales. Si votre main est un sujet de scandale, coupez-la.",
+   "18": "Laissez venir à moi les petits enfants.",
+   "20": "Bienheureux ceux qui ont les yeux fermés."
+  },
+  "cap9": {
+   "1": "Injures et violences.",
+   "6": "L’affabilité et la douceur.",
+   "7": "La patience.",
+   "8": "Obéissance et résignation.",
+   "9": "La colère."
+  },
+  "cap10": {
+   "1": "Pardonnez pour que Dieu vous pardonne.",
+   "5": "S’accorder avec ses adversaires.",
+   "7": "Le sacrifice le plus agréable à Dieu.",
+   "9": "La paille et la poutre dans l’oeil.",
+   "11": "Ne jugez pas afin que vous ne soyez pas jugés. Que celui qui est sans péché lui jette la première pierre.",
+   "14": "Pardon des offenses.",
+   "16": "L’indulgence.",
+   "19": "Est-il permis de reprendre les autres ; d’observer les imperfections d’autrui ; de divulguer le mal d’autrui ?"
+  },
+  "cap11": {
+   "1": "Le plus grand commandement. Faire pour les autres ce que nous voudrions que les autres fissent pour nous. Parabole des créanciers et des débiteurs.",
+   "5": "Rendez à César ce qui est à César.",
+   "8": "La loi d’amour.",
+   "13": "La foi et la charité.",
+   "14": "Charité envers les criminels.",
+   "15": "Doit-on exposer sa vie pour un malfaiteur ?"
+  },
+  "cap12": {
+   "1": "Rendre le bien pour le mal.",
+   "5": "Les ennemis désincarnés.",
+   "7": "Si quelqu’un vous a frappé sur la joue droite, présentez-lui encore l’autre.",
+   "9": "La vengeance.",
+   "10": "La haine.",
+   "11": "Le duel."
+  },
+  "cap13": {
+   "1": "Faire le bien sans ostentation.",
+   "4": "Les infortunes cachées.",
+   "5": "Le denier de la veuve.",
+   "7": "Convier les pauvres et les estropiés. Obliger sans espoir de retour.",
+   "9": "La charité matérielle et la charité morale.",
+   "11": "La bienfaisance.",
+   "17": "La pitié.",
+   "18": "Les orphelins.",
+   "19": "Bienfaits payés par l’ingratitude.",
+   "20": "Bienfaisance exclusive."
+  },
+  "cap14": {
+   "1": "Piété filiale.",
+   "5": "Qui est ma mère et qui sont mes frères ?",
+   "8": "La parenté corporelle et la parenté spirituelle.",
+   "9": "L’ingratitude des enfants et les liens de famille."
+  },
+  "cap15": {
+   "1": "Ce qu’il faut pour être sauvé. Parabole du bon Samaritain.",
+   "4": "Le plus grand commandement.",
+   "6": "Nécessité de la charité selon saint Paul.",
+   "8": "Hors l’Eglise point de salut. Hors la vérité point de salut.",
+   "10": "Hors la charité point de salut."
+  },
+  "cap16": {
+   "1": "Salut des riches. Se garder de l’avarice.",
+   "4": "Jésus chez Zachée.",
+   "5": "Parabole du mauvais riche.",
+   "6": "Parabole des talents",
+   "7": "Utilité providentielle de la fortune. Epreuves de la richesse et de la misère.",
+   "8": "Inégalité des richesses.",
+   "9": "La vraie propriété.",
+   "11": "Emploi de la fortune.",
+   "14": "Détachement des biens terrestres.",
+   "15": "Transmission de la fortune."
+  },
+  "cap17": {
+   "1": "Caractères de la perfection.",
+   "3": "L’homme de bien.",
+   "4": "Les bons spirites.",
+   "5": "Parabole de la semence.",
+   "7": "Le devoir.",
+   "8": "La vertu.",
+   "9": "Les supérieurs et les inférieurs.",
+   "10": "L’homme dans le monde.",
+   "11": "Soigner le corps et l’esprit."
+  },
+  "cap18": {
+   "1": "Parabole du festin de noces.",
+   "3": "La porte étroite.",
+   "6": "Ceux qui disent : Seigneur ! Seigneur !",
+   "10": "On demandera beaucoup à celui qui a beaucoup reçu.",
+   "13": "On donnera à celui qui a.",
+   "16": "On reconnaît le chrétien à ses oeuvres."
+  },
+  "cap19": {
+   "1": "Puissance de la foi.",
+   "6": "La foi religieuse. Condition de la foi inébranlable.",
+   "8": "Parabole du figuier desséché.",
+   "11": "La foi mère de l’espérance et de la charité.",
+   "12": "La foi divine et la foi humaine."
+  },
+  "cap20": {
+   "1": "Les ouvriers de la dernière heure.",
+   "2": "Les derniers seront les premiers.",
+   "4": "Mission des spirites.",
+   "5": "Les ouvriers du Seigneur."
+  },
+  "cap21": {
+   "1": "On connaît l’arbre à son fruit.",
+   "5": "Prodiges de faux prophètes.",
+   "6": "Ne croyez point à tous les Esprits.",
+   "8": "Les faux prophètes.",
+   "9": "Caractères du vrai prophète.",
+   "10": "Les faux prophètes de l’erraticité.",
+   "11": "Jérémie et les faux prophètes."
+  },
+  "cap22": {
+   "1": "Indissolubilité du mariage.",
+   "5": "Le divorce."
+  },
+  "cap23": {
+   "1": "Qui ne hait pas son père et sa mère.",
+   "4": "Quitter son père, sa mère et ses enfants.",
+   "7": "Laissez aux morts le soin d’ensevelir leurs morts.",
+   "9": "Je ne suis pas venu pour apporter la paix, mais la division."
+  },
+  "cap24": {
+   "1": "Lampe sous le boisseau. Pourquoi Jésus parle en paraboles.",
+   "8": "N’allez point vers les Gentils.",
+   "11": "Ce ne sont pas ceux qui se portent bien qui ont besoin de médecin.",
+   "13": "Courage de la foi.",
+   "17": "Porter sa croix. Qui voudra sauver sa vie la perdra."
+  },
+  "cap25": {
+   "1": "Aide-toi, le ciel t’aidera.",
+   "6": "Considérez les oiseaux du ciel.",
+   "9": "Ne vous mettez point en peine d’avoir de l’or."
+  },
+  "cap26": {
+   "1": "Don de guérir.",
+   "3": "Prières payées.",
+   "5": "Vendeurs chassés du temple.",
+   "7": "Médiumnité gratuite."
+  },
+  "cap27": {
+   "1": "Qualités de la prière.",
+   "5": "Efficacité de la prière.",
+   "9": "Action de la prière. Transmission de la pensée.",
+   "16": "Prières intelligibles.",
+   "18": "De la prière pour les morts et les Esprits souffrants.",
+   "22": "Manière de prier.",
+   "23": "Bonheur de la prière."
+  },
+  "cap28": {
+   "1": "Préambule.",
+   "2": "Oraison dominicale.",
+   "4": "Réunions spirites.",
+   "8": "Pour les médiums.",
+   "11": "Aux Anges gardiens et aux Esprits protecteurs.",
+   "15": "Pour éloigner les mauvais Esprits.",
+   "18": "Pour demander à se corriger d’un défaut.",
+   "20": "Pour demander à résister à une tentation.",
+   "22": "Action de grâces pour une victoire obtenue sur une tentation.",
+   "24": "Pour demander un conseil.",
+   "26": "Dans les afflictions de la vie.",
+   "28": "Action de grâces pour une faveur obtenue.",
+   "30": "Acte de soumission et de résignation.",
+   "34": "Dans un péril imminent.",
+   "36": "Action de grâces après avoir échappé à un danger.",
+   "38": "Au moment de s’endormir.",
+   "40": "En prévision de sa mort prochaine.",
+   "42": "Pour quelqu’un qui est dans l’affliction.",
+   "44": "Action de grâces pour un bienfait accordé à autrui.",
+   "46": "Pour nos ennemis et ceux qui nous veulent du mal.",
+   "48": "Action de grâces pour le bien accordé à nos ennemis.",
+   "50": "Pour les ennemis du Spiritisme.",
+   "53": "Prière pour un enfant qui vient de naître.",
+   "57": "Pour un agonisant.",
+   "59": "Pour quelqu’un qui vient de mourir.",
+   "62": "Pour les personnes que l’on a affectionnées.",
+   "64": "Pour les âmes souffrantes qui demandent des prières.",
+   "67": "Pour un ennemi mort.",
+   "69": "Pour un criminel.",
+   "71": "Pour un suicidé.",
+   "73": "Pour les Esprits repentants.",
+   "75": "Pour les Esprits endurcis.",
+   "77": "Pour les malades.",
+   "81": "Pour les obsédés."
   }
  }
 };

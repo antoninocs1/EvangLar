@@ -150,6 +150,34 @@
     });
     return html + '</div>';
   }
+  // Títulos em francês (capítulo, grupo de preces, seção), como no livro original.
+  const INTRO_FR = {
+    I: 'I. But de cet ouvrage',
+    II: 'II. Autorité de la doctrine spirite. Contrôle universel de l’enseignement des Esprits',
+    III: 'III. Notices historiques',
+    IV: 'IV. Socrate et Platon précurseurs de l’idée chrétienne et du Spiritisme',
+    resumo: 'Résumé de la doctrine de Socrate et de Platon',
+  };
+  const GRUPOS_FR = {
+    I: 'I. Prières générales', II: 'II. Prières pour soi-même', III: 'III. Prières pour autrui',
+    IV: 'IV. Prières pour ceux qui ne sont plus sur la terre', V: 'V. Prières pour les malades et les obsédés',
+  };
+  function titulosFrances(secao, b) {
+    const { cap, sec } = secao;
+    if (cap.id === 'prefacio') return { rotulo: 'Préface', titulo: 'Préface' };
+    if (cap.id === 'introducao') {
+      const m = sec.titulo.match(/^(I{1,3}|IV)\s*–/);
+      return { rotulo: 'Introduction', titulo: INTRO_FR[m ? m[1] : 'resumo'] };
+    }
+    const ini = String(sec.itens || b.itens || '').split(' ')[0];
+    const t = F.titulos?.[cap.id]?.[ini];
+    return {
+      rotulo: cap.rotulo.replace('Capítulo', 'Chapitre'),
+      grupo: sec.grupo && (GRUPOS_FR[sec.grupo.split(' ')[0]] || sec.grupo),
+      capitulo: F.capitulos[cap.id]?.titulo || cap.titulo,
+      titulo: t ? t.replace(/\.$/, '') : sec.titulo,
+    };
+  }
   let idioma = F && store.get('idioma', 'pt') === 'fr' ? 'fr' : 'pt';
   function atualizaBotaoIdioma() {
     const bt = $('btnIdioma');
@@ -176,6 +204,13 @@
     return s.sec.parte === 'instrucoes' ? 'Instruções dos Espíritos' : 'O Evangelho e os comentários de Allan Kardec';
   }
 
+  function nomeParteFr(s) {
+    if (ehPrece(s)) return 'Recueil de prières spirites';
+    if (s.cap.id === 'prefacio') return 'Préface';
+    if (s.cap.id === 'introducao') return 'Introduction — Allan Kardec';
+    return s.sec.parte === 'instrucoes' ? 'Instructions des Esprits' : 'L’Évangile et les commentaires d’Allan Kardec';
+  }
+
   function mostrar(secao, bloco) {
     estado.secao = secao; estado.bloco = bloco || 0;
     const { cap, sec } = secao;
@@ -183,12 +218,23 @@
     const b = blocos[estado.bloco];
     const mapa = {};
 
+    const fr = idioma === 'fr' ? parasFrances(secao, b) : null;
+    const tf = fr ? titulosFrances(secao, b) : null;
+
     let html = '';
-    html += `<p class="capitulo">${esc(cap.rotulo)}${sec.grupo ? ' · ' + esc(sec.grupo) : ''}</p>`;
-    if (cap.num) html += `<p class="titulo-cap">${esc(cap.titulo)}</p>`;
-    html += `<h2>${comChamadas(sec.titulo, mapa)}</h2>`;
-    const itens = sec.itens ? `${/\D/.test(sec.itens) ? 'itens' : 'item'} ${sec.itens}` : '';
-    html += `<p class="meta"><span class="selo">${esc(nomeParte(secao))}</span>${esc(itens)}</p>`;
+    if (tf) {
+      html += `<div lang="fr"><p class="capitulo">${esc(tf.rotulo)}${tf.grupo ? ' · ' + esc(tf.grupo) : ''}</p>`;
+      if (cap.num) html += `<p class="titulo-cap">${esc(tf.capitulo)}</p>`;
+      html += `<h2>${esc(tf.titulo)}</h2>`;
+      const nos = sec.itens ? `${/\D/.test(sec.itens) ? 'nos' : 'no'} ${sec.itens.replace(' a ', ' à ')}` : '';
+      html += `<p class="meta"><span class="selo">${esc(nomeParteFr(secao))}</span>${esc(nos)}</p></div>`;
+    } else {
+      html += `<p class="capitulo">${esc(cap.rotulo)}${sec.grupo ? ' · ' + esc(sec.grupo) : ''}</p>`;
+      if (cap.num) html += `<p class="titulo-cap">${esc(cap.titulo)}</p>`;
+      html += `<h2>${comChamadas(sec.titulo, mapa)}</h2>`;
+      const itens = sec.itens ? `${/\D/.test(sec.itens) ? 'itens' : 'item'} ${sec.itens}` : '';
+      html += `<p class="meta"><span class="selo">${esc(nomeParte(secao))}</span>${esc(itens)}</p>`;
+    }
 
     if (blocos.length > 1) {
       html += '<div class="autores" role="tablist" aria-label="Mensagens deste tema">';
@@ -199,7 +245,6 @@
       html += '</div>';
     }
 
-    const fr = idioma === 'fr' ? parasFrances(secao, b) : null;
     if (fr) html += htmlFrances(fr);
     else html += htmlParagrafos(b.paras, mapa);
 

@@ -2,7 +2,7 @@
 
 Aplicativo em **HTML, CSS e JavaScript puros** (sem frameworks e sem instalação), no mesmo modelo do MathAcs: menu lateral, tema claro/escuro, PWA e modo offline.
 
-**Versão 1.005**
+**Versão 1.006**
 
 ## Como usar
 Abra `index.html` com dois cliques. Funciona sem internet e sem servidor. Publicado em HTTPS (ex.: GitHub Pages), também pode ser **instalado como app** e funciona offline.
@@ -15,7 +15,7 @@ Abra `index.html` com dois cliques. Funciona sem internet e sem servidor. Public
 - Temas das *Instruções dos Espíritos* com várias mensagens aparecem separados por autor: `←` `→`.
 - **Nova mensagem** em cada quadro (`M` Minutos de Sabedoria, `V` Vida Feliz).
 - `A−` / `A+` mudam o tamanho da letra; `F` liga a tela cheia.
-- **FR · Original** (`L`): mostra o mesmo trecho no original em francês de Allan Kardec (3ª edição, 1866, domínio público); a leitura em voz alta usa uma voz francesa. **PT · Português** volta ao texto em português.
+- **FR · Original** (`L`): mostra o mesmo trecho, com os títulos, no original em francês de Allan Kardec (3ª edição, 1866, domínio público); a leitura em voz alta usa uma voz francesa. **PT · Português** volta ao texto em português.
 - **Opções**: escolher capítulo e subtema à mão, incluir Prefácio, Introdução e preces em Nova Leitura, recomeçar o ciclo e manter a tela acesa.
 - No canto da leitura e de cada mensagem: **ouvir** em voz alta (`O`, com ajuste de velocidade), guardar nos **favoritos**, **compartilhar** (WhatsApp e outros) e **copiar**.
 - **Modo TV** (`T`, sai com `Esc`): letras grandes e fundo escuro, para a família ler junto na TV.
