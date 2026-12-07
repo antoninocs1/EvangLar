@@ -9,7 +9,7 @@
     const themeMeta = document.querySelector('meta[name="theme-color"]');
     const mobileQuery = window.matchMedia("(max-width: 860px)");
 
-    const APP_VERSION = "1.000";
+    const APP_VERSION = "1.001";
     $("app-version").textContent = `EvangLar · versão ${APP_VERSION}`;
 
     const storage = {
@@ -215,8 +215,11 @@
             const res = await fetch("https://abacus.jasoncameron.dev/hit/evanglar-app/visits", { cache: "no-store" });
             if (!res.ok) throw new Error(`HTTP ${res.status}`);
             const count = Number((await res.json()).value) || 1;
-            $("visit-count-label").textContent = count === 1 ? "1 acesso registrado" : `${count.toLocaleString("pt-BR")} acessos registrados`;
-            $("visit-counter").hidden = false;
+            const texto = count === 1 ? "1 acesso registrado" : `${count.toLocaleString("pt-BR")} acessos registrados`;
+            document.querySelectorAll("[data-visitas]").forEach((el) => {
+                el.querySelector(".visit-count-label").textContent = texto;
+                el.hidden = false;
+            });
         } catch (err) {
             console.warn("[EvangLar] Contador de acessos indisponível:", err.message);
         }

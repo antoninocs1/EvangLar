@@ -330,3 +330,8 @@ body.tela-cheia .page { max-width: 900px; padding-top: 1.5rem; }
 .livro-anim .linhas path { fill: none; stroke: var(--destaque); stroke-opacity: .38; stroke-width: 1.3; stroke-linecap: round; }
 .livro-anim { width: 2.9rem; }
 @media (prefers-reduced-motion: reduce) { .livro-anim .raios { animation: none; } }
+
+/* contador de acessos (igual aos outros apps) */
+.centro-contador { text-align: center; margin: .8rem 0 0; }
+.centro-contador .visit-counter { display: inline-flex; margin: 0; font-size: .78rem; }
+.visit-counter svg { width: 13px; height: 13px; opacity: .7; }
