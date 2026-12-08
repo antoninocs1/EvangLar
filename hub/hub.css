@@ -522,7 +522,7 @@ body.tela-cheia .page { max-width: 900px; padding-top: 1.5rem; }
 .abas-prece { margin: .3rem 0 .6rem; }
 .abas-lista { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem; margin: 0 0 .5rem; }
 .abas-rotulo { font-size: .8rem; color: var(--suave); margin-right: .2rem; }
-.abas-lista button { justify-content: center; min-width: 2.1rem; padding: .2rem .55rem; font-size: .85rem; border-radius: 99px; }
+.abas-lista button { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; font-variant-numeric: lining-nums tabular-nums; justify-content: center; min-width: 2.1rem; padding: .2rem .55rem; font-size: .85rem; border-radius: 99px; }
 .abas-lista button[aria-selected="true"] { background: var(--destaque); border-color: var(--destaque); color: var(--sobre-destaque); }
 .abas-prece > .evangelho { margin-bottom: 0; }
 .texto-fr .subtitulo-fr { font-size: 1em; margin: 1.2rem 0 .5rem; color: var(--destaque); }
@@ -535,6 +535,8 @@ body.tela-cheia .page { max-width: 900px; padding-top: 1.5rem; }
 .passo .evangelho p, .passo .pai-nosso p { margin: .7rem 0 0; line-height: 1.6; }
 .passo .evangelho p:first-of-type { margin-top: 0; }
 .passo .evangelho ul { margin: .5rem 0 0; }
+/* referência igual em todas as orações: à direita, menor, sem itálico */
+.passo .evangelho .ref, .passo .pai-nosso .ref { margin-top: .7rem; text-align: right; font-style: normal; font-size: .85em; line-height: 1.4; color: var(--suave); }
 .botoes-linha { display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; margin: .8rem 0; }
 .botoes-linha button { display: inline-flex; align-items: center; gap: .35rem; }
 .botoes-linha svg { width: 1em; height: 1em; }
