@@ -35,9 +35,15 @@
     function textoDe(el) {
         const c = el.cloneNode(true);
         c.querySelectorAll("sup.chamada").forEach((s) => s.remove());
+        c.querySelectorAll(".selo").forEach((s) => { if (s.nextSibling) s.after(" · "); });   // "… Allan Kardec · item 6"
         return limpa(c.textContent);
     }
-    const textoLeitura = () => elementosLeitura().map(textoDe).filter(Boolean).join("\n\n");
+    // Título e autor no início (em francês quando o original está na tela); a referência completa vem no fim.
+    const leituraEmFrances = () => !!$("leitura").querySelector('[lang="fr"]');
+    const obraLeitura = () => (leituraEmFrances()
+        ? "L’Évangile selon le Spiritisme (Allan Kardec)"
+        : "O Evangelho Segundo o Espiritismo (Allan Kardec)");
+    const textoLeitura = () => [obraLeitura(), ...elementosLeitura().map(textoDe)].filter(Boolean).join("\n\n");
     const q = (box, sel) => limpa(box.querySelector(sel)?.textContent);
     function textoMensagem(box) {
         const num = q(box, ".msg-num");
@@ -57,10 +63,10 @@
     function textoGrupo() {
         const a = window.EVLAR_LEITURA?.atual?.();
         const linhas = ["Evangelho no Lar de hoje"];
-        if (a) linhas.push(`• Leitura: ${a.capitulo} — ${a.titulo}${a.autor ? ` (${a.autor})` : ""}`);
+        if (a) linhas.push(`• Leitura: ${obraLeitura()} — ${a.capitulo} — ${a.titulo}${a.autor ? ` (${a.autor})` : ""}`);
         ["minutos", "vidafeliz"].forEach((id) => {
             const m = window.EVLAR_MSG?.atual?.(id);
-            if (m) linhas.push(`• ${m.livro}: ${m.rotulo}`);
+            if (m) linhas.push(`• ${m.livro}, ${m.rotulo} · ${m.autor}`);
         });
         return linhas.join("\n");
     }
@@ -131,10 +137,21 @@
         ta.remove();
         return ok;
     }
+    // Ícone do app, anexado como imagem ao compartilhar (WhatsApp e outros, onde o aparelho permitir).
+    // Carregado já na abertura: o compartilhamento precisa acontecer logo após o toque, sem esperar a rede.
+    let icone = null;
+    if (location.protocol !== "file:") {
+        fetch("assets/icons/icon-192.png")
+            .then((r) => (r.ok ? r.blob() : null))
+            .then((b) => { if (b) icone = new File([b], "EvangLar.png", { type: "image/png" }); })
+            .catch(() => {});
+    }
     async function compartilhar(alvo, chamada = "Leia no EvangLar") {
         const texto = `${alvo.texto()}\n\n${chamada}: ${alvo.link()}`;
         if (navigator.share) {
-            try { await navigator.share({ title: alvo.titulo(), text: texto }); return; }
+            const dados = { title: alvo.titulo(), text: texto };
+            try { if (icone && navigator.canShare?.({ ...dados, files: [icone] })) dados.files = [icone]; } catch { /* sem anexo */ }
+            try { await navigator.share(dados); return; }
             catch (e) { if (e && e.name === "AbortError") return; }
         }
         aviso(await copiaTexto(texto) ? "Texto e link copiados: é só colar no WhatsApp ou onde quiser." : "Não foi possível compartilhar neste navegador.");
@@ -248,10 +265,120 @@
             const p = bt.closest(".passo");
             return {
                 caixa: p,
-                falas: () => [...p.querySelectorAll("h2, p, li")].filter((el) => !el.closest(".nao-ler, details:not([open])")).map((el) => ({ el, texto: limpa(el.textContent) })),
+                falas: () => [...p.querySelectorAll("h2, p, li")].filter((el) => !el.closest(".nao-ler, details:not([open]), [hidden]")).map((el) => ({ el, texto: limpa(el.textContent) })),
+            };
+        },
+        // Cada oração do roteiro (Pai Nosso, Ave Maria, Cáritas, São Francisco, sugestões de prece).
+        oracao: (bt) => {
+            const o = bt.closest(".oracao");
+            const corpo = () => [...o.querySelectorAll("p:not(.ref), li")];
+            const titulo = () => tituloOracao(o);
+            const ref = () => limpa(o.querySelector(".ref")?.textContent) || o.dataset.ref || "";
+            return {
+                caixa: o,
+                falas: () => [{ el: null, texto: titulo() + "." }, ...corpo().map((el) => ({ el, texto: limpa(textoComQuebras(el)) }))],
+                texto: () => [titulo(), ...corpo().map((el) => (el.tagName === "LI" ? "• " : "") + textoComQuebras(el)), ref() ? `— ${ref()}` : ""].filter(Boolean).join("\n\n"),
+                link: () => `${enderecoApp()}#roteiro`,
+                titulo,
             };
         },
     };
+
+    // Texto de um parágrafo mantendo as quebras de linha dos versos (<br>).
+    function textoComQuebras(el) {
+        const c = el.cloneNode(true);
+        c.querySelectorAll("br").forEach((br) => br.replaceWith("\n"));
+        return c.textContent.split("\n").map(limpa).filter(Boolean).join("\n");
+    }
+    function tituloOracao(o) {
+        if (o.dataset.titulo) return o.dataset.titulo;
+        const s = o.querySelector("summary")?.cloneNode(true);
+        if (!s) return "Prece";
+        s.querySelector("small")?.remove();
+        const t = limpa(s.textContent).replace(/^Encerrar com (o |a )?/i, "");
+        return t.charAt(0).toUpperCase() + t.slice(1);
+    }
+
+    // Orações escritas uma vez só no HTML (prece inicial) e repetidas na prece final: "Encerrar com o Pai Nosso".
+    document.querySelectorAll("[data-copia]").forEach((dest) => {
+        const orig = document.getElementById(dest.dataset.copia);
+        if (!orig) return;
+        [...orig.children].forEach((el) => {
+            const c = el.cloneNode(true);
+            const s = c.querySelector("summary");
+            if (s && dest.dataset.prefixo) {
+                const nome = s.firstChild.textContent.trim();
+                s.firstChild.textContent = `${dest.dataset.prefixo} ${/^Pai/.test(nome) ? "o" : "a"} ${nome}`;
+            }
+            dest.append(c);
+        });
+    });
+
+    // "Pai Nosso..." no fim de algumas preces: abre a caixa do Pai Nosso do mesmo passo e rola até ela.
+    document.addEventListener("click", (e) => {
+        const a = e.target.closest(".ir-oracao");
+        if (!a) return;
+        e.preventDefault();
+        const o = a.closest(".passo")?.querySelector(`details[data-oracao="${a.dataset.oracao}"]`);
+        if (!o) return;
+        o.open = true;
+        o.scrollIntoView({ behavior: "smooth", block: "center" });
+        o.classList.add("achada");
+        setTimeout(() => o.classList.remove("achada"), 1600);
+    });
+
+    // Sugestões de prece em sub-abas (1, 2, 3...): só uma caixa aparece de cada vez.
+    document.querySelectorAll("[data-abas]").forEach((grupo, gi) => {
+        const paineis = [...grupo.querySelectorAll(":scope > [data-aba]")];
+        const lista = document.createElement("div");
+        lista.className = "abas-lista";
+        lista.setAttribute("role", "tablist");
+        lista.setAttribute("aria-label", grupo.dataset.abas);
+        const rot = document.createElement("span");
+        rot.className = "abas-rotulo";
+        rot.textContent = "Sugestão";
+        rot.setAttribute("aria-hidden", "true");
+        lista.append(rot);
+        const botoes = paineis.map((p, i) => {
+            const b = document.createElement("button");
+            b.type = "button";
+            b.textContent = p.dataset.aba;
+            b.id = `aba-${gi}-${i}`;
+            b.setAttribute("role", "tab");
+            b.setAttribute("aria-label", `Sugestão ${p.dataset.aba}`);
+            p.id = `aba-${gi}-${i}-painel`;
+            p.setAttribute("role", "tabpanel");
+            p.setAttribute("aria-labelledby", b.id);
+            b.setAttribute("aria-controls", p.id);
+            b.addEventListener("click", () => mostra(i));
+            lista.append(b);
+            return b;
+        });
+        function mostra(n) {
+            paineis.forEach((p, i) => {
+                const on = i === n;
+                if (!on && !p.hidden) paraSeFor(p);
+                p.hidden = !on;
+                botoes[i].setAttribute("aria-selected", String(on));
+                botoes[i].tabIndex = on ? 0 : -1;
+            });
+        }
+        grupo.prepend(lista);
+        mostra(0);
+    });
+
+    // Botões ouvir, compartilhar e copiar em cada oração (dentro do quadro, logo abaixo do título).
+    document.querySelectorAll(".passo details.pai-nosso, .passo blockquote.evangelho[data-titulo]").forEach((o) => {
+        o.classList.add("oracao");
+        const cont = document.createElement("div");
+        cont.className = "acoes acoes-oracao";
+        cont.dataset.acoes = "oracao";
+        cont.dataset.botoes = "ouvir compartilhar copiar";
+        cont.setAttribute("aria-label", "Ações da oração");
+        const s = o.querySelector(":scope > summary");
+        if (s) s.after(cont); else o.prepend(cont);
+        if (o.tagName === "DETAILS") o.addEventListener("toggle", () => { if (!o.open) paraSeFor(o); });
+    });
 
     function atualizaEstrela(bt) {
         const item = ALVOS[bt.closest("[data-acoes]").dataset.acoes](bt).fav?.();

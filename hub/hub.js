@@ -9,7 +9,7 @@
     const themeMeta = document.querySelector('meta[name="theme-color"]');
     const mobileQuery = window.matchMedia("(max-width: 860px)");
 
-    const APP_VERSION = "1.014";
+    const APP_VERSION = "1.015";
     $("app-version").textContent = `EvangLar · versão ${APP_VERSION}`;
 
     const storage = {
@@ -258,4 +258,26 @@
     route();
     countVisit();
     flagCounter();
+
+    // Data e hora no topo (e no canto, no modo TV), atualizando a cada segundo.
+    // Partes separadas para o CSS esconder dia da semana, ano e segundos no celular.
+    (function relogio() {
+        const relogios = [...document.querySelectorAll(".relogio")];
+        if (!relogios.length) return;
+        const SEM = ["dom", "seg", "ter", "qua", "qui", "sex", "sáb"];
+        const dd = (n) => String(n).padStart(2, "0");
+        const tique = () => {
+            const d = new Date();
+            const partes = {
+                "rel-sem": SEM[d.getDay()] + ", ", "rel-data": `${dd(d.getDate())}/${dd(d.getMonth() + 1)}`, "rel-ano": "/" + d.getFullYear(),
+                "rel-hora": `${dd(d.getHours())}:${dd(d.getMinutes())}`, "rel-seg": ":" + dd(d.getSeconds()),
+            };
+            relogios.forEach((el) => {
+                for (const [c, t] of Object.entries(partes)) { const p = el.querySelector("." + c); if (p) p.textContent = t; }
+                el.dateTime = d.toISOString();
+            });
+            setTimeout(tique, 1000 - d.getMilliseconds());
+        };
+        tique();
+    })();
 })();

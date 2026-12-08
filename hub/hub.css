@@ -88,6 +88,21 @@ svg { width: 1.2em; height: 1.2em; display: block; }
 }
 .topbar-title { flex: 1 1 auto; color: var(--suave); font-size: .95rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .topbar-tools { display: flex; gap: .4rem; }
+/* data e hora, bem pequenas, no topo */
+.relogio {
+  display: inline-flex; align-items: center; gap: .3em; flex: 0 0 auto; margin-right: .3rem;
+  padding: .18rem .55rem; border-radius: 6px; background: var(--destaque-claro); /* sem borda: não parece botão nem campo */
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; font-size: .7rem; line-height: 1.2;
+  color: var(--suave); font-variant-numeric: tabular-nums; white-space: nowrap; cursor: default; user-select: none;
+}
+.relogio .rel-ic { color: var(--destaque); }
+.relogio .rel-data + .rel-ic { margin-left: .35em; }
+.relogio .rel-hora, .relogio .rel-seg { color: var(--tinta); }
+/* celular: só 08/12 · 20:15 (sem dia da semana, ano e segundos), para não apertar o título */
+@media (max-width: 560px) { .relogio .rel-sem, .relogio .rel-ano, .relogio .rel-seg { display: none; } }
+/* modo TV: o topo some; um relógio grande fica no canto de baixo */
+.relogio-tv { display: none; }
+body.modo-tv .relogio-tv { display: inline-flex; position: fixed; right: 1rem; bottom: 1rem; z-index: 60; margin: 0; padding: .3rem .8rem; font-size: clamp(1rem, 1.8vw, 1.8rem); opacity: .8; }
 .icon-btn { display: inline-flex; align-items: center; gap: .35rem; padding: .4rem .55rem; line-height: 1; }
 .install-label { font-size: .85rem; }
 :root[data-theme="light"] .icon-sun, :root[data-theme="dark"] .icon-moon { display: none; }
@@ -271,6 +286,11 @@ body.tela-cheia .page { max-width: 900px; padding-top: 1.5rem; }
 @media print {
   .sidebar, .topbar, .painel, .visitas, .nav-seq, .ferramentas, .atalhos, .topo .sub, .msg-nav, .acoes, .roteiro-pill, .faixa-lembrete { display: none !important; }
   .leitura, .mensagem { border: none; padding: 0; box-shadow: none; }
+  .relogio-tv, .abas-lista { display: none !important; }
+  /* todas as sugestões no papel, numeradas (na tela só aparece a aba escolhida) */
+  .abas-prece > [data-aba][hidden] { display: block !important; }
+  .abas-prece > [data-aba] { margin-bottom: .8rem; break-inside: avoid; }
+  .abas-prece > [data-aba]::before { content: "Sugestão " attr(data-aba); display: block; font-style: normal; font-weight: bold; font-size: .85em; color: var(--destaque); margin-bottom: .3rem; }
 }
 
 /* ---------- referência e tradução (abaixo da leitura) ---------- */
@@ -491,8 +511,20 @@ body.tela-cheia .page { max-width: 900px; padding-top: 1.5rem; }
 .passo ul { padding-left: 1.3rem; }
 .passo li { margin: .25rem 0; }
 .passo .evangelho p { text-align: left; }
-.pai-nosso { margin: .4rem 0; }
+/* cada oração numa caixa, como as mensagens */
+.pai-nosso { margin: .55rem 0; background: var(--evangelho); border: 1px solid var(--linha); border-radius: 10px; padding: .6rem 1rem; }
+.pai-nosso[open] { border-color: var(--destaque); padding-bottom: .5rem; }
+.pai-nosso.achada { outline: 3px solid var(--destaque); outline-offset: 2px; }
+.ir-oracao { color: var(--destaque); }
 .pai-nosso summary { cursor: pointer; color: var(--destaque); }
+.rot-sub { margin: 1.1rem 0 .3rem; font-size: .9em; color: var(--suave); }
+/* sugestões de prece em sub-abas (1, 2, 3...) */
+.abas-prece { margin: .3rem 0 .6rem; }
+.abas-lista { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem; margin: 0 0 .5rem; }
+.abas-rotulo { font-size: .8rem; color: var(--suave); margin-right: .2rem; }
+.abas-lista button { justify-content: center; min-width: 2.1rem; padding: .2rem .55rem; font-size: .85rem; border-radius: 99px; }
+.abas-lista button[aria-selected="true"] { background: var(--destaque); border-color: var(--destaque); color: var(--sobre-destaque); }
+.abas-prece > .evangelho { margin-bottom: 0; }
 .texto-fr .subtitulo-fr { font-size: 1em; margin: 1.2rem 0 .5rem; color: var(--destaque); }
 .pai-nosso summary small { display: block; margin-left: 1.1em; font-size: .78rem; color: var(--suave); }
 .pai-nosso p { font-style: italic; margin: .5rem 0 0; }
@@ -551,3 +583,7 @@ body.modo-tv .leitura > .limite-cap:first-child { margin: 0 auto 1rem; }
 body.modo-tv .nav-seq button { font-size: 1.2rem; }
 .sair-tv { position: fixed; top: .8rem; right: .8rem; z-index: 70; opacity: .35; background: #222; color: #eee; border-color: #444; }
 .sair-tv:hover, .sair-tv:focus-visible { opacity: 1; }
+
+/* botões ouvir / compartilhar / copiar de cada oração do roteiro */
+.acoes-oracao { float: right; margin: .1rem 0 .2rem .6rem; position: relative; z-index: 1; }
+.evangelho > .acoes-oracao { margin-top: -.3rem; margin-right: -.4rem; }

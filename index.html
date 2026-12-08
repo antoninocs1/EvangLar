@@ -6,6 +6,13 @@
     <meta name="theme-color" content="#f6f1e7">
     <meta name="description" content="EvangLar - Evangelho no Lar: uma nova leitura de O Evangelho Segundo o Espiritismo, com mensagens de Minutos de Sabedoria e Vida Feliz.">
     <title>Evangelho no Lar</title>
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="EvangLar">
+    <meta property="og:title" content="EvangLar — Evangelho no Lar">
+    <meta property="og:description" content="Leituras de O Evangelho Segundo o Espiritismo (Allan Kardec), com mensagens de Minutos de Sabedoria e Vida Feliz.">
+    <meta property="og:image" content="https://antoninocs1.github.io/EvangLar/assets/icons/icon-512.png">
+    <meta property="og:image:width" content="512">
+    <meta property="og:image:height" content="512">
     <link rel="icon" type="image/svg+xml" href="assets/evanglar.svg">
     <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
     <link rel="manifest" href="manifest.webmanifest">
@@ -23,7 +30,7 @@
             document.documentElement.setAttribute("data-theme", tema);
         })();
     </script>
-    <link rel="stylesheet" href="hub/hub.css?v=1.014">
+    <link rel="stylesheet" href="hub/hub.css?v=1.015">
 </head>
 <body>
     <div class="app">
@@ -106,6 +113,7 @@
             <header class="topbar">
                 <button class="icon-btn" id="menu-toggle" type="button" aria-label="Abrir menu" aria-controls="sidebar" aria-expanded="false">☰</button>
                 <span class="topbar-title" id="topbar-title">Leitura do Evangelho</span>
+                <time class="relogio" id="relogio" aria-label="Data e hora"><span class="rel-ic" data-icon="calendar"></span><span><span class="rel-sem"></span><span class="rel-data"></span><span class="rel-ano"></span></span><span class="rel-ic" data-icon="clock"></span><span><span class="rel-hora"></span><span class="rel-seg"></span></span></time>
                 <div class="topbar-tools">
                     <button class="icon-btn install-btn" id="btn-install" type="button" title="Instalar o EvangLar como app" hidden>
                         <span data-icon="download"></span><span class="install-label">Instalar</span>
@@ -323,132 +331,188 @@
                 <article class="passo" data-curto="Prece inicial" hidden>
                     <div class="acoes" data-acoes="passo" data-botoes="ouvir"></div>
                     <h2>Prece inicial</h2>
-                    <p>Uma pessoa faz a prece, em voz alta, com as próprias palavras ou com esta sugestão:</p>
-                    <blockquote class="evangelho">
-                        <p>Deus, nosso Pai, antes de tudo, nós vos agradecemos pelo vosso amor e pela vossa bondade infinita. Agradecemos a Jesus, nosso Mestre e Amigo, pelos seus ensinamentos e pelo seu exemplo. E agradecemos pela vida, pela nossa família e por mais esta oportunidade de nos reunirmos em nosso lar.</p>
-                        <p>Pedimos o amparo dos Bons Espíritos para este momento de estudo e de paz. Afastai de nós as preocupações do dia e abri nossos corações aos ensinamentos do Evangelho. Que a vossa luz envolva esta casa e todos os que nela vivem. Assim seja.</p>
-                    </blockquote>
-                    <details class="pai-nosso">
-                        <summary>Pai Nosso</summary>
-                        <p>Pai Nosso, que estais nos céus, santificado seja o vosso nome; venha a nós o vosso reino; seja feita a vossa vontade, assim na terra como no céu. O pão nosso de cada dia nos dai hoje; perdoai as nossas ofensas, assim como nós perdoamos a quem nos tem ofendido; e não nos deixeis cair em tentação, mas livrai-nos do mal. Amém.</p>
-                    </details>
-                    <details class="pai-nosso">
-                        <summary>Ave Maria</summary>
-                        <p>Ave Maria, cheia de graça, o Senhor é convosco; bendita sois vós entre as mulheres, e bendito é o fruto do vosso ventre, Jesus. Santa Maria, Mãe de Deus, rogai por nós, pecadores, agora e na hora da nossa morte. Amém.</p>
-                    </details>
-                    <details class="pai-nosso poema">
-                        <summary>Prece de Cáritas</summary>
-                        <p>Deus nosso Pai,<br>
-                           que Sois todo poder e bondade,<br>
-                           dai força àqueles que passam pela provação,<br>
-                           dai luz àqueles que procuram a verdade,<br>
-                           e ponde no coração do homem a compaixão e a caridade.</p>
-                        <p>Deus,<br>
-                           dai ao viajante a estrela Guia,<br>
-                           ao aflito a consolação,<br>
-                           ao doente o repouso.</p>
-                        <p>Pai,<br>
-                           dai ao culpado o arrependimento,<br>
-                           ao espírito, a verdade,<br>
-                           à criança o guia,<br>
-                           ao órfão, o pai.<br>
-                           Que a vossa bondade se estenda sobre tudo que criaste.<br>
-                           Piedade, Senhor, para aqueles que não Vos conhecem, e<br>
-                           esperança para aqueles que sofrem.<br>
-                           Que a Vossa bondade permita aos espíritos consoladores, derramarem por toda a parte a paz, a esperança e a fé.</p>
-                        <p>Deus,<br>
-                           um raio, uma faísca do Vosso divino amor pode abrasar (iluminar) a Terra, deixai-nos beber na fonte dessa bondade fecunda e infinita, e todas as lágrimas secarão, todas as dores acalmar-se-ão.<br>
-                           Um só coração, um só pensamento subirá até Vós,<br>
-                           como um grito de reconhecimento e de amor.<br>
-                           Como Moisés sobre a montanha,<br>
-                           nós Vos esperamos com os braços abertos.<br>
-                           Oh! bondade, Oh! Poder, Oh! beleza, Oh! perfeição,<br>
-                           queremos de alguma sorte merecer Vossa misericórdia.</p>
-                        <p>Deus,<br>
-                           Dai-nos a força no progresso de subir até Vós,<br>
-                           Dai-nos a caridade pura,<br>
-                           Dai-nos a fé e a razão,<br>
-                           Dai-nos a simplicidade que fará de nossas almas<br>
-                           O espelho onde refletirá um dia a Vossa Santíssima imagem.<br>
-                           Que assim seja!</p>
-                        <p class="ref">Cáritas, 25 de dezembro de 1873.</p>
-                    </details>
-                    <details class="pai-nosso poema">
-                        <summary>Pai Nosso <small>(José Silvério Horta - Parnaso de Além-Túmulo - Francisco Cândido Xavier)</small></summary>
-                        <p>Pai nosso, que estás nos Céus<br>
-                           Na luz dos sóis infinitos,<br>
-                           Pai de todos os aflitos<br>
-                           Neste mundo de escarcéus.</p>
-                        <p>Santificado, Senhor<br>
-                           Seja o teu nome sublime,<br>
-                           Que em todo o Universo exprime<br>
-                           Concórdia, ternura e amor.</p>
-                        <p>Venha ao nosso coração,<br>
-                           O Teu reino de bondade,<br>
-                           De Paz e de Caridade<br>
-                           Na estrada da redenção.</p>
-                        <p>Cumpra-se o Teu mandamento<br>
-                           Que não vacila nem erra,<br>
-                           Nos céus, como em toda Terra<br>
-                           De luta e de sofrimento.</p>
-                        <p>Evita-nos todo o mal,<br>
-                           Dá-nos o pão no caminho,<br>
-                           Feito de Luz no carinho<br>
-                           Do pão espiritual.</p>
-                        <p>Perdoa-nos meu Senhor,<br>
-                           Os débitos tenebrosos<br>
-                           De passados escabrosos<br>
-                           De iniquidade e de dor.</p>
-                        <p>Auxilia-nos também,<br>
-                           Nos sentimentos cristãos<br>
-                           A amar aos nossos irmãos<br>
-                           Que vivem longe do bem.</p>
-                        <p>Com a proteção de Jesus<br>
-                           Livrai a nossa alma do erro,<br>
-                           Neste mundo de desterro,<br>
-                           Distante da Vossa Luz.</p>
-                        <p>Que a Vossa ideal igreja,<br>
-                           Seja o altar da Caridade,<br>
-                           Onde se faça a vontade<br>
-                           Do Vosso Amor… Assim Seja!</p>
-                        <p class="ref">Francisco Cândido Xavier, <em>Parnaso de Além-Túmulo</em>, pelo Espírito Monsenhor José Silvério Horta.</p>
-                    </details>
-                    <details class="pai-nosso poema">
-                        <summary>Ave Maria <small>(Amaral Ornellas - Parnaso de Além-Túmulo - Francisco Cândido Xavier)</small></summary>
-                        <p>Ave Maria! Senhora<br>
-                           Do Amor que ampara e redime,<br>
-                           Ai do mundo se não fora<br>
-                           A vossa missão sublime!</p>
-                        <p>Cheia de graça e bondade,<br>
-                           É por vós que conhecemos<br>
-                           A eterna revelação<br>
-                           Da vida em seus dons supremos.</p>
-                        <p>O Senhor sempre é convosco,<br>
-                           Mensageira da ternura,<br>
-                           Providência dos que choram<br>
-                           Nas sombras da desventura.</p>
-                        <p>Bendita sois vós, Rainha!<br>
-                           Estrela da Humanidade,<br>
-                           Rosa mística da fé,<br>
-                           Lírio puro da humildade!</p>
-                        <p>Entre as mulheres sois vós<br>
-                           A Mãe das mães desvalidas,<br>
-                           Nossa porta de esperança,<br>
-                           E Anjo de nossas vidas!</p>
-                        <p>Bendito o fruto imortal<br>
-                           Da vossa missão de luz,<br>
-                           Desde a paz da Manjedoura,<br>
-                           As dores, além da Cruz.</p>
-                        <p>Assim seja para sempre,<br>
-                           Oh! Divina Soberana,<br>
-                           Refúgio dos que padecem<br>
-                           Nas dores da luta humana.</p>
-                        <p>Ave Maria! Senhora<br>
-                           Do Amor que ampara e redime,<br>
-                           Ai do mundo se não fora<br>
-                           A vossa missão sublime!</p>
-                        <p class="ref">Francisco Cândido Xavier, <em>Parnaso de Além-Túmulo</em>, pelo Espírito Amaral Ornellas.</p>
-                    </details>
+                    <p>Uma pessoa faz a prece, em voz alta, com as próprias palavras ou com uma destas sugestões:</p>
+                    <div class="abas-prece" data-abas="Sugestões de prece inicial">
+                        <blockquote class="evangelho" data-aba="1" data-titulo="Prece inicial (sugestão 1)">
+                            <p>Deus, nosso Pai, antes de tudo, nós vos agradecemos pelo vosso amor e pela vossa bondade infinita. Agradecemos a Jesus, nosso Mestre e Amigo, pelos seus ensinamentos e pelo seu exemplo. E agradecemos pela vida, pela nossa família e por mais esta oportunidade de nos reunirmos em nosso lar.</p>
+                            <p>Pedimos o amparo dos Bons Espíritos para este momento de estudo e de paz. Afastai de nós as preocupações do dia e abri os nossos corações aos ensinamentos do Evangelho. Que a vossa luz envolva esta casa e todos os que nela vivem. Assim seja.</p>
+                            <p class="ref">Sugestão de prece do EvangLar.</p>
+                        </blockquote>
+                        <blockquote class="evangelho" data-aba="2" data-titulo="Prece inicial (sugestão 2)">
+                            <p>Senhor Jesus, abençoa-nos neste instante em que estamos reunidos em Teu nome! Visita o nosso lar, para que a Tua luz nos envolva e possamos nos fortalecer para aprender a viver os Teus ensinamentos, que agora vamos estudar. Inclina-nos para o bem de que necessitamos e faze-nos conhecer os Teus desígnios, a fim de que abracemos na vida o que for melhor para nós. Assim seja.</p>
+                            <p class="ref">Texto adaptado de: MILLANO, Vera Cristina de Oliveira. <em>Evangelho no Lar: nosso encontro com a paz</em>. São Paulo: Edições FEESP, 2013.</p>
+                        </blockquote>
+                        <blockquote class="evangelho" data-aba="3" data-titulo="Prece inicial (sugestão 3)">
+                            <p>Pai de amor e bondade, rogamos, neste instante, que a Tua luz nos envolva, para que possamos entender, sentir e, assim, agir conforme a Tua vontade, trazida por Jesus, nosso Mestre maior. Faze desta casa uma morada da Tua presença. Por meio dos nossos pensamentos, ajuda-nos a amar mais, ensina-nos a servir, instrui-nos no serviço do bem e levanta-nos para prosseguir e perseverar sempre. Envolvidos na Tua paz, pedimos permissão para iniciar o Evangelho de hoje. Graças a Deus!</p>
+                            <p class="ref">Texto adaptado de: MILLANO, Vera Cristina de Oliveira. <em>Evangelho no Lar: nosso encontro com a paz</em>. São Paulo: Edições FEESP, 2013.</p>
+                        </blockquote>
+                        <blockquote class="evangelho" data-aba="4" data-titulo="Prece inicial (sugestão 4)">
+                            <p>Jesus, Mestre amado, abençoa-nos neste instante em que nos reunimos em Teu nome! Já entendemos que necessitamos conhecer e viver a Tua mensagem, para que possamos afastar a dor do nosso caminho. A nossa alma precisa estudar para aprender a amar, tanto quanto o nosso corpo necessita respirar e nutrir-se para viver.</p>
+                            <p>Ajuda-nos para que a nossa fé cresça e se expresse em ação permanente no bem. Envolve este lar (esta casa) na Tua luz, para que possamos, finalmente, entender e respeitar a vontade de Deus! Assim seja.</p>
+                            <p class="ref">Texto adaptado de: MILLANO, Vera Cristina de Oliveira. <em>Evangelho no Lar: nosso encontro com a paz</em>. São Paulo: Edições FEESP, 2013.</p>
+                        </blockquote>
+                        <blockquote class="evangelho" data-aba="5" data-titulo="Prece inicial (sugestão 5)">
+                            <p>Pai amoroso, justo e bom, neste instante nos reunimos em nome de Jesus para que, pelo estudo da Tua mensagem de amor e luz, possamos aprender a nos aproximar de Ti! Hoje já sabemos que Jesus é o caminho para nos reencontrarmos Contigo, Senhor, e o porto seguro para todos nós! Envolve o nosso lar na Tua proteção e concede-nos o amparo necessário, para que possamos renovar os nossos pensamentos, sentimentos e ações e, finalmente, conquistar a paz. Graças a Deus!</p>
+                            <p class="ref">Texto adaptado de: MILLANO, Vera Cristina de Oliveira. <em>Evangelho no Lar: nosso encontro com a paz</em>. São Paulo: Edições FEESP, 2013.</p>
+                        </blockquote>
+                        <blockquote class="evangelho" data-aba="6" data-titulo="Prece inicial (sugestão 6)">
+                            <p>Pai nosso! Criador nosso! Senhor da vida!</p>
+                            <p>Abençoa o nosso lar (esta casa) neste momento em que nos reunimos para lembrar e estudar a mensagem de Jesus! Necessitamos da Tua proteção para que possamos renovar a nossa vida e aprender com Jesus a fazer brilhar a nossa luz!</p>
+                            <p>Ampara-nos para que, finalmente, tenhamos a sabedoria necessária para entender a Tua vontade e viver as Tuas leis! Que a presença amorosa de Jesus acalme o nosso coração e tranquilize a nossa mente! Assim seja!</p>
+                            <p class="ref">Texto adaptado de: MILLANO, Vera Cristina de Oliveira. <em>Evangelho no Lar: nosso encontro com a paz</em>. São Paulo: Edições FEESP, 2013.</p>
+                        </blockquote>
+                        <blockquote class="evangelho" data-aba="7" data-titulo="Prece inicial (sugestão 7)">
+                            <p>Mestre Jesus, estamos reunidos em Teu nome para Te pedir que abençoes este lar. Desperta a nossa consciência, para que tenhamos paz no coração, leveza nos pensamentos e amor para suavizar a caminhada. Lembramos, neste instante, a prece que nos deixaste: <a href="#roteiro" class="ir-oracao" data-oracao="pai-nosso">Pai Nosso...</a></p>
+                            <p class="ref">Texto adaptado de: MILLANO, Vera Cristina de Oliveira. <em>Evangelho no Lar: nosso encontro com a paz</em>. São Paulo: Edições FEESP, 2013.</p>
+                        </blockquote>
+                    </div>
+                    <p class="rot-sub">Ou, se preferirem, uma destas orações:</p>
+                    <div class="oracoes" id="oracoes">
+                        <details class="pai-nosso" data-oracao="pai-nosso">
+                            <summary>Pai Nosso</summary>
+                            <p>Pai Nosso, que estais nos céus, santificado seja o vosso nome; venha a nós o vosso reino; seja feita a vossa vontade, assim na terra como no céu. O pão nosso de cada dia nos dai hoje; perdoai as nossas ofensas, assim como nós perdoamos a quem nos tem ofendido; e não nos deixeis cair em tentação, mas livrai-nos do mal. Amém.</p>
+                            <p class="ref">Oração ensinada por Jesus — Mateus, 6:9-13 e Lucas, 11:2-4.</p>
+                        </details>
+                        <details class="pai-nosso">
+                            <summary>Ave Maria</summary>
+                            <p>Ave Maria, cheia de graça, o Senhor é convosco; bendita sois vós entre as mulheres, e bendito é o fruto do vosso ventre, Jesus. Santa Maria, Mãe de Deus, rogai por nós, pecadores, agora e na hora da nossa morte. Amém.</p>
+                            <p class="ref">Oração tradicional, a partir de Lucas, 1:28 e 1:42.</p>
+                        </details>
+                        <details class="pai-nosso poema">
+                            <summary>Prece de Cáritas</summary>
+                            <p>Deus nosso Pai,<br>
+                               que Sois todo poder e bondade,<br>
+                               dai força àqueles que passam pela provação,<br>
+                               dai luz àqueles que procuram a verdade,<br>
+                               e ponde no coração do homem a compaixão e a caridade.</p>
+                            <p>Deus,<br>
+                               dai ao viajante a estrela Guia,<br>
+                               ao aflito a consolação,<br>
+                               ao doente o repouso.</p>
+                            <p>Pai,<br>
+                               dai ao culpado o arrependimento,<br>
+                               ao espírito, a verdade,<br>
+                               à criança o guia,<br>
+                               ao órfão, o pai.<br>
+                               Que a vossa bondade se estenda sobre tudo que criastes.<br>
+                               Piedade, Senhor, para aqueles que não Vos conhecem, e<br>
+                               esperança para aqueles que sofrem.<br>
+                               Que a Vossa bondade permita aos espíritos consoladores, derramarem por toda a parte a paz, a esperança e a fé.</p>
+                            <p>Deus,<br>
+                               um raio, uma faísca do Vosso divino amor pode abrasar (iluminar) a Terra, deixai-nos beber na fonte dessa bondade fecunda e infinita, e todas as lágrimas secarão, todas as dores acalmar-se-ão.<br>
+                               Um só coração, um só pensamento subirá até Vós,<br>
+                               como um grito de reconhecimento e de amor.<br>
+                               Como Moisés sobre a montanha,<br>
+                               nós Vos esperamos com os braços abertos.<br>
+                               Oh! bondade, Oh! Poder, Oh! beleza, Oh! perfeição,<br>
+                               queremos de alguma sorte merecer Vossa misericórdia.</p>
+                            <p>Deus,<br>
+                               Dai-nos a força no progresso de subir até Vós,<br>
+                               Dai-nos a caridade pura,<br>
+                               Dai-nos a fé e a razão,<br>
+                               Dai-nos a simplicidade que fará de nossas almas<br>
+                               O espelho onde refletirá um dia a Vossa Santíssima imagem.<br>
+                               Que assim seja!</p>
+                            <p class="ref">Prece de Cáritas — recebida pela médium Madame W. Krell, em Bordeaux (França), em 25 de dezembro de 1873.</p>
+                        </details>
+                        <details class="pai-nosso poema">
+                            <summary>Oração de São Francisco</summary>
+                            <p>Senhor! fazei-me instrumento de vossa paz.<br>
+                               Onde houver ódio, que eu leve o amor.<br>
+                               Onde houver ofensa, que eu leve o perdão.<br>
+                               Onde houver discórdia, que eu leve a união.<br>
+                               Onde houver dúvida, que eu leve a fé.<br>
+                               Onde houver erro, que eu leve a verdade.<br>
+                               Onde houver desespero, que eu leve a esperança.<br>
+                               Onde houver tristeza, que eu leve a alegria.<br>
+                               Onde houver trevas, que eu leve a luz.</p>
+                            <p>Ó Mestre! fazei que eu procure mais<br>
+                               Consolar que ser consolado;<br>
+                               Compreender, que ser compreendido;<br>
+                               Amar, que ser amado.<br>
+                               Pois é dando que se recebe,<br>
+                               é perdoando que se é perdoado,<br>
+                               e é morrendo que se vive<br>
+                               para a vida eterna!...</p>
+                            <p class="ref">Atribuída a São Francisco de Assis.</p>
+                        </details>
+                        <details class="pai-nosso poema">
+                            <summary>Pai Nosso <small>(José Silvério Horta - Parnaso de Além-Túmulo - Francisco Cândido Xavier)</small></summary>
+                            <p>Pai nosso, que estás nos Céus<br>
+                               Na luz dos sóis infinitos,<br>
+                               Pai de todos os aflitos<br>
+                               Neste mundo de escarcéus.</p>
+                            <p>Santificado, Senhor<br>
+                               Seja o teu nome sublime,<br>
+                               Que em todo o Universo exprime<br>
+                               Concórdia, ternura e amor.</p>
+                            <p>Venha ao nosso coração,<br>
+                               O Teu reino de bondade,<br>
+                               De Paz e de Caridade<br>
+                               Na estrada da redenção.</p>
+                            <p>Cumpra-se o Teu mandamento<br>
+                               Que não vacila nem erra,<br>
+                               Nos céus, como em toda Terra<br>
+                               De luta e de sofrimento.</p>
+                            <p>Evita-nos todo o mal,<br>
+                               Dá-nos o pão no caminho,<br>
+                               Feito de Luz no carinho<br>
+                               Do pão espiritual.</p>
+                            <p>Perdoa-nos meu Senhor,<br>
+                               Os débitos tenebrosos<br>
+                               De passados escabrosos<br>
+                               De iniquidade e de dor.</p>
+                            <p>Auxilia-nos também,<br>
+                               Nos sentimentos cristãos<br>
+                               A amar aos nossos irmãos<br>
+                               Que vivem longe do bem.</p>
+                            <p>Com a proteção de Jesus<br>
+                               Livrai a nossa alma do erro,<br>
+                               Neste mundo de desterro,<br>
+                               Distante da Vossa Luz.</p>
+                            <p>Que a Vossa ideal igreja,<br>
+                               Seja o altar da Caridade,<br>
+                               Onde se faça a vontade<br>
+                               Do Vosso Amor… Assim Seja!</p>
+                            <p class="ref">Francisco Cândido Xavier, <em>Parnaso de Além-Túmulo</em>, pelo Espírito Monsenhor José Silvério Horta.</p>
+                        </details>
+                        <details class="pai-nosso poema">
+                            <summary>Ave Maria <small>(Amaral Ornellas - Parnaso de Além-Túmulo - Francisco Cândido Xavier)</small></summary>
+                            <p>Ave Maria! Senhora<br>
+                               Do Amor que ampara e redime,<br>
+                               Ai do mundo se não fora<br>
+                               A vossa missão sublime!</p>
+                            <p>Cheia de graça e bondade,<br>
+                               É por vós que conhecemos<br>
+                               A eterna revelação<br>
+                               Da vida em seus dons supremos.</p>
+                            <p>O Senhor sempre é convosco,<br>
+                               Mensageira da ternura,<br>
+                               Providência dos que choram<br>
+                               Nas sombras da desventura.</p>
+                            <p>Bendita sois vós, Rainha!<br>
+                               Estrela da Humanidade,<br>
+                               Rosa mística da fé,<br>
+                               Lírio puro da humildade!</p>
+                            <p>Entre as mulheres sois vós<br>
+                               A Mãe das mães desvalidas,<br>
+                               Nossa porta de esperança,<br>
+                               E Anjo de nossas vidas!</p>
+                            <p>Bendito o fruto imortal<br>
+                               Da vossa missão de luz,<br>
+                               Desde a paz da Manjedoura,<br>
+                               As dores, além da Cruz.</p>
+                            <p>Assim seja para sempre,<br>
+                               Oh! Divina Soberana,<br>
+                               Refúgio dos que padecem<br>
+                               Nas dores da luta humana.</p>
+                            <p>Ave Maria! Senhora<br>
+                               Do Amor que ampara e redime,<br>
+                               Ai do mundo se não fora<br>
+                               A vossa missão sublime!</p>
+                            <p class="ref">Francisco Cândido Xavier, <em>Parnaso de Além-Túmulo</em>, pelo Espírito Amaral Ornellas.</p>
+                        </details>
+                    </div>
                 </article>
 
                 <article class="passo" data-curto="Leitura" hidden>
@@ -495,15 +559,26 @@
                 <article class="passo" data-curto="Vibrações" hidden>
                     <div class="acoes" data-acoes="passo" data-botoes="ouvir"></div>
                     <h2>Vibrações</h2>
-                    <p>Em silêncio, de olhos fechados, mentalizemos e vibremos:</p>
-                    <ul>
-                        <li>pela harmonia do nosso lar e de todos os que nele vivem;</li>
-                        <li>pelos familiares e amigos, encarnados e desencarnados;</li>
-                        <li>pelos doentes do corpo e da alma, nos hospitais e nos lares;</li>
-                        <li>pelos que passam fome, frio e solidão;</li>
-                        <li>pelos governantes e pela paz entre os povos;</li>
-                        <li>pelas Casas Espíritas e por todos os que trabalham no bem.</li>
-                    </ul>
+                    <div class="abas-prece" data-abas="Sugestões de vibrações">
+                        <blockquote class="evangelho" data-aba="1" data-titulo="Vibrações (sugestão 1)">
+                            <p>Em silêncio, de olhos fechados, mentalizemos e vibremos:</p>
+                            <ul>
+                                <li>pela harmonia do nosso lar e de todos os que nele vivem;</li>
+                                <li>pelos familiares e amigos, encarnados e desencarnados;</li>
+                                <li>pelos doentes do corpo e da alma, nos hospitais e nos lares;</li>
+                                <li>pelos que passam fome, frio e solidão;</li>
+                                <li>pelos governantes e pela paz entre os povos;</li>
+                                <li>pelas Casas Espíritas e por todos os que trabalham no bem.</li>
+                            </ul>
+                            <p class="ref">Sugestão de vibrações do EvangLar.</p>
+                        </blockquote>
+                        <blockquote class="evangelho" data-aba="2" data-titulo="Vibrações (sugestão 2)">
+                            <p>Vamos agora direcionar as nossas vibrações, lembrando que vibrar é emitir sentimentos e pensamentos de amor, tranquilidade, fraternidade e paz. Vibrar é amar em pensamento; é doar amor por meio do nosso pensamento.</p>
+                            <p>Vamos vibrar para que haja paz, fraternidade e equilíbrio em toda a humanidade. Vamos vibrar pela expansão e pela vivência da mensagem de Jesus em todos os lares. Vamos vibrar pelo nosso lar, envolvendo a nossa família em vibrações de amor, harmonia, união e muita paz.</p>
+                            <p class="ref">Texto adaptado de: FEESP — Federação Espírita do Estado de São Paulo.</p>
+                        </blockquote>
+                    </div>
+                    <p class="rot-sub"><strong>Obs.:</strong> Uma pessoa conduz as vibrações, com as próprias palavras ou com uma das sugestões acima.</p>
                     <div class="botoes-linha nao-ler">
                         <button type="button" id="rotSilencio">Iniciar 1 minuto de silêncio</button>
                     </div>
@@ -512,132 +587,44 @@
                 <article class="passo" data-curto="Prece final" hidden>
                     <div class="acoes" data-acoes="passo" data-botoes="ouvir"></div>
                     <h2>Prece final</h2>
-                    <p>Uma pessoa encerra com uma prece de agradecimento, com as próprias palavras ou com esta sugestão:</p>
-                    <blockquote class="evangelho">
-                        <p>Deus, nosso Pai, antes de tudo, nós vos agradecemos de coração por este encontro e pela paz que sentimos. Agradecemos a Jesus, nosso Mestre e Amigo, pelos ensinamentos recebidos. Agradecemos pela vida, pela nossa família e aos Amigos Espirituais que estiveram conosco.</p>
-                        <p>Pedimos que esta água seja fluidificada, para o bem do corpo e da alma de quem a beber. Que a harmonia permaneça em nosso lar durante toda a semana e que saibamos viver o que aprendemos hoje. Assim seja.</p>
-                    </blockquote>
-                    <details class="pai-nosso">
-                        <summary>Encerrar com o Pai Nosso</summary>
-                        <p>Pai Nosso, que estais nos céus, santificado seja o vosso nome; venha a nós o vosso reino; seja feita a vossa vontade, assim na terra como no céu. O pão nosso de cada dia nos dai hoje; perdoai as nossas ofensas, assim como nós perdoamos a quem nos tem ofendido; e não nos deixeis cair em tentação, mas livrai-nos do mal. Amém.</p>
-                    </details>
-                    <details class="pai-nosso">
-                        <summary>Encerrar com a Ave Maria</summary>
-                        <p>Ave Maria, cheia de graça, o Senhor é convosco; bendita sois vós entre as mulheres, e bendito é o fruto do vosso ventre, Jesus. Santa Maria, Mãe de Deus, rogai por nós, pecadores, agora e na hora da nossa morte. Amém.</p>
-                    </details>
-                    <details class="pai-nosso poema">
-                        <summary>Encerrar com a Prece de Cáritas</summary>
-                        <p>Deus nosso Pai,<br>
-                           que Sois todo poder e bondade,<br>
-                           dai força àqueles que passam pela provação,<br>
-                           dai luz àqueles que procuram a verdade,<br>
-                           e ponde no coração do homem a compaixão e a caridade.</p>
-                        <p>Deus,<br>
-                           dai ao viajante a estrela Guia,<br>
-                           ao aflito a consolação,<br>
-                           ao doente o repouso.</p>
-                        <p>Pai,<br>
-                           dai ao culpado o arrependimento,<br>
-                           ao espírito, a verdade,<br>
-                           à criança o guia,<br>
-                           ao órfão, o pai.<br>
-                           Que a vossa bondade se estenda sobre tudo que criaste.<br>
-                           Piedade, Senhor, para aqueles que não Vos conhecem, e<br>
-                           esperança para aqueles que sofrem.<br>
-                           Que a Vossa bondade permita aos espíritos consoladores, derramarem por toda a parte a paz, a esperança e a fé.</p>
-                        <p>Deus,<br>
-                           um raio, uma faísca do Vosso divino amor pode abrasar (iluminar) a Terra, deixai-nos beber na fonte dessa bondade fecunda e infinita, e todas as lágrimas secarão, todas as dores acalmar-se-ão.<br>
-                           Um só coração, um só pensamento subirá até Vós,<br>
-                           como um grito de reconhecimento e de amor.<br>
-                           Como Moisés sobre a montanha,<br>
-                           nós Vos esperamos com os braços abertos.<br>
-                           Oh! bondade, Oh! Poder, Oh! beleza, Oh! perfeição,<br>
-                           queremos de alguma sorte merecer Vossa misericórdia.</p>
-                        <p>Deus,<br>
-                           Dai-nos a força no progresso de subir até Vós,<br>
-                           Dai-nos a caridade pura,<br>
-                           Dai-nos a fé e a razão,<br>
-                           Dai-nos a simplicidade que fará de nossas almas<br>
-                           O espelho onde refletirá um dia a Vossa Santíssima imagem.<br>
-                           Que assim seja!</p>
-                        <p class="ref">Cáritas, 25 de dezembro de 1873.</p>
-                    </details>
-                    <details class="pai-nosso poema">
-                        <summary>Encerrar com o Pai Nosso <small>(José Silvério Horta - Parnaso de Além-Túmulo - Francisco Cândido Xavier)</small></summary>
-                        <p>Pai nosso, que estás nos Céus<br>
-                           Na luz dos sóis infinitos,<br>
-                           Pai de todos os aflitos<br>
-                           Neste mundo de escarcéus.</p>
-                        <p>Santificado, Senhor<br>
-                           Seja o teu nome sublime,<br>
-                           Que em todo o Universo exprime<br>
-                           Concórdia, ternura e amor.</p>
-                        <p>Venha ao nosso coração,<br>
-                           O Teu reino de bondade,<br>
-                           De Paz e de Caridade<br>
-                           Na estrada da redenção.</p>
-                        <p>Cumpra-se o Teu mandamento<br>
-                           Que não vacila nem erra,<br>
-                           Nos céus, como em toda Terra<br>
-                           De luta e de sofrimento.</p>
-                        <p>Evita-nos todo o mal,<br>
-                           Dá-nos o pão no caminho,<br>
-                           Feito de Luz no carinho<br>
-                           Do pão espiritual.</p>
-                        <p>Perdoa-nos meu Senhor,<br>
-                           Os débitos tenebrosos<br>
-                           De passados escabrosos<br>
-                           De iniquidade e de dor.</p>
-                        <p>Auxilia-nos também,<br>
-                           Nos sentimentos cristãos<br>
-                           A amar aos nossos irmãos<br>
-                           Que vivem longe do bem.</p>
-                        <p>Com a proteção de Jesus<br>
-                           Livrai a nossa alma do erro,<br>
-                           Neste mundo de desterro,<br>
-                           Distante da Vossa Luz.</p>
-                        <p>Que a Vossa ideal igreja,<br>
-                           Seja o altar da Caridade,<br>
-                           Onde se faça a vontade<br>
-                           Do Vosso Amor… Assim Seja!</p>
-                        <p class="ref">Francisco Cândido Xavier, <em>Parnaso de Além-Túmulo</em>, pelo Espírito Monsenhor José Silvério Horta.</p>
-                    </details>
-                    <details class="pai-nosso poema">
-                        <summary>Encerrar com a Ave Maria <small>(Amaral Ornellas - Parnaso de Além-Túmulo - Francisco Cândido Xavier)</small></summary>
-                        <p>Ave Maria! Senhora<br>
-                           Do Amor que ampara e redime,<br>
-                           Ai do mundo se não fora<br>
-                           A vossa missão sublime!</p>
-                        <p>Cheia de graça e bondade,<br>
-                           É por vós que conhecemos<br>
-                           A eterna revelação<br>
-                           Da vida em seus dons supremos.</p>
-                        <p>O Senhor sempre é convosco,<br>
-                           Mensageira da ternura,<br>
-                           Providência dos que choram<br>
-                           Nas sombras da desventura.</p>
-                        <p>Bendita sois vós, Rainha!<br>
-                           Estrela da Humanidade,<br>
-                           Rosa mística da fé,<br>
-                           Lírio puro da humildade!</p>
-                        <p>Entre as mulheres sois vós<br>
-                           A Mãe das mães desvalidas,<br>
-                           Nossa porta de esperança,<br>
-                           E Anjo de nossas vidas!</p>
-                        <p>Bendito o fruto imortal<br>
-                           Da vossa missão de luz,<br>
-                           Desde a paz da Manjedoura,<br>
-                           As dores, além da Cruz.</p>
-                        <p>Assim seja para sempre,<br>
-                           Oh! Divina Soberana,<br>
-                           Refúgio dos que padecem<br>
-                           Nas dores da luta humana.</p>
-                        <p>Ave Maria! Senhora<br>
-                           Do Amor que ampara e redime,<br>
-                           Ai do mundo se não fora<br>
-                           A vossa missão sublime!</p>
-                        <p class="ref">Francisco Cândido Xavier, <em>Parnaso de Além-Túmulo</em>, pelo Espírito Amaral Ornellas.</p>
-                    </details>
+                    <p>Uma pessoa encerra com uma prece de agradecimento, com as próprias palavras ou com uma destas sugestões:</p>
+                    <div class="abas-prece" data-abas="Sugestões de prece final">
+                        <blockquote class="evangelho" data-aba="1" data-titulo="Prece final (sugestão 1)">
+                            <p>Deus, nosso Pai, antes de tudo, nós vos agradecemos de coração por este encontro e pela paz que sentimos. Agradecemos a Jesus, nosso Mestre e Amigo, pelos ensinamentos recebidos. Agradecemos pela vida, pela nossa família e aos Amigos Espirituais que estiveram conosco.</p>
+                            <p>Pedimos que esta água seja fluidificada, para o bem do corpo e da alma de quem a beber. Que a harmonia permaneça em nosso lar durante toda a semana e que saibamos viver o que aprendemos hoje.</p>
+                            <p>Que o Senhor nos abençoe, faça morada na intimidade do nosso coração e reine na profundeza de nossa consciência. Assim seja.</p>
+                            <p class="ref">Sugestão de prece do EvangLar.</p>
+                        </blockquote>
+                        <blockquote class="evangelho" data-aba="2" data-titulo="Prece final (sugestão 2)">
+                            <p>Obrigado(a), Pai, por estes instantes de harmonia. Estamos aprendendo, com o Evangelho de Jesus, a cumprir os nossos deveres com alegria. Ajuda-nos a manter o pensamento vigilante durante toda esta semana. Despedimo-nos na Tua paz. Na próxima semana, no mesmo horário, estaremos aqui reunidos para mais um aprendizado. Graças a Deus!</p>
+                            <p class="ref">Texto adaptado de: MILLANO, Vera Cristina de Oliveira. <em>Evangelho no Lar: nosso encontro com a paz</em>. São Paulo: Edições FEESP, 2013.</p>
+                        </blockquote>
+                        <blockquote class="evangelho" data-aba="3" data-titulo="Prece final (sugestão 3)">
+                            <p>E assim, com a alma envolvida na paz destes momentos, agradecemos profundamente a Jesus pela Sua visita de amor e sabedoria! Que possamos aproveitar as reflexões de hoje para melhorar os nossos relacionamentos e a nossa vida. Que sejamos, onde estivermos, instrumentos da paz, e que Deus abençoe a nossa família e nos fortaleça, para que o nosso lar seja de paz e união! Assim seja! Graças a Deus!</p>
+                            <p class="ref">Texto adaptado de: MILLANO, Vera Cristina de Oliveira. <em>Evangelho no Lar: nosso encontro com a paz</em>. São Paulo: Edições FEESP, 2013.</p>
+                        </blockquote>
+                        <blockquote class="evangelho" data-aba="4" data-titulo="Prece final (sugestão 4)">
+                            <p>Obrigado(a), Pai, por estes momentos de paz!</p>
+                            <p>Que o amor seja a tônica da nossa vida, sabendo que a melhor maneira de agradecer é servir no bem.</p>
+                            <p>Lembramos, neste instante, a prece que Jesus nos deixou: <a href="#roteiro" class="ir-oracao" data-oracao="pai-nosso">Pai Nosso...</a></p>
+                            <p class="ref">Texto adaptado de: MILLANO, Vera Cristina de Oliveira. <em>Evangelho no Lar: nosso encontro com a paz</em>. São Paulo: Edições FEESP, 2013.</p>
+                        </blockquote>
+                        <blockquote class="evangelho" data-aba="5" data-titulo="Prece final (sugestão 5)">
+                            <p>Agradecemos-Te, Jesus, a Tua visita de amor ao nosso lar. Aqui nos situaste por amor, para que aprendamos a servir ao próximo, servindo a nós mesmos. Inspira-nos resoluções elevadas, a fim de que a correção no desempenho dos nossos deveres nos faça mais felizes e mais úteis. Não permitas, Jesus amado, que venhamos a esquecer as nossas obrigações perante os Teus ensinamentos, e abençoa-nos, hoje e sempre. Assim seja!</p>
+                            <p class="ref">Texto adaptado de: MILLANO, Vera Cristina de Oliveira. <em>Evangelho no Lar: nosso encontro com a paz</em>. São Paulo: Edições FEESP, 2013.</p>
+                        </blockquote>
+                        <blockquote class="evangelho" data-aba="6" data-titulo="Prece final (sugestão 6)">
+                            <p>Senhor Jesus, agradecemos as bênçãos desta hora e rogamos-Te forças para fixar as Tuas lições sublimes em nossa própria conduta. Ajuda-nos, Mestre, a cumprir a Tua vontade. Que possamos, cada vez mais, entender e valorizar o lar em que Deus nos colocou e compreender a importância de amar e perdoar sempre. Assim seja!</p>
+                            <p class="ref">Texto adaptado de: MILLANO, Vera Cristina de Oliveira. <em>Evangelho no Lar: nosso encontro com a paz</em>. São Paulo: Edições FEESP, 2013.</p>
+                        </blockquote>
+                        <blockquote class="evangelho" data-aba="7" data-titulo="Prece final (sugestão 7)">
+                            <p>Senhor Jesus, estamos aprendendo Contigo que a Terra é a nossa escola e a dor, a nossa lição. Ampara-nos, para que tenhamos paciência e o aprendizado não se perca, pois o fardo das provas corresponde sempre às nossas forças. Amado Jesus, procurando-Te na luz divina do Evangelho que nos deixaste, queremos ser mais úteis. Agradecemos, Senhor, o amparo que nos dispensas e contamos com o Teu auxílio para que sejamos, amanhã, melhores do que hoje. Assim seja!</p>
+                            <p class="ref">Texto adaptado de: MILLANO, Vera Cristina de Oliveira. <em>Evangelho no Lar: nosso encontro com a paz</em>. São Paulo: Edições FEESP, 2013.</p>
+                        </blockquote>
+                    </div>
+                    <p class="rot-sub">Ou encerrem com uma destas orações:</p>
+                    <!-- as mesmas orações da prece inicial (#oracoes), copiadas pelo acoes.js com "Encerrar com..." no título -->
+                    <div class="oracoes" data-copia="oracoes" data-prefixo="Encerrar com"></div>
                 </article>
 
                 <article class="passo" data-curto="Encerramento" hidden>
@@ -714,7 +701,8 @@
                     <li>No canto da leitura e de cada mensagem: <strong>ouvir</strong> em voz alta (tecla <kbd>O</kbd>), guardar nos <strong>favoritos</strong>, <strong>compartilhar</strong> (WhatsApp e outros) e <strong>copiar</strong>.</li>
                     <li><strong>FR · Original</strong> (tecla <kbd>L</kbd>): mostra o mesmo trecho no original em francês de Allan Kardec (3ª edição, 1866, domínio público); toque em <strong>PT · Português</strong> para voltar.</li>
                     <li><strong>Modo TV</strong> (tecla <kbd>T</kbd>): letras grandes e fundo escuro, para a família ler junto na TV.</li>
-                    <li><strong>Roteiro</strong>: os passos do Evangelho no Lar, da prece inicial à prece final, com cronômetro e minuto de silêncio.</li>
+                    <li><strong>Roteiro</strong>: os passos do Evangelho no Lar, da prece inicial à prece final, com cronômetro e minuto de silêncio. As sugestões de prece inicial e final ficam em sub-abas numeradas (1, 2, 3...). Cada oração (Pai Nosso, Ave Maria, Prece de Cáritas, Oração de São Francisco...) fica numa caixa, com botões para <strong>ouvir</strong>, <strong>compartilhar</strong> e <strong>copiar</strong>.</li>
+                    <li>Ao compartilhar uma leitura, o texto começa com <em>O Evangelho Segundo o Espiritismo (Allan Kardec)</em> — ou <em lang="fr">L’Évangile selon le Spiritisme (Allan Kardec)</em> no original em francês — e termina com a referência completa; onde o aparelho permite, o ícone do EvangLar vai junto.</li>
                     <li><strong>Meu Evangelho</strong>: favoritos, histórico dos encontros e lembrete semanal (notificação e agenda do celular). Tudo fica guardado só neste aparelho.</li>
                 </ul>
 
@@ -728,6 +716,7 @@
                 <h2>Fontes</h2>
                 <ul>
                     <li><em>O Evangelho Segundo o Espiritismo</em> — Allan Kardec. Tradução da 3ª edição por: Guillon Ribeiro (FEB). Versão digital de Ery Lopes (2007).</li>
+                    <li lang="fr"><em>L’Évangile selon le Spiritisme</em> — Allan Kardec. 3<sup>e</sup> édition (1866), domaine public. Texte numérique de l’Union Spirite Française et Francophone. <span lang="pt-BR">(original em francês, usado no botão <strong>FR · Original</strong>)</span></li>
                     <li><em>Minutos de Sabedoria</em> — C. Torres Pastorino.</li>
                     <li><em>Vida Feliz</em> — Joanna de Ângelis (Espírito), psicografia de Divaldo Pereira Franco.</li>
                 </ul>
@@ -766,6 +755,8 @@
         <button type="button" id="rotPillVoltar">Voltar ao roteiro</button>
     </div>
 
+    <!-- relógio grande no canto, só no modo TV (o do topo some junto com a barra) -->
+    <time class="relogio relogio-tv" aria-hidden="true"><span class="rel-ic" data-icon="clock"></span><span><span class="rel-hora"></span></span></time>
     <button class="sair-tv" id="sairTV" type="button" hidden>✕ Sair do modo TV</button>
 
     <div class="update-toast" id="update-toast" role="status" hidden>
@@ -773,15 +764,15 @@
         <button class="principal" id="btn-update" type="button">Atualizar</button>
     </div>
 
-    <script src="hub/icons.js?v=1.014"></script>
-    <script src="dados/evangelho.js?v=1.014"></script>
-    <script src="dados/evangile.js?v=1.014"></script>
-    <script src="dados/mensagens.js?v=1.014"></script>
-    <script src="hub/hub.js?v=1.014"></script>
-    <script src="hub/leitura.js?v=1.014"></script>
-    <script src="hub/mensagens.js?v=1.014"></script>
-    <script src="hub/busca.js?v=1.014"></script>
-    <script src="hub/acoes.js?v=1.014"></script>
-    <script src="hub/meu.js?v=1.014"></script>
+    <script src="hub/icons.js?v=1.015"></script>
+    <script src="dados/evangelho.js?v=1.015"></script>
+    <script src="dados/evangile.js?v=1.015"></script>
+    <script src="dados/mensagens.js?v=1.015"></script>
+    <script src="hub/hub.js?v=1.015"></script>
+    <script src="hub/leitura.js?v=1.015"></script>
+    <script src="hub/mensagens.js?v=1.015"></script>
+    <script src="hub/busca.js?v=1.015"></script>
+    <script src="hub/acoes.js?v=1.015"></script>
+    <script src="hub/meu.js?v=1.015"></script>
 </body>
 </html>

@@ -2,7 +2,7 @@
 
 Aplicativo em **HTML, CSS e JavaScript puros** (sem frameworks e sem instalação), no mesmo modelo do MathAcs: menu lateral, tema claro/escuro, PWA e modo offline.
 
-**Versão 1.014**
+**Versão 1.015**
 
 ## Como usar
 Abra `index.html` com dois cliques. Funciona sem internet e sem servidor. Publicado em HTTPS (GitHub Pages ou Vercel), também pode ser **instalado como app** e funciona offline.
@@ -22,9 +22,11 @@ Abra `index.html` com dois cliques. Funciona sem internet e sem servidor. Public
 - No canto da leitura e de cada mensagem: **ouvir** em voz alta (`O`, com ajuste de velocidade), guardar nos **favoritos**, **compartilhar** (WhatsApp e outros) e **copiar**.
 - **Modo TV** (`T`, sai com `Esc`): letras grandes e fundo escuro, para a família ler junto na TV.
 - **Roteiro**: os passos do Evangelho no Lar, da prece inicial à prece final, com cronômetro e minuto de silêncio (`←` `→` mudam de passo).
+  Cada oração (Pai Nosso, Ave Maria, Prece de Cáritas, Oração de São Francisco, poemas do *Parnaso de Além-Túmulo* e as sugestões de prece) fica numa caixa, com botões para **ouvir**, **compartilhar** e **copiar**, sempre com a referência. As sugestões de prece inicial e final (Vera Cristina de Oliveira Millano, *Evangelho no Lar: nosso encontro com a paz*, FEESP, 2013) ficam em sub-abas numeradas; as Vibrações trazem o texto da FEESP.
+- **Compartilhar**: a leitura começa com *O Evangelho Segundo o Espiritismo (Allan Kardec)* — ou *L’Évangile selon le Spiritisme (Allan Kardec)* quando o original em francês está na tela, com a referência também em francês — e termina com a referência completa. Onde o aparelho permite (Android, iPhone, Windows), o ícone do EvangLar vai junto como imagem; a prévia do link (WhatsApp etc.) também mostra o ícone.
 - **Meu Evangelho**: favoritos, histórico dos encontros (botão **Registrar** ou ao concluir o roteiro) e lembrete semanal (notificação, com o app aberto ou instalado, e evento na agenda do celular). Tudo fica guardado só neste aparelho (`localStorage`); limpar o cache pelo botão do topo não apaga esses dados.
 - Menu: **Início**, **Leitura do Evangelho**, **Mensagens**, **Como fazer o Evangelho no Lar**, **Roteiro**, **Meu Evangelho**, **Sobre** e **Outros apps** (MathAcs, SSena, PCF, DinoGames).
-- Topo: instalar como app, limpar cache e carregar a versão atual, tema claro/escuro e efeito lanterna.
+- Topo: data e hora (relógio que se atualiza; no modo TV, relógio grande no canto), instalar como app, limpar cache e carregar a versão atual, tema claro/escuro e efeito lanterna.
 - Aviso de nova versão e letreiro. No rodapé, o cartão **Visitantes** junta o contador de acessos e o quadro de visitantes por país (Flag Counter, com o link *Ver todos os países e estatísticas*); os dois só aparecem e só contam no site publicado (abrir o arquivo no computador não conta visita).
 - Um link como `index.html#cap12-5` abre direto aquela leitura.
 

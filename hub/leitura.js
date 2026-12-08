@@ -283,6 +283,7 @@
     if (itensRef) ref += `, ${/\D/.test(itensRef) ? 'itens' : 'item'} ${itensRef}`;
     html += '<footer class="referencia">' +
       `<p><span class="ref-rotulo">Referência:</span> <em>O Evangelho Segundo o Espiritismo</em> — Allan Kardec. ${comChamadas(ref, {})}.</p>` +
+      (tf ? `<p lang="fr"><span class="ref-rotulo">Référence :</span> <em>L’Évangile selon le Spiritisme</em> — Allan Kardec. ${esc(refFr(cap, tf, itensRef))}.</p>` : '') +
       (fr
         ? '<p><span class="ref-rotulo">Texto original:</span> <em lang="fr">L’Évangile selon le Spiritisme</em>, 3ª edição (1866), domínio público. Texto digital da Union Spirite Française et Francophone.</p>'
         : '<p><span class="ref-rotulo">Tradução da 3ª edição por:</span> Guillon Ribeiro.</p>') +
@@ -312,6 +313,13 @@
     sincronizaSelects();
     atualizaInfo();
     document.dispatchEvent(new CustomEvent('evlar:leitura'));
+  }
+
+  // "Chapitre XVI – On ne peut servir Dieu et Mammon, no 6" (referência em francês).
+  function refFr(cap, tf, itens) {
+    let r = cap.num ? `${cap.rotulo.replace('Capítulo', 'Chapitre')} – ${tf.capitulo}` : tf.rotulo;
+    if (itens) r += `, ${/\D/.test(itens) ? 'nos' : 'no'} ${itens.replace(' a ', ' à ')}`;
+    return r;
   }
 
   // Leitura que está na tela (usada pelos botões do canto, histórico e roteiro).
