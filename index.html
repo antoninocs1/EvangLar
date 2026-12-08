@@ -23,7 +23,7 @@
             document.documentElement.setAttribute("data-theme", tema);
         })();
     </script>
-    <link rel="stylesheet" href="hub/hub.css?v=1.011">
+    <link rel="stylesheet" href="hub/hub.css?v=1.012">
 </head>
 <body>
     <div class="app">
@@ -193,15 +193,15 @@
                 </div>
 
                 <nav id="navAutores" class="nav-autores" hidden>
-                    <button id="btnAnt" aria-label="Mensagem anterior">← Anterior</button>
+                    <button id="btnAnt" aria-label="Mensagem anterior"><span data-icon="setaEsq"></span> Anterior</button>
                     <span id="posAutor"></span>
-                    <button id="btnProx" aria-label="Próxima mensagem">Próxima →</button>
+                    <button id="btnProx" aria-label="Próxima mensagem">Próxima <span data-icon="setaDir"></span></button>
                 </nav>
 
                 <nav id="navSeq" class="nav-seq" aria-label="Seguir o livro em sequência" hidden>
-                    <button id="btnSeqAnt" title="Trecho anterior do livro (atalho: ←)">← Trecho anterior</button>
+                    <button id="btnSeqAnt" title="Trecho anterior do livro (atalho: ←)"><span data-icon="setaEsq"></span> Trecho anterior</button>
                     <span id="posSeq"></span>
-                    <button id="btnSeqProx" title="Próximo trecho do livro (atalho: →)">Próximo trecho →</button>
+                    <button id="btnSeqProx" title="Próximo trecho do livro (atalho: →)">Próximo trecho <span data-icon="setaDir"></span></button>
                 </nav>
 
                 <div class="ferramentas">
@@ -228,9 +228,9 @@
                         </header>
                         <p class="msg-texto"></p>
                         <div class="msg-nav">
-                            <button class="msg-ant" type="button" title="Mensagem anterior do livro">← Anterior</button>
+                            <button class="msg-ant" type="button" title="Mensagem anterior do livro"><span data-icon="setaEsq"></span> Anterior</button>
                             <button class="msg-nova" type="button" title="Atalho: M">↻ Nova mensagem</button>
-                            <button class="msg-prox" type="button" title="Próxima mensagem do livro">Próxima →</button>
+                            <button class="msg-prox" type="button" title="Próxima mensagem do livro">Próxima <span data-icon="setaDir"></span></button>
                             <form class="msg-ir" title="Abrir a mensagem pelo número">
                                 <label>nº <input type="text" inputmode="numeric" autocomplete="off" size="4" placeholder="1–288" aria-label="Número da mensagem"></label>
                                 <button type="submit">Ir</button>
@@ -250,9 +250,9 @@
                         </header>
                         <p class="msg-texto"></p>
                         <div class="msg-nav">
-                            <button class="msg-ant" type="button" title="Mensagem anterior do livro">← Anterior</button>
+                            <button class="msg-ant" type="button" title="Mensagem anterior do livro"><span data-icon="setaEsq"></span> Anterior</button>
                             <button class="msg-nova" type="button" title="Atalho: V">↻ Nova mensagem</button>
-                            <button class="msg-prox" type="button" title="Próxima mensagem do livro">Próxima →</button>
+                            <button class="msg-prox" type="button" title="Próxima mensagem do livro">Próxima <span data-icon="setaDir"></span></button>
                             <form class="msg-ir" title="Abrir a mensagem pelo número">
                                 <label>nº <input type="text" inputmode="text" autocomplete="off" size="4" placeholder="200 ou CC" aria-label="Número da mensagem"></label>
                                 <button type="submit">Ir</button>
@@ -658,8 +658,8 @@
                 </article>
 
                 <div class="roteiro-nav">
-                    <button type="button" id="rotAnt">← Anterior</button>
-                    <button type="button" class="principal" id="rotProx">Próximo →</button>
+                    <button type="button" id="rotAnt"><span data-icon="setaEsq"></span> Anterior</button>
+                    <button type="button" class="principal" id="rotProx">Próximo <span data-icon="setaDir"></span></button>
                 </div>
             </section>
 
@@ -779,15 +779,15 @@
         <button class="principal" id="btn-update" type="button">Atualizar</button>
     </div>
 
-    <script src="hub/icons.js?v=1.011"></script>
-    <script src="dados/evangelho.js?v=1.011"></script>
-    <script src="dados/evangile.js?v=1.011"></script>
-    <script src="dados/mensagens.js?v=1.011"></script>
-    <script src="hub/hub.js?v=1.011"></script>
-    <script src="hub/leitura.js?v=1.011"></script>
-    <script src="hub/mensagens.js?v=1.011"></script>
-    <script src="hub/busca.js?v=1.011"></script>
-    <script src="hub/acoes.js?v=1.011"></script>
-    <script src="hub/meu.js?v=1.011"></script>
+    <script src="hub/icons.js?v=1.012"></script>
+    <script src="dados/evangelho.js?v=1.012"></script>
+    <script src="dados/evangile.js?v=1.012"></script>
+    <script src="dados/mensagens.js?v=1.012"></script>
+    <script src="hub/hub.js?v=1.012"></script>
+    <script src="hub/leitura.js?v=1.012"></script>
+    <script src="hub/mensagens.js?v=1.012"></script>
+    <script src="hub/busca.js?v=1.012"></script>
+    <script src="hub/acoes.js?v=1.012"></script>
+    <script src="hub/meu.js?v=1.012"></script>
 </body>
 </html>
