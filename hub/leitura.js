@@ -294,17 +294,18 @@
     leitura.querySelectorAll('.autores button').forEach((bt) =>
       bt.addEventListener('click', () => mostrar(secao, +bt.dataset.b)));
 
-    const nav = $('navAutores');
-    if (blocos.length > 1) {
-      nav.hidden = false;
-      $('posAutor').textContent = `Mensagem ${estado.bloco + 1} de ${blocos.length}`;
-      $('btnAnt').disabled = estado.bloco === 0;
-      $('btnProx').disabled = estado.bloco === blocos.length - 1;
-    } else nav.hidden = true;
-
     const doCap = SEQ.filter((x) => x.s.cap === cap);
     $('navSeq').hidden = false;
-    $('posSeq').textContent = `${cap.num ? cap.rotulo : cap.titulo} · trecho ${doCap.findIndex((x) => x.s === secao && x.b === estado.bloco) + 1} de ${doCap.length}`;
+    // Linha do trecho; quando o tema tem mais de uma mensagem, mostra também "mensagem X de Y do mesmo tema"
+    // (some sozinha ao passar para um tema com uma só mensagem).
+    const pos = $('posSeq');
+    pos.textContent = `${cap.num ? cap.rotulo : cap.titulo} · trecho ${doCap.findIndex((x) => x.s === secao && x.b === estado.bloco) + 1} de ${doCap.length}`;
+    if (blocos.length > 1) {
+      const m = document.createElement('span');
+      m.className = 'pos-tema';
+      m.textContent = `mensagem ${estado.bloco + 1} de ${blocos.length} do mesmo tema`;
+      pos.append(m);
+    }
     $('btnSeqAnt').disabled = iSeq === 0;
     $('btnSeqProx').disabled = iSeq === SEQ.length - 1;
 
@@ -345,14 +346,6 @@
     const x = SEQ[posSeq[estado.secao.id + '.' + estado.bloco] + d];
     if (!x) return;
     mostrar(x.s, x.b);
-    leitura.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }
-
-  function mudaBloco(d) {
-    if (!estado.secao) return;
-    const n = estado.bloco + d;
-    if (n < 0 || n >= estado.secao.sec.blocos.length) return;
-    mostrar(estado.secao, n);
     leitura.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
@@ -403,8 +396,6 @@
   $('btnAbrir').addEventListener('click', folhear);
   // usado pela busca (hub/busca.js)
   window.EVLAR_LEITURA = { secoes: SECOES, atual, abrir(id, bloco) { const s = porId[id]; if (s) { mostrar(s, bloco || 0); folhear(); } } };
-  $('btnAnt').addEventListener('click', () => mudaBloco(-1));
-  $('btnProx').addEventListener('click', () => mudaBloco(1));
   $('btnSeqAnt').addEventListener('click', () => seguir(-1));
   $('btnSeqProx').addEventListener('click', () => seguir(1));
   $('btnLimpar').addEventListener('click', () => { store.set('lidos', []); store.set('precesLidas', []); atualizaInfo(); });
