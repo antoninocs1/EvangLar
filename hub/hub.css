@@ -301,11 +301,11 @@ body.tela-cheia .page { max-width: 900px; padding-top: 1.5rem; }
 .glow-toggle-button[aria-pressed="true"] { color: #d4a017; border-color: #d4a017; }
 .evlar-luz {
   --glow-x: 50vw; --glow-y: 50vh; position: fixed; inset: 0; pointer-events: none; z-index: 2147483646;
-  background: radial-gradient(circle 280px at var(--glow-x) var(--glow-y), rgba(255, 214, 120, .30) 0%, rgba(240, 190, 90, .14) 40%, transparent 76%);
+  background: radial-gradient(circle 280px at var(--glow-x) var(--glow-y), rgba(255, 215, 30, .55) 0%, rgba(255, 210, 40, .2) 40%, transparent 76%);
   mix-blend-mode: screen; opacity: 0; transition: opacity .14s ease;
 }
 :root[data-theme="light"] .evlar-luz {
-  background: radial-gradient(circle 280px at var(--glow-x) var(--glow-y), rgba(214, 160, 40, .20) 0%, rgba(150, 120, 40, .09) 42%, transparent 76%);
+  background: radial-gradient(circle 280px at var(--glow-x) var(--glow-y), rgba(255, 230, 0, .42) 0%, rgba(255, 238, 60, .18) 42%, transparent 76%);
   mix-blend-mode: multiply;
 }
 @media (hover: none) { .glow-toggle-button, .evlar-luz { display: none !important; } }

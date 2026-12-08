@@ -9,7 +9,7 @@
     const themeMeta = document.querySelector('meta[name="theme-color"]');
     const mobileQuery = window.matchMedia("(max-width: 860px)");
 
-    const APP_VERSION = "1.013";
+    const APP_VERSION = "1.014";
     $("app-version").textContent = `EvangLar · versão ${APP_VERSION}`;
 
     const storage = {
