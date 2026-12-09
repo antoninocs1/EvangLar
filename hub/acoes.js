@@ -285,7 +285,7 @@
         const s = o.querySelector("summary")?.cloneNode(true);
         if (!s) return "Prece";
         s.querySelector("small")?.remove();
-        const t = limpa(s.textContent).replace(/^Encerrar com (o |a )?/i, "");
+        const t = limpa(s.textContent).replace(/^Encerrar com (o |a (prece )?)?/i, "");
         return t.charAt(0).toUpperCase() + t.slice(1);
     }
 
@@ -298,7 +298,7 @@
             const s = c.querySelector("summary");
             if (s && dest.dataset.prefixo) {
                 const nome = s.firstChild.textContent.trim();
-                s.firstChild.textContent = `${dest.dataset.prefixo} ${/^Pai/.test(nome) ? "o" : "a"} ${nome}`;
+                s.firstChild.textContent = `${dest.dataset.prefixo} ${s.dataset.artigo || (/^Pai/.test(nome) ? "o" : "a")} ${nome}`;
             }
             dest.append(c);
         });
