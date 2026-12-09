@@ -298,7 +298,7 @@
             const s = c.querySelector("summary");
             if (s && dest.dataset.prefixo) {
                 const nome = s.firstChild.textContent.trim();
-                s.firstChild.textContent = `${dest.dataset.prefixo} ${s.dataset.artigo || (/^Pai/.test(nome) ? "o" : "a")} ${nome}`;
+                s.firstChild.textContent = [dest.dataset.prefixo, s.dataset.artigo ?? (/^Pai/.test(nome) ? "o" : "a"), nome].filter(Boolean).join(" ");
             }
             dest.append(c);
         });
