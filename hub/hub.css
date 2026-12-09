@@ -532,7 +532,7 @@ body.tela-cheia .page { max-width: 900px; padding-top: 1.5rem; }
 .poema .ref { font-style: normal; font-size: .85em; color: var(--suave); text-align: right; }
 /* roteiro: o mesmo espaçamento de parágrafo em todas as orações (sugestões em abas, caixas que abrem e vibrações) */
 .passo .evangelho { padding: .8rem 1rem; }
-.passo .evangelho p, .passo .pai-nosso p { margin: .7rem 0 0; line-height: 1.6; }
+.passo .evangelho p, .passo .pai-nosso p { margin: .9em 0 0; line-height: 1.6; }
 .passo .evangelho p:first-of-type { margin-top: 0; }
 .passo .evangelho ul { margin: .5rem 0 0; }
 /* referência igual em todas as orações: à direita, menor, sem itálico */
