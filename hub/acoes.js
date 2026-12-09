@@ -137,20 +137,10 @@
         ta.remove();
         return ok;
     }
-    // Ícone do app, anexado como imagem ao compartilhar (WhatsApp e outros, onde o aparelho permitir).
-    // Carregado já na abertura: o compartilhamento precisa acontecer logo após o toque, sem esperar a rede.
-    let icone = null;
-    if (location.protocol !== "file:") {
-        fetch("assets/icons/icon-192.png")
-            .then((r) => (r.ok ? r.blob() : null))
-            .then((b) => { if (b) icone = new File([b], "EvangLar.png", { type: "image/png" }); })
-            .catch(() => {});
-    }
     async function compartilhar(alvo, chamada = "Leia no EvangLar") {
         const texto = `${alvo.texto()}\n\n${chamada}: ${alvo.link()}`;
         if (navigator.share) {
             const dados = { title: alvo.titulo(), text: texto };
-            try { if (icone && navigator.canShare?.({ ...dados, files: [icone] })) dados.files = [icone]; } catch { /* sem anexo */ }
             try { await navigator.share(dados); return; }
             catch (e) { if (e && e.name === "AbortError") return; }
         }
