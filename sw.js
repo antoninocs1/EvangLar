@@ -1,6 +1,6 @@
 // Service worker do EvangLar: deixa o app disponível offline e permite instalar como app.
 // Ao publicar uma nova versão, aumente CACHE_VERSION (e os ?v= do index.html).
-const CACHE_VERSION = "evanglar-v1.026";
+const CACHE_VERSION = "evanglar-v1.027";
 
 const APP_FILES = [
     "./",
@@ -14,6 +14,8 @@ const APP_FILES = [
     "hub/busca.js",
     "hub/acoes.js",
     "hub/meu.js",
+    "assets/combobox.js",
+    "assets/combobox.css",
     "dados/evangelho.js",
     "dados/evangile.js",
     "dados/mensagens.js",

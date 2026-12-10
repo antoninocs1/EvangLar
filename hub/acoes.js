@@ -268,7 +268,7 @@
                 caixa: o,
                 falas: () => [{ el: null, texto: titulo() + "." }, ...corpo().map((el) => ({ el, texto: limpa(textoComQuebras(el)) }))],
                 texto: () => [titulo(), ...corpo().map((el) => (el.tagName === "LI" ? "• " : "") + textoComQuebras(el)), ref() ? `— ${ref()}` : ""].filter(Boolean).join("\n\n"),
-                link: () => `${enderecoApp()}#roteiro`,
+                link: () => (o.dataset.link || `${enderecoApp()}#roteiro`),
                 titulo,
             };
         },
@@ -309,7 +309,9 @@
         const a = e.target.closest(".ir-oracao");
         if (!a) return;
         e.preventDefault();
-        const o = a.closest(".passo")?.querySelector(`details[data-oracao="${a.dataset.oracao}"]`);
+        const passo = a.closest(".passo");
+        if (!passo) { escolheOracao(a.dataset.oracao); return; }
+        const o = passo.querySelector(`details[data-oracao="${a.dataset.oracao}"]`);
         if (!o) return;
         o.open = true;
         o.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -395,7 +397,7 @@
     };
     const ROTULO = { compartilhar: ["share", "Compartilhar"], copiar: ["copy", "Copiar o texto"], favorito: ["star", "Guardar nos favoritos"] };
 
-    document.querySelectorAll("[data-acoes]").forEach((cont) => {
+    function montaAcoes(cont) {
         const tipo = cont.dataset.acoes;
         (cont.dataset.botoes || "ouvir favorito compartilhar copiar").split(" ")
             .filter((nome) => ACAO[nome] && (nome !== "ouvir" || temVoz))
@@ -408,8 +410,76 @@
                 bt.addEventListener("click", () => ACAO[nome](bt, ALVOS[tipo](bt)));
                 cont.appendChild(bt);
             });
-    });
+    }
+    document.querySelectorAll("[data-acoes]").forEach(montaAcoes);
     atualizaEstrelas();
+
+    // ---------- orações na tela inicial (lista de escolha) ----------
+    // A lista é montada com as orações do roteiro (lidas da página, sem repetir o texto) e as de #oracoesExtras.
+    // Nada aparece até escolher; a escolhida vem numa caixa com ouvir, compartilhar e copiar.
+    const selOracao = $("selOracao");
+    const caixaOracao = $("oracaoEscolhida");
+    const fontesOracao = [];
+    function escolheOracao(chave) {
+        const op = selOracao?.querySelector(`option[data-oracao="${chave}"]`);
+        if (!op) return;
+        selOracao.value = op.value;
+        selOracao.dispatchEvent(new Event("change"));
+        caixaOracao.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+    if (selOracao && caixaOracao) {
+        const grupos = new Map();
+        const autorDe = (el) => limpa(el.querySelector(":scope > summary small")?.textContent).replace(/^\(|\)$/g, "");
+        const poeOpcao = (grupo, rotulo, el) => {
+            let g = grupos.get(grupo);
+            if (!g) { g = document.createElement("optgroup"); g.label = grupo; grupos.set(grupo, g); selOracao.append(g); }
+            const op = new Option(rotulo, String(fontesOracao.length));
+            if (el.dataset.oracao) op.dataset.oracao = el.dataset.oracao;
+            g.append(op);
+            fontesOracao.push(el);
+        };
+        [...($("oracoes")?.children || []), ...($("oracoesExtras")?.children || [])]
+            .filter((el) => el.tagName === "DETAILS")
+            .forEach((el) => {
+                const autor = autorDe(el).split(" - ")[0];
+                poeOpcao("Orações", tituloOracao(el) + (autor ? ` (${autor})` : ""), el);
+            });
+        // Sugestões de prece inicial, vibrações e prece final: "Prece inicial (sugestão 1)" → grupo "Prece inicial", "Sugestão 1".
+        document.querySelectorAll(".passo [data-abas] > blockquote[data-titulo]").forEach((el) => {
+            const m = el.dataset.titulo.match(/^(.*?)\s*\((.*)\)$/);
+            poeOpcao(m ? m[1] : "Preces", m ? m[2].charAt(0).toUpperCase() + m[2].slice(1) : el.dataset.titulo, el);
+        });
+
+        selOracao.addEventListener("change", () => {
+            if (caixaOracao.firstElementChild) paraSeFor(caixaOracao.firstElementChild);
+            caixaOracao.replaceChildren();
+            const src = selOracao.value === "" ? null : fontesOracao[+selOracao.value];
+            caixaOracao.hidden = !src;
+            if (!src) return;
+            const o = document.createElement("article");
+            o.className = "oracao oracao-avulsa" + (src.classList.contains("poema") ? " poema" : "");
+            o.dataset.titulo = src.dataset.titulo || tituloOracao(src);
+            o.dataset.link = enderecoApp();
+            const acoes = document.createElement("div");
+            acoes.className = "acoes acoes-oracao";
+            acoes.dataset.acoes = "oracao";
+            acoes.dataset.botoes = "ouvir compartilhar copiar";
+            acoes.setAttribute("aria-label", "Ações da oração");
+            montaAcoes(acoes);
+            const h = document.createElement("h3");
+            h.textContent = o.dataset.titulo;
+            o.append(acoes, h);
+            const autor = autorDe(src);
+            if (autor) {
+                const d = document.createElement("div");
+                d.className = "oracao-autor";
+                d.textContent = autor;
+                o.append(d);
+            }
+            [...src.children].filter((el) => !el.matches("summary, .acoes")).forEach((el) => o.append(el.cloneNode(true)));
+            caixaOracao.append(o);
+        });
+    }
 
     document.addEventListener("evlar:leitura", () => { paraSeFor($("leitura")); atualizaEstrelas(); });
     document.addEventListener("evlar:mensagem", (e) => { paraSeFor($("msg-" + e.detail.id)); atualizaEstrelas(); });

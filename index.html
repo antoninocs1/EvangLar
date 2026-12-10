@@ -27,7 +27,8 @@
             document.documentElement.setAttribute("data-theme", tema);
         })();
     </script>
-    <link rel="stylesheet" href="hub/hub.css?v=1.026">
+    <link rel="stylesheet" href="hub/hub.css?v=1.027">
+    <link rel="stylesheet" href="assets/combobox.css?v=1.027">
 </head>
 <body>
     <div class="app">
@@ -258,6 +259,37 @@
                             </form>
                         </div>
                     </article>
+                </section>
+
+                <!-- orações do app numa lista; a escolhida aparece numa caixa com ouvir/compartilhar/copiar (acoes.js) -->
+                <section class="mensagem oracoes-inicio" id="oracoesInicio" aria-labelledby="oracoesInicioTitulo">
+                    <header class="msg-topo">
+                        <span class="msg-icone" data-icon="heart"></span>
+                        <div>
+                            <h2 class="msg-livro" id="oracoesInicioTitulo">Orações</h2>
+                            <p class="msg-autor">Escolha uma oração para ler, ouvir ou compartilhar</p>
+                        </div>
+                    </header>
+                    <label class="oracao-escolha"><span>Oração</span>
+                        <select id="selOracao"><option value="">— Escolha uma oração —</option></select>
+                    </label>
+                    <div id="oracaoEscolhida" aria-live="polite" hidden></div>
+                    <!-- orações que aparecem só nesta lista (as do roteiro são lidas da página Roteiro) -->
+                    <div id="oracoesExtras" hidden>
+                        <details class="pai-nosso">
+                            <summary>Oração da Manhã</summary>
+                                <p>Senhor, no silêncio deste dia que amanhece, venho pedir-Te saúde, força, sabedoria, paz.</p>
+                                <p>Quero olhar hoje o mundo com olhos cheios de amor, ser paciente, compreensivo, justo, prudente.</p>
+                                <p>Quero ver, além das aparências, teus filhos, como Tu os vês, e assim não ver senão o bem em cada um.</p>
+                                <p>Fecha meus ouvidos a toda a calúnia.</p>
+                                <p>Guarda minha língua de toda a maldade.</p>
+                                <p>Que só de bênçãos viva o meu espírito.</p>
+                                <p>Que eu seja tão bondoso e alegre, que todos quantos se aproximarem de mim, sintam a Tua presença.</p>
+                                <p>Senhor, reveste-me interiormente da Tua beleza, e que, no decurso deste dia, eu Te revele a todos.</p>
+                                <p>Amém.</p>
+                                <p class="ref">Autor desconhecido.</p>
+                        </details>
+                    </div>
                 </section>
 
                 <p class="atalhos">Atalhos: <kbd>S</kbd> nova leitura · <kbd>P</kbd> prece · <kbd>/</kbd> pesquisar · <kbd>←</kbd> <kbd>→</kbd> trecho anterior / próximo · <kbd>M</kbd> <kbd>V</kbd> novas mensagens · <kbd>O</kbd> ouvir · <kbd>F</kbd> tela cheia · <kbd>T</kbd> modo TV · <kbd>L</kbd> original em francês</p>
@@ -752,6 +784,7 @@
                     <li><strong>FR · Original</strong> (tecla <kbd>L</kbd>): mostra o mesmo trecho no original em francês de Allan Kardec (3ª edição, 1866, domínio público); toque em <strong>PT · Português</strong> para voltar.</li>
                     <li><strong>Modo TV</strong> (tecla <kbd>T</kbd>): letras grandes e fundo escuro, para a família ler junto na TV.</li>
                     <li><strong>Roteiro</strong>: os passos do Evangelho no Lar, da prece inicial à prece final, com cronômetro e minuto de silêncio. As sugestões de prece inicial e final ficam em sub-abas numeradas (1, 2, 3...). Cada oração (Pai Nosso, Ave Maria, Prece de Cáritas, Oração de São Francisco...) fica numa caixa, com botões para <strong>ouvir</strong>, <strong>compartilhar</strong> e <strong>copiar</strong>.</li>
+                    <li><strong>Orações</strong> (na tela inicial, abaixo das mensagens): escolha na lista uma das orações do app (as do roteiro e a Oração da Manhã); ela aparece numa caixa com botões para <strong>ouvir</strong>, <strong>compartilhar</strong> e <strong>copiar</strong>.</li>
                     <li>Ao compartilhar uma leitura, o texto começa com <em>O Evangelho Segundo o Espiritismo (Allan Kardec)</em> — ou <em lang="fr">L’Évangile selon le Spiritisme (Allan Kardec)</em> no original em francês — e termina com a referência completa; onde o aparelho permite, o ícone do EvangLar vai junto.</li>
                     <li><strong>Meu Evangelho</strong>: favoritos, histórico dos encontros e lembrete semanal (notificação e agenda do celular). Tudo fica guardado só neste aparelho.</li>
                 </ul>
@@ -814,15 +847,16 @@
         <button class="principal" id="btn-update" type="button">Atualizar</button>
     </div>
 
-    <script src="hub/icons.js?v=1.026"></script>
-    <script src="dados/evangelho.js?v=1.026"></script>
-    <script src="dados/evangile.js?v=1.026"></script>
-    <script src="dados/mensagens.js?v=1.026"></script>
-    <script src="hub/hub.js?v=1.026"></script>
-    <script src="hub/leitura.js?v=1.026"></script>
-    <script src="hub/mensagens.js?v=1.026"></script>
-    <script src="hub/busca.js?v=1.026"></script>
-    <script src="hub/acoes.js?v=1.026"></script>
-    <script src="hub/meu.js?v=1.026"></script>
+    <script src="hub/icons.js?v=1.027"></script>
+    <script src="dados/evangelho.js?v=1.027"></script>
+    <script src="dados/evangile.js?v=1.027"></script>
+    <script src="dados/mensagens.js?v=1.027"></script>
+    <script src="hub/hub.js?v=1.027"></script>
+    <script src="hub/leitura.js?v=1.027"></script>
+    <script src="hub/mensagens.js?v=1.027"></script>
+    <script src="hub/busca.js?v=1.027"></script>
+    <script src="hub/acoes.js?v=1.027"></script>
+    <script src="hub/meu.js?v=1.027"></script>
+    <script src="assets/combobox.js?v=1.027"></script>
 </body>
 </html>
