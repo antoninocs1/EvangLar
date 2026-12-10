@@ -2,7 +2,7 @@
 
 Aplicativo em **HTML, CSS e JavaScript puros** (sem frameworks e sem instalação), no mesmo modelo do MathAcs: menu lateral, tema claro/escuro, PWA e modo offline.
 
-**Versão 1.028**
+**Versão 1.029**
 
 ## Como usar
 Abra `index.html` com dois cliques. Funciona sem internet e sem servidor. Publicado em HTTPS (GitHub Pages ou Vercel), também pode ser **instalado como app** e funciona offline.
@@ -21,9 +21,9 @@ Abra `index.html` com dois cliques. Funciona sem internet e sem servidor. Public
 - **Opções**: escolher capítulo e subtema à mão, incluir Prefácio, Introdução e preces em Nova Leitura, recomeçar o ciclo e manter a tela acesa.
 - No canto da leitura e de cada mensagem: **ouvir** em voz alta (`O`, com ajuste de velocidade), guardar nos **favoritos**, **compartilhar** (WhatsApp e outros) e **copiar**.
 - **Modo TV** (`T`, sai com `Esc`): letras grandes e fundo escuro, para a família ler junto na TV.
-- **Roteiro**: os passos do Evangelho no Lar, da prece inicial à prece final, com cronômetro e minuto de silêncio (`←` `→` mudam de passo).
+- **Roteiro**: os passos do Evangelho no Lar, da prece inicial à prece final, com cronômetro e minuto de silêncio (`←` `→` mudam de passo). Acima da linha dos passos ficam os controles: **voltar**, **▶ iniciar / ⏸ pausar**, **adiantar** e **■ parar** (zera o cronômetro); o cronômetro só começa quando você toca em iniciar. Na prece inicial e na final, as orações ficam numa lista de escolha, como na tela inicial.
   Cada oração (Pai Nosso, Ave Maria, Prece de Cáritas, Oração de São Francisco, poemas do *Parnaso de Além-Túmulo* e as sugestões de prece) fica numa caixa, com botões para **ouvir**, **compartilhar** e **copiar**, sempre com a referência. As sugestões de prece inicial e final (Vera Cristina de Oliveira Millano, *Evangelho no Lar: nosso encontro com a paz*, FEESP, 2013) ficam em sub-abas numeradas; as Vibrações trazem o texto da FEESP.
-- **Orações** (tela inicial, abaixo das mensagens): uma lista com as orações do app — as do roteiro (orações, sugestões de prece inicial e final, vibrações) e as **Orações da Manhã** e **da Noite**, que só aparecem aqui. Nada aparece até escolher; a oração escolhida vem numa caixa com **ouvir**, **compartilhar** e **copiar**. No celular, as listas de escolha (`<select>`) abrem a lista compacta do DinoGames (`assets/combobox.js`).
+- **Orações** (tela inicial, abaixo das mensagens): uma lista com as orações do app — as do roteiro (orações, sugestões de prece inicial e final, vibrações) e as **Orações da Manhã** e **da Noite** e o **Salmo 23**, que só aparecem aqui. Nada aparece até escolher; a oração escolhida vem numa caixa com **ouvir**, **compartilhar** e **copiar**. No celular, as listas de escolha (`<select>`) abrem a lista compacta do DinoGames (`assets/combobox.js`).
 - **Compartilhar**: a leitura começa com *O Evangelho Segundo o Espiritismo (Allan Kardec)* — ou *L’Évangile selon le Spiritisme (Allan Kardec)* quando o original em francês está na tela, com a referência também em francês — e termina com a referência completa. Vai só o texto com o link (sem anexar imagem); a prévia do link (WhatsApp etc.) não traz imagem.
 - **Meu Evangelho**: favoritos, histórico dos encontros (botão **Registrar** ou ao concluir o roteiro) e lembrete semanal (notificação, com o app aberto ou instalado, e evento na agenda do celular). Tudo fica guardado só neste aparelho (`localStorage`); limpar o cache pelo botão do topo não apaga esses dados.
 - Menu: **Início**, **Leitura do Evangelho**, **Mensagens**, **Como fazer o Evangelho no Lar**, **Roteiro**, **Meu Evangelho**, **Sobre** e **Outros apps** (MathAcs, SSena, PCF, DinoGames).

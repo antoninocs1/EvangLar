@@ -27,8 +27,8 @@
             document.documentElement.setAttribute("data-theme", tema);
         })();
     </script>
-    <link rel="stylesheet" href="hub/hub.css?v=1.028">
-    <link rel="stylesheet" href="assets/combobox.css?v=1.028">
+    <link rel="stylesheet" href="hub/hub.css?v=1.029">
+    <link rel="stylesheet" href="assets/combobox.css?v=1.029">
 </head>
 <body>
     <div class="app">
@@ -302,6 +302,16 @@
                                 <p>Em nome de Jesus, Amém.</p>
                                 <p class="ref">Autor desconhecido (adaptação).</p>
                         </details>
+                        <details class="pai-nosso">
+                            <summary>Salmo 23 <small>(Salmo de Davi)</small></summary>
+                                <p><sup>1</sup> O Senhor é o meu pastor, nada me faltará.</p>
+                                <p><sup>2</sup> Deitar-me faz em verdes pastos, guia-me mansamente a águas tranquilas.</p>
+                                <p><sup>3</sup> Refrigera a minha alma; guia-me pelas veredas da justiça por amor do seu nome.</p>
+                                <p><sup>4</sup> Ainda que eu andasse pelo vale da sombra da morte, não temeria mal algum, porque tu estás comigo; a tua vara e o teu cajado me consolam.</p>
+                                <p><sup>5</sup> Preparas uma mesa perante mim na presença dos meus inimigos, unges a minha cabeça com óleo, o meu cálice transborda.</p>
+                                <p><sup>6</sup> Certamente que a bondade e a misericórdia me seguirão todos os dias da minha vida; e habitarei na casa do Senhor por longos dias.</p>
+                                <p class="ref">Bíblia Sagrada, Salmos 23 (tradução de João Ferreira de Almeida).</p>
+                        </details>
                     </div>
                 </section>
 
@@ -345,7 +355,7 @@
 
                 <p>À medida que o grupo vai se fortalecendo, os familiares podem ser convidados a se revezar na leitura e na prece durante o Evangelho no Lar.</p>
 
-                <p>Para outros esclarecimentos, leia a obra <em>O Evangelho no Lar</em>, elaborada pelo Conselho Doutrinário do Centro Espírita Nosso Lar – Casas André Luiz, pela Mundo Maior Editora. Em forma de perguntas e respostas, mostra, de maneira clara e de fácil compreensão, as questões mais comuns para as dúvidas de Como, Onde e Por que fazer o Evangelho no Lar (<a href="https://www.mundomaior.com.br" target="_blank" rel="noopener">www.mundomaior.com.br</a>).</p>
+                <p><a href="https://www.mundomaior.com.br/" target="_blank" rel="noopener">www.mundomaior.com.br</a></p>
 
                 <p class="centro"><a class="botao principal" href="#roteiro">Seguir o roteiro passo a passo</a> <a class="botao" href="#" data-home>Ir para a leitura</a></p>
             </section>
@@ -358,7 +368,12 @@
                 <div class="roteiro-barra">
                     <span id="rotPasso">Passo 1 de 8</span>
                     <span class="cronometro"><span data-icon="clock"></span> <span id="rotTempo">00:00</span></span>
-                    <button type="button" id="rotCrono">Iniciar</button>
+                    <div class="rot-controles" role="group" aria-label="Controles do roteiro">
+                        <button type="button" id="rotVoltar" title="Voltar ao passo anterior" aria-label="Voltar ao passo anterior"><span data-icon="skipBack"></span></button>
+                        <button type="button" id="rotCrono" class="principal" title="Iniciar o cronômetro" aria-label="Iniciar o cronômetro"></button>
+                        <button type="button" id="rotAdiantar" title="Adiantar para o próximo passo" aria-label="Adiantar para o próximo passo"><span data-icon="skipForward"></span></button>
+                        <button type="button" id="rotParar" title="Parar e zerar o cronômetro" aria-label="Parar e zerar o cronômetro"><span data-icon="stop"></span></button>
+                    </div>
                 </div>
                 <ol class="roteiro-pontos" id="rotPontos" aria-label="Passos"></ol>
 
@@ -367,7 +382,7 @@
                     <h2>Preparação</h2>
                     <p>Escolham um lugar tranquilo da casa. Desliguem a televisão e silenciem os celulares.</p>
                     <p>Se quiserem, coloquem sobre a mesa uma jarra ou copos com água, para ser fluidificada pelos Amigos Espirituais durante o encontro.</p>
-                    <p>Quando todos estiverem sentados e em silêncio, toquem em <strong>Próximo</strong>: o cronômetro começa a contar.</p>
+                    <p>Quando todos estiverem sentados e em silêncio, toquem em <strong>▶ Iniciar</strong> (acima da linha dos passos) para o cronômetro começar a contar. Ele só começa quando vocês pedirem: dá para consultar os passos à vontade.</p>
                 </article>
 
                 <article class="passo" data-curto="Prece inicial" hidden>
@@ -420,7 +435,12 @@
                         </blockquote>
                     </div>
                     <p class="rot-sub">Ou, se preferirem, uma destas orações:</p>
-                    <div class="oracoes" id="oracoes">
+                    <label class="oracao-escolha"><span>Oração</span>
+                        <select class="sel-oracao" aria-label="Orações para a prece inicial"><option value="">— Escolha uma oração —</option></select>
+                    </label>
+                    <div class="oracao-escolhida" aria-live="polite" hidden></div>
+                    <!-- textos das orações (só a fonte: aparecem pela lista acima, na prece final e na tela inicial) -->
+                    <div class="oracoes" id="oracoes" hidden>
                         <details class="pai-nosso" data-oracao="pai-nosso">
                             <summary>Pai Nosso</summary>
                             <p>Pai Nosso, que estais nos céus, santificado seja o vosso nome; venha a nós o vosso reino; seja feita a vossa vontade, assim na terra como no céu. O pão nosso de cada dia nos dai hoje; perdoai as nossas ofensas, assim como nós perdoamos a quem nos tem ofendido; e não nos deixeis cair em tentação, mas livrai-nos do mal. Amém.</p>
@@ -718,8 +738,11 @@
                         </blockquote>
                     </div>
                     <p class="rot-sub">Ou encerrem com uma destas orações:</p>
-                    <!-- as mesmas orações da prece inicial (#oracoes), copiadas pelo acoes.js com "Encerrar com..." no título -->
-                    <div class="oracoes" data-copia="oracoes" data-prefixo="Encerrar com"></div>
+                    <!-- as mesmas orações da prece inicial (#oracoes) -->
+                    <label class="oracao-escolha"><span>Oração</span>
+                        <select class="sel-oracao" aria-label="Orações para a prece final"><option value="">— Escolha uma oração —</option></select>
+                    </label>
+                    <div class="oracao-escolhida" aria-live="polite" hidden></div>
                 </article>
 
                 <article class="passo" data-curto="Encerramento" hidden>
@@ -796,8 +819,8 @@
                     <li>No canto da leitura e de cada mensagem: <strong>ouvir</strong> em voz alta (tecla <kbd>O</kbd>), guardar nos <strong>favoritos</strong>, <strong>compartilhar</strong> (WhatsApp e outros) e <strong>copiar</strong>.</li>
                     <li><strong>FR · Original</strong> (tecla <kbd>L</kbd>): mostra o mesmo trecho no original em francês de Allan Kardec (3ª edição, 1866, domínio público); toque em <strong>PT · Português</strong> para voltar.</li>
                     <li><strong>Modo TV</strong> (tecla <kbd>T</kbd>): letras grandes e fundo escuro, para a família ler junto na TV.</li>
-                    <li><strong>Roteiro</strong>: os passos do Evangelho no Lar, da prece inicial à prece final, com cronômetro e minuto de silêncio. As sugestões de prece inicial e final ficam em sub-abas numeradas (1, 2, 3...). Cada oração (Pai Nosso, Ave Maria, Prece de Cáritas, Oração de São Francisco...) fica numa caixa, com botões para <strong>ouvir</strong>, <strong>compartilhar</strong> e <strong>copiar</strong>.</li>
-                    <li><strong>Orações</strong> (na tela inicial, abaixo das mensagens): escolha na lista uma das orações do app (as do roteiro e as Orações da Manhã e da Noite); ela aparece numa caixa com botões para <strong>ouvir</strong>, <strong>compartilhar</strong> e <strong>copiar</strong>.</li>
+                    <li><strong>Roteiro</strong>: os passos do Evangelho no Lar, da prece inicial à prece final, com cronômetro (▶ iniciar/pausar, voltar, adiantar e ■ parar, acima da linha dos passos; ele só começa quando você pedir) e minuto de silêncio. As sugestões de prece inicial e final ficam em sub-abas numeradas (1, 2, 3...). Na prece inicial e na final, as orações (Pai Nosso, Ave Maria, Prece de Cáritas, Oração de São Francisco...) ficam numa lista de escolha; a escolhida aparece numa caixa, com botões para <strong>ouvir</strong>, <strong>compartilhar</strong> e <strong>copiar</strong>.</li>
+                    <li><strong>Orações</strong> (na tela inicial, abaixo das mensagens): escolha na lista uma das orações do app (as do roteiro, as Orações da Manhã e da Noite e o Salmo 23); ela aparece numa caixa com botões para <strong>ouvir</strong>, <strong>compartilhar</strong> e <strong>copiar</strong>.</li>
                     <li>Ao compartilhar uma leitura, o texto começa com <em>O Evangelho Segundo o Espiritismo (Allan Kardec)</em> — ou <em lang="fr">L’Évangile selon le Spiritisme (Allan Kardec)</em> no original em francês — e termina com a referência completa; onde o aparelho permite, o ícone do EvangLar vai junto.</li>
                     <li><strong>Meu Evangelho</strong>: favoritos, histórico dos encontros e lembrete semanal (notificação e agenda do celular). Tudo fica guardado só neste aparelho.</li>
                 </ul>
@@ -860,16 +883,16 @@
         <button class="principal" id="btn-update" type="button">Atualizar</button>
     </div>
 
-    <script src="hub/icons.js?v=1.028"></script>
-    <script src="dados/evangelho.js?v=1.028"></script>
-    <script src="dados/evangile.js?v=1.028"></script>
-    <script src="dados/mensagens.js?v=1.028"></script>
-    <script src="hub/hub.js?v=1.028"></script>
-    <script src="hub/leitura.js?v=1.028"></script>
-    <script src="hub/mensagens.js?v=1.028"></script>
-    <script src="hub/busca.js?v=1.028"></script>
-    <script src="hub/acoes.js?v=1.028"></script>
-    <script src="hub/meu.js?v=1.028"></script>
-    <script src="assets/combobox.js?v=1.028"></script>
+    <script src="hub/icons.js?v=1.029"></script>
+    <script src="dados/evangelho.js?v=1.029"></script>
+    <script src="dados/evangile.js?v=1.029"></script>
+    <script src="dados/mensagens.js?v=1.029"></script>
+    <script src="hub/hub.js?v=1.029"></script>
+    <script src="hub/leitura.js?v=1.029"></script>
+    <script src="hub/mensagens.js?v=1.029"></script>
+    <script src="hub/busca.js?v=1.029"></script>
+    <script src="hub/acoes.js?v=1.029"></script>
+    <script src="hub/meu.js?v=1.029"></script>
+    <script src="assets/combobox.js?v=1.029"></script>
 </body>
 </html>

@@ -266,7 +266,7 @@
             const ref = () => limpa(o.querySelector(".ref")?.textContent) || o.dataset.ref || "";
             return {
                 caixa: o,
-                falas: () => [{ el: null, texto: titulo() + "." }, ...corpo().map((el) => ({ el, texto: limpa(textoComQuebras(el)) }))],
+                falas: () => [{ el: null, texto: titulo() + "." }, ...corpo().map((el) => ({ el, texto: limpa(textoComQuebras(semNumeros(el))) }))],
                 texto: () => [titulo(), ...corpo().map((el) => (el.tagName === "LI" ? "• " : "") + textoComQuebras(el)), ref() ? `— ${ref()}` : ""].filter(Boolean).join("\n\n"),
                 link: () => (o.dataset.link || `${enderecoApp()}#roteiro`),
                 titulo,
@@ -274,6 +274,12 @@
         },
     };
 
+    // Sem os números dos versículos (<sup>), para a voz não lê-los.
+    function semNumeros(el) {
+        const c = el.cloneNode(true);
+        c.querySelectorAll("sup").forEach((s) => s.remove());
+        return c;
+    }
     // Texto de um parágrafo mantendo as quebras de linha dos versos (<br>).
     function textoComQuebras(el) {
         const c = el.cloneNode(true);
@@ -289,34 +295,13 @@
         return t.charAt(0).toUpperCase() + t.slice(1);
     }
 
-    // Orações escritas uma vez só no HTML (prece inicial) e repetidas na prece final: "Encerrar com o Pai Nosso".
-    document.querySelectorAll("[data-copia]").forEach((dest) => {
-        const orig = document.getElementById(dest.dataset.copia);
-        if (!orig) return;
-        [...orig.children].forEach((el) => {
-            const c = el.cloneNode(true);
-            const s = c.querySelector("summary");
-            if (s && dest.dataset.prefixo) {
-                const nome = s.firstChild.textContent.trim();
-                s.firstChild.textContent = [dest.dataset.prefixo, s.dataset.artigo ?? (/^Pai/.test(nome) ? "o" : "a"), nome].filter(Boolean).join(" ");
-            }
-            dest.append(c);
-        });
-    });
-
-    // "Pai Nosso..." no fim de algumas preces: abre a caixa do Pai Nosso do mesmo passo e rola até ela.
+    // "Pai Nosso..." no fim de algumas preces: escolhe o Pai Nosso na lista de orações do mesmo passo e rola até ele.
     document.addEventListener("click", (e) => {
         const a = e.target.closest(".ir-oracao");
         if (!a) return;
         e.preventDefault();
-        const passo = a.closest(".passo");
-        if (!passo) { escolheOracao(a.dataset.oracao); return; }
-        const o = passo.querySelector(`details[data-oracao="${a.dataset.oracao}"]`);
-        if (!o) return;
-        o.open = true;
-        o.scrollIntoView({ behavior: "smooth", block: "center" });
-        o.classList.add("achada");
-        setTimeout(() => o.classList.remove("achada"), 1600);
+        const sel = a.closest(".passo")?.querySelector(".sel-oracao") || $("selOracao");
+        escolheOracao(sel, a.dataset.oracao);
     });
 
     // Sugestões de prece em sub-abas (1, 2, 3...): só uma caixa aparece de cada vez.
@@ -359,8 +344,8 @@
         mostra(0);
     });
 
-    // Botões ouvir, compartilhar e copiar em cada oração (dentro do quadro, logo abaixo do título).
-    document.querySelectorAll(".passo details.pai-nosso, .passo blockquote.evangelho[data-titulo]").forEach((o) => {
+    // Botões ouvir, compartilhar e copiar em cada sugestão de prece (dentro do quadro, logo abaixo do título).
+    document.querySelectorAll(".passo blockquote.evangelho[data-titulo]").forEach((o) => {
         o.classList.add("oracao");
         const cont = document.createElement("div");
         cont.className = "acoes acoes-oracao";
@@ -369,7 +354,6 @@
         cont.setAttribute("aria-label", "Ações da oração");
         const s = o.querySelector(":scope > summary");
         if (s) s.after(cont); else o.prepend(cont);
-        if (o.tagName === "DETAILS") o.addEventListener("toggle", () => { if (!o.open) paraSeFor(o); });
     });
 
     function atualizaEstrela(bt) {
@@ -414,52 +398,51 @@
     document.querySelectorAll("[data-acoes]").forEach(montaAcoes);
     atualizaEstrelas();
 
-    // ---------- orações na tela inicial (lista de escolha) ----------
-    // A lista é montada com as orações do roteiro (lidas da página, sem repetir o texto) e as de #oracoesExtras.
+    // ---------- orações em listas de escolha (tela inicial, prece inicial e prece final) ----------
+    // As listas são montadas com as orações escritas uma vez só no HTML (#oracoes, no roteiro, e #oracoesExtras).
     // Nada aparece até escolher; a escolhida vem numa caixa com ouvir, compartilhar e copiar.
-    const selOracao = $("selOracao");
-    const caixaOracao = $("oracaoEscolhida");
-    const fontesOracao = [];
-    function escolheOracao(chave) {
-        const op = selOracao?.querySelector(`option[data-oracao="${chave}"]`);
+    const autorDe = (el) => limpa(el.querySelector(":scope > summary small")?.textContent).replace(/^\(|\)$/g, "");
+    const itensOracoes = (els) => els.filter((el) => el.tagName === "DETAILS").map((el) => {
+        const autor = autorDe(el).split(" - ")[0];
+        return { grupo: "Orações", rotulo: tituloOracao(el) + (autor ? ` (${autor})` : ""), el };
+    });
+    function escolheOracao(sel, chave) {
+        const op = sel?.querySelector(`option[data-oracao="${chave}"]`);
         if (!op) return;
-        selOracao.value = op.value;
-        selOracao.dispatchEvent(new Event("change"));
-        caixaOracao.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        sel.value = op.value;
+        sel.dispatchEvent(new Event("change"));
+        const o = sel._caixa.firstElementChild;
+        if (!o) return;
+        o.scrollIntoView({ behavior: "smooth", block: "center" });
+        o.classList.add("achada");
+        setTimeout(() => o.classList.remove("achada"), 1600);
     }
-    if (selOracao && caixaOracao) {
+    function montaEscolha(sel, caixa, itens, comGrupos) {
+        if (!sel || !caixa) return;
+        sel._caixa = caixa;
+        const fontes = [];
         const grupos = new Map();
-        const autorDe = (el) => limpa(el.querySelector(":scope > summary small")?.textContent).replace(/^\(|\)$/g, "");
-        const poeOpcao = (grupo, rotulo, el) => {
-            let g = grupos.get(grupo);
-            if (!g) { g = document.createElement("optgroup"); g.label = grupo; grupos.set(grupo, g); selOracao.append(g); }
-            const op = new Option(rotulo, String(fontesOracao.length));
+        itens.forEach(({ grupo, rotulo, el }) => {
+            let g = sel;
+            if (comGrupos) {
+                g = grupos.get(grupo);
+                if (!g) { g = document.createElement("optgroup"); g.label = grupo; grupos.set(grupo, g); sel.append(g); }
+            }
+            const op = new Option(rotulo, String(fontes.length));
             if (el.dataset.oracao) op.dataset.oracao = el.dataset.oracao;
             g.append(op);
-            fontesOracao.push(el);
-        };
-        [...($("oracoes")?.children || []), ...($("oracoesExtras")?.children || [])]
-            .filter((el) => el.tagName === "DETAILS")
-            .forEach((el) => {
-                const autor = autorDe(el).split(" - ")[0];
-                poeOpcao("Orações", tituloOracao(el) + (autor ? ` (${autor})` : ""), el);
-            });
-        // Sugestões de prece inicial, vibrações e prece final: "Prece inicial (sugestão 1)" → grupo "Prece inicial", "Sugestão 1".
-        document.querySelectorAll(".passo [data-abas] > blockquote[data-titulo]").forEach((el) => {
-            const m = el.dataset.titulo.match(/^(.*?)\s*\((.*)\)$/);
-            poeOpcao(m ? m[1] : "Preces", m ? m[2].charAt(0).toUpperCase() + m[2].slice(1) : el.dataset.titulo, el);
+            fontes.push(el);
         });
-
-        selOracao.addEventListener("change", () => {
-            if (caixaOracao.firstElementChild) paraSeFor(caixaOracao.firstElementChild);
-            caixaOracao.replaceChildren();
-            const src = selOracao.value === "" ? null : fontesOracao[+selOracao.value];
-            caixaOracao.hidden = !src;
+        sel.addEventListener("change", () => {
+            if (caixa.firstElementChild) paraSeFor(caixa.firstElementChild);
+            caixa.replaceChildren();
+            const src = sel.value === "" ? null : fontes[+sel.value];
+            caixa.hidden = !src;
             if (!src) return;
             const o = document.createElement("article");
             o.className = "oracao oracao-avulsa" + (src.classList.contains("poema") ? " poema" : "");
             o.dataset.titulo = src.dataset.titulo || tituloOracao(src);
-            o.dataset.link = enderecoApp();
+            o.dataset.link = caixa.closest("#page-roteiro") ? `${enderecoApp()}#roteiro` : enderecoApp();
             const acoes = document.createElement("div");
             acoes.className = "acoes acoes-oracao";
             acoes.dataset.acoes = "oracao";
@@ -477,9 +460,23 @@
                 o.append(d);
             }
             [...src.children].filter((el) => !el.matches("summary, .acoes")).forEach((el) => o.append(el.cloneNode(true)));
-            caixaOracao.append(o);
+            caixa.append(o);
         });
     }
+    const oracoesRoteiro = [...($("oracoes")?.children || [])];
+    // Tela inicial: orações do roteiro e as extras; depois as sugestões de prece inicial, vibrações e prece final
+    // ("Prece inicial (sugestão 1)" → grupo "Prece inicial para o Evangelho no Lar", "Sugestão 1").
+    montaEscolha($("selOracao"), $("oracaoEscolhida"), [
+        ...itensOracoes([...oracoesRoteiro, ...($("oracoesExtras")?.children || [])]),
+        ...[...document.querySelectorAll(".passo [data-abas] > blockquote[data-titulo]")].map((el) => {
+            const m = el.dataset.titulo.match(/^(.*?)\s*\((.*)\)$/);
+            const grupo = m ? m[1] : "Preces";
+            return { grupo: /^Prece (inicial|final)$/.test(grupo) ? `${grupo} para o Evangelho no Lar` : grupo, rotulo: m ? m[2].charAt(0).toUpperCase() + m[2].slice(1) : el.dataset.titulo, el };
+        }),
+    ], true);
+    // Roteiro (prece inicial e prece final): as orações do roteiro.
+    document.querySelectorAll(".passo .sel-oracao").forEach((sel) =>
+        montaEscolha(sel, sel.closest("label").nextElementSibling, itensOracoes(oracoesRoteiro)));
 
     document.addEventListener("evlar:leitura", () => { paraSeFor($("leitura")); atualizaEstrelas(); });
     document.addEventListener("evlar:mensagem", (e) => { paraSeFor($("msg-" + e.detail.id)); atualizaEstrelas(); });

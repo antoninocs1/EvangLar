@@ -39,7 +39,15 @@
     function mostraTempo() {
         const t = mmss(segundos());
         $("rotTempo").textContent = t;
-        $("rotCrono").textContent = rot.rodando ? "Pausar" : rot.acumulado ? "Continuar" : "Iniciar";
+        const bc = $("rotCrono");
+        const rotulo = rot.rodando ? "Pausar" : rot.acumulado ? "Continuar" : "Iniciar";
+        if (bc.dataset.rotulo !== rotulo) {
+            bc.dataset.rotulo = rotulo;
+            bc.innerHTML = `${icons[rot.rodando ? "pause" : "play"] || ""}<span>${rotulo}</span>`;
+            bc.title = `${rotulo} o cronômetro`;
+            bc.setAttribute("aria-label", bc.title);
+        }
+        $("rotParar").disabled = !rot.ativo;
         const pill = $("rotPill");
         const fora = $("page-roteiro").hidden;
         pill.hidden = !(rot.ativo && fora) || document.body.classList.contains("modo-tv");
@@ -54,6 +62,16 @@
         mostraTempo();
     }
     $("rotCrono").addEventListener("click", () => cronometro(!rot.rodando));
+    // Parar: zera o cronômetro (o passo atual continua na tela).
+    function pararCronometro() {
+        if (segundos() >= 60 && !confirm(`Parar e zerar o cronômetro (${mmss(segundos())})?`)) return;
+        clearInterval(rot.tick);
+        Object.assign(rot, { ativo: false, rodando: false, inicio: 0, acumulado: 0 });
+        A.parar();
+        paraSilencio();
+        mostraTempo();
+    }
+    $("rotParar").addEventListener("click", pararCronometro);
 
     function preencheLeitura() {
         const a = window.EVLAR_LEITURA?.atual?.();
@@ -78,7 +96,6 @@
         i = Math.max(0, Math.min(passos.length - 1, i));
         if (i !== rot.passo) A.parar();
         rot.passo = i;
-        if (i > 0 && !rot.ativo) cronometro(true);
         passos.forEach((p, k) => (p.hidden = k !== i));
         pontos.style.setProperty("--progresso", passos.length > 1 ? i / (passos.length - 1) : 0);
         pontos.children[i]?.scrollIntoView({ block: "nearest", inline: "center" });
@@ -88,13 +105,16 @@
             if (k === i) li.firstChild.setAttribute("aria-current", "step"); else li.firstChild.removeAttribute("aria-current");
         });
         $("rotPasso").textContent = `Passo ${i + 1} de ${passos.length}`;
-        $("rotAnt").disabled = i === 0;
+        $("rotAnt").disabled = $("rotVoltar").disabled = i === 0;
+        $("rotAdiantar").disabled = i === passos.length - 1;
         $("rotProx").hidden = i === passos.length - 1;
         preencheLeitura(); preencheMensagens(); preencheFim();
         mostraTempo();
     }
     $("rotAnt").addEventListener("click", () => { vaiPasso(rot.passo - 1); $("page-roteiro").scrollIntoView({ block: "start" }); });
     $("rotProx").addEventListener("click", () => { vaiPasso(rot.passo + 1); $("page-roteiro").scrollIntoView({ block: "start" }); });
+    $("rotVoltar").addEventListener("click", () => vaiPasso(rot.passo - 1));
+    $("rotAdiantar").addEventListener("click", () => vaiPasso(rot.passo + 1));
 
     function reinicia() {
         clearInterval(rot.tick);

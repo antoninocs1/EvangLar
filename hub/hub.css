@@ -476,6 +476,11 @@ body.tela-cheia .page { max-width: 900px; padding-top: 1.5rem; }
 .roteiro-barra #rotPasso { color: var(--suave); font-size: .9rem; }
 .cronometro { display: inline-flex; align-items: center; gap: .35rem; margin-left: auto; color: var(--destaque); font-variant-numeric: tabular-nums; font-size: 1.15rem; }
 .roteiro-barra button { padding: .3rem .8rem; font-size: .85rem; }
+.rot-controles { display: inline-flex; align-items: center; gap: .35rem; }
+.rot-controles button { display: inline-flex; align-items: center; gap: .3rem; padding: .35rem .55rem; line-height: 1; }
+.rot-controles button svg { width: 1.05rem; height: 1.05rem; }
+.rot-controles #rotCrono { padding: .35rem .8rem; }
+.rot-controles button:disabled { opacity: .4; cursor: default; }
 /* linha do tempo horizontal dos passos */
 .roteiro-pontos {
   --progresso: 0; --n: 8;
@@ -597,13 +602,17 @@ body.modo-tv .nav-seq button { font-size: 1.2rem; }
 
 /* orações na tela inicial: lista de escolha e caixa da oração escolhida */
 .oracoes-inicio { margin-top: 1rem; text-align: left; }
+.passo .oracao-escolha { margin: .3rem 0 .2rem; }
+.passo .oracao-avulsa { margin-bottom: .4rem; }
 .oracao-escolha { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
 .oracao-escolha > span { font-size: .8rem; color: var(--suave); }
 .oracao-escolha select { flex: 1 1 220px; min-width: 0; max-width: 34rem; }
+.oracao-avulsa.achada { outline: 3px solid var(--destaque); outline-offset: 2px; }
 .oracao-avulsa { margin-top: .9rem; background: var(--evangelho); border: 1px solid var(--destaque); border-radius: 10px; padding: .8rem 1rem; }
 .oracao-avulsa > .acoes-oracao { margin-top: -.3rem; margin-right: -.4rem; }
 .oracao-avulsa h3 { margin: 0; font-size: 1em; font-weight: normal; color: var(--destaque); }
 .oracao-avulsa .oracao-autor { font-size: .78rem; color: var(--suave); }
+.oracao-avulsa sup { font-style: normal; font-size: .7em; color: var(--suave); }
 .oracao-avulsa p { font-style: italic; text-align: left; margin: .9em 0 0; line-height: 1.6; }
 .oracao-avulsa ul { margin: .5rem 0 0; }
 .oracao-avulsa .ref { margin-top: .7rem; text-align: right; font-style: normal; font-size: .85em; line-height: 1.4; color: var(--suave); }
