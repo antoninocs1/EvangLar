@@ -40,15 +40,22 @@
         const livro = M[id];
         if (!el || !livro || !livro.mensagens.length) return;
         let anterior = -1;
+        const pilha = [];   // mensagens que já estiveram neste quadro, para o botão "Voltar"
+        const volta = el.querySelector(".msg-volta");
 
-        const mostrar = (escolhida) => {
+        const mostrar = (escolhida, voltando) => {
             const lista = livro.mensagens;
             let i = Number.isInteger(escolhida) ? escolhida : -1;
             if (i < 0 || i >= lista.length) {
                 do { i = sorteia(lista.length); } while (lista.length > 1 && i === anterior);
             }
             anterior = i;
+            if (!voltando && Number.isInteger(atuais[id]) && atuais[id] !== i) {
+                pilha.push(atuais[id]);
+                if (pilha.length > 50) pilha.shift();
+            }
             atuais[id] = i;
+            if (volta) volta.disabled = !pilha.length;
             const m = lista[i];
             el.querySelector(".msg-num").textContent = rotulo(m, i);
             el.querySelector(".msg-texto").textContent = m.t;
@@ -70,6 +77,7 @@
         };
 
         el.querySelector(".msg-nova").addEventListener("click", () => mostrar());
+        volta?.addEventListener("click", () => { if (pilha.length) mostrar(pilha.pop(), true); });
         el.querySelector(".msg-ant").addEventListener("click", () => { if (atuais[id] > 0) mostrar(atuais[id] - 1); });
         el.querySelector(".msg-prox").addEventListener("click", () => {
             if (atuais[id] < livro.mensagens.length - 1) mostrar(atuais[id] + 1);

@@ -617,3 +617,153 @@ body.modo-tv .nav-seq button { font-size: 1.2rem; }
 .oracao-avulsa ul { margin: .5rem 0 0; }
 .oracao-avulsa .ref { margin-top: .7rem; text-align: right; font-style: normal; font-size: .85em; line-height: 1.4; color: var(--suave); }
 body.modo-tv .oracoes-inicio, body.tela-cheia .oracoes-inicio { display: none; }
+
+/* =====================================================================
+   Versão 1.030: botão Início, Configurações, fundo da hora do dia, transições,
+   destaque da leitura em voz alta, anel do roteiro, respiração guiada e progresso.
+   ===================================================================== */
+
+/* ---------- botão Início (casinha) no canto direito do topo, fora da tela principal ---------- */
+.btn-inicio {
+  margin-left: .2rem; text-decoration: none; border: 1px solid var(--destaque); border-radius: 8px;
+  background: var(--destaque); color: var(--sobre-destaque); font-size: .95rem; padding: .4rem .7rem;
+}
+.btn-inicio:hover { filter: brightness(1.08); }
+.btn-inicio svg { width: 1.25em; height: 1.25em; }
+@media (max-width: 420px) { .inicio-label { display: none; } .btn-inicio { padding: .4rem .55rem; } }
+
+/* ---------- fundo que segue a hora do dia (Configurações; padrão ligado) ---------- */
+:root { --ceu: transparent; }
+:root.fundo-dia[data-periodo="madrugada"]  { --ceu: #e3e2f0; }
+:root.fundo-dia[data-periodo="manha"]      { --ceu: #fbe6c3; }
+:root.fundo-dia[data-periodo="dia"]        { --ceu: #e2eef2; }
+:root.fundo-dia[data-periodo="entardecer"] { --ceu: #f7d6c2; }
+:root.fundo-dia[data-periodo="noite"]      { --ceu: #dfe0ef; }
+:root.fundo-dia[data-theme="dark"][data-periodo="madrugada"]  { --ceu: #1b1c2b; }
+:root.fundo-dia[data-theme="dark"][data-periodo="manha"]      { --ceu: #2e2616; }
+:root.fundo-dia[data-theme="dark"][data-periodo="dia"]        { --ceu: #1b262b; }
+:root.fundo-dia[data-theme="dark"][data-periodo="entardecer"] { --ceu: #2f1f1a; }
+:root.fundo-dia[data-theme="dark"][data-periodo="noite"]      { --ceu: #181a2a; }
+:root.fundo-dia body { background-image: linear-gradient(180deg, var(--ceu) 0%, var(--fundo) 78%); background-attachment: fixed; }
+:root.fundo-dia .topbar, :root.fundo-dia .roteiro-barra {
+  background: color-mix(in srgb, var(--fundo) 72%, transparent);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+}
+body.modo-tv { background-image: none !important; }
+
+/* ---------- transições suaves (Configurações; também respeitam "reduzir movimento" do aparelho) ---------- */
+.leitura.entra { animation: aparece .4s ease; }
+.leitura.entra-dir { animation: entraDir .4s ease; }
+.leitura.entra-esq { animation: entraEsq .4s ease; }
+@keyframes entraDir { from { opacity: 0; transform: translateX(28px); } to { opacity: 1; transform: none; } }
+@keyframes entraEsq { from { opacity: 0; transform: translateX(-28px); } to { opacity: 1; transform: none; } }
+.page:not([hidden]) { animation: aparece .3s ease; }
+:root.sem-anim .leitura, :root.sem-anim .page, :root.sem-anim .mensagem .msg-texto { animation: none !important; }
+:root.sem-anim { scroll-behavior: auto; }
+@media (prefers-reduced-motion: reduce) {
+  .leitura, .page, .mensagem .msg-texto { animation: none !important; }
+}
+
+/* ---------- leitura em voz alta: frase e palavra marcadas (Configurações) ---------- */
+::highlight(evlar-frase) { background-color: #f6e7b0; }
+::highlight(evlar-palavra) { background-color: #e0b93a; color: #1d1b18; }
+:root[data-theme="dark"] ::highlight(evlar-frase) { background-color: #4d4220; }
+:root[data-theme="dark"] ::highlight(evlar-palavra) { background-color: #c9a227; color: #111; }
+body.modo-tv ::highlight(evlar-frase) { background-color: #3c3519; }
+body.modo-tv ::highlight(evlar-palavra) { background-color: #d8b13a; color: #111; }
+
+/* ---------- Voltar (leitura e mensagens que estavam antes na tela) ---------- */
+#btnVoltar svg, .msg-volta svg { width: 1em; height: 1em; }
+.msg-nav { grid-template-columns: repeat(5, auto); grid-template-areas: "volta ant nova prox ir"; }
+.msg-nav .msg-volta { grid-area: volta; justify-self: end; }
+@media (max-width: 560px) {
+  .msg-nav { grid-template-columns: repeat(3, auto); grid-template-areas: "ant nova prox" "volta ir ir"; }
+  .msg-nav .msg-volta { justify-self: end; padding: .35rem .6rem; }
+  .msg-nav .msg-ir { justify-self: start; }
+}
+
+/* ---------- roteiro: anel do cronômetro ---------- */
+.anel { width: 1.7rem; height: 1.7rem; transform: rotate(-90deg); flex: 0 0 auto; }
+.anel circle, .respira-anel circle { fill: none; stroke-width: 3.2; }
+.anel-fundo { stroke: var(--linha); }
+.anel-prog { stroke: var(--destaque); stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 100; transition: stroke-dashoffset 1s linear; }
+.cronometro.passou .anel-prog { stroke: #c98a2b; }
+.anel-meta { color: var(--suave); font-size: .7rem; margin-left: .15rem; }
+:root.sem-anim .anel-prog { transition: none; }
+
+/* ---------- minuto de silêncio com respiração guiada ---------- */
+.silencio-tela {
+  position: fixed; inset: 0; z-index: 90; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.2rem;
+  background: rgba(10, 12, 18, .97); color: #efe9dc; cursor: pointer; text-align: center; padding: 1rem;
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  animation: aparece .8s ease;
+}
+.respira { position: relative; width: min(70vw, 340px); aspect-ratio: 1; display: grid; place-items: center; }
+.respira-anel { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+.respira-anel .anel-fundo { stroke: rgba(255, 255, 255, .12); stroke-width: 1.2; }
+.respira-anel .anel-prog { stroke: #b5d69a; stroke-width: 1.2; }
+.respira-circulo {
+  position: absolute; width: 78%; height: 78%; border-radius: 50%;
+  background: radial-gradient(circle at 50% 40%, rgba(181, 214, 154, .55), rgba(79, 107, 58, .25) 70%, transparent 72%);
+  box-shadow: 0 0 60px rgba(181, 214, 154, .25);
+  animation: respira 8s ease-in-out infinite;
+}
+@keyframes respira { 0%, 100% { transform: scale(.55); } 50% { transform: scale(1); } }
+.respira-texto { position: relative; font-size: clamp(1.4rem, 5vw, 2.2rem); letter-spacing: .04em; }
+.silencio-resta { margin: 0; font-size: 1.6rem; font-variant-numeric: tabular-nums; color: #b5d69a; }
+.silencio-dica { margin: 0; font-size: .85rem; opacity: .65; }
+:root.sem-anim .respira-circulo { animation: none; transform: scale(.8); }
+@media (prefers-reduced-motion: reduce) { .respira-circulo { animation: none; transform: scale(.8); } }
+
+/* ---------- Meu Evangelho: progresso e mapas ---------- */
+.progresso h3.mapa-titulo { font-size: 1rem; font-weight: normal; color: var(--destaque); margin: 1.3rem 0 .5rem; }
+.mapa-titulo span[data-icon] { vertical-align: -.12em; margin-right: .2rem; }
+.prog-texto { margin: 0 0 .5rem; }
+.barra-prog { height: .7rem; border-radius: 99px; background: var(--linha); overflow: hidden; }
+.barra-prog span { display: block; height: 100%; width: 0; background: var(--destaque); border-radius: 99px; transition: width .6s ease; }
+.mapa-caps { display: grid; grid-template-columns: repeat(auto-fill, minmax(3.1rem, 1fr)); gap: .35rem; }
+.cap-cel {
+  --p: 0; position: relative; overflow: hidden; justify-content: center; border-radius: 8px; padding: .45rem .2rem;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; font-size: .8rem; color: var(--tinta); isolation: isolate;
+}
+.cap-cel::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--destaque); opacity: calc(var(--p) * .55); }
+.cap-cel.completo { background: var(--destaque); border-color: var(--destaque); color: var(--sobre-destaque); }
+.cap-cel.completo::before { display: none; }
+.cap-cel.parcial { border-color: var(--destaque); }
+.mapa-msgs { display: grid; grid-template-columns: repeat(auto-fill, minmax(.85rem, 1fr)); gap: 3px; }
+.msg-cel { aspect-ratio: 1; padding: 0; border-radius: 3px; border: 1px solid var(--linha); background: var(--papel); min-width: 0; }
+.msg-cel.lida { background: var(--destaque); border-color: var(--destaque); }
+.msg-cel:hover { border-color: var(--destaque); transform: scale(1.3); }
+.legenda { font-size: .78rem; color: var(--suave); margin: .45rem 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: .3rem; }
+.leg { display: inline-block; width: .9rem; height: .9rem; border-radius: 3px; border: 1px solid var(--linha); background: var(--papel); }
+.leg-meio { background: color-mix(in srgb, var(--destaque) 30%, var(--papel)); border-color: var(--destaque); }
+.leg-1 { background: var(--destaque); border-color: var(--destaque); }
+
+/* ---------- Configurações ---------- */
+.cfg-lista { display: grid; gap: 0; padding: .3rem 1.2rem; }
+.cfg-item { display: flex; align-items: center; gap: 1rem; padding: .8rem 0; border-bottom: 1px solid var(--linha); cursor: pointer; }
+.cfg-item:last-child { border-bottom: none; }
+div.cfg-item { cursor: default; }
+.cfg-texto { flex: 1 1 auto; display: grid; gap: .15rem; min-width: 0; }
+.cfg-texto strong { font-weight: normal; color: var(--tinta); }
+.cfg-texto small { color: var(--suave); font-size: .8rem; line-height: 1.4; }
+.cfg-item select { flex: 0 1 auto; max-width: 14rem; }
+.cfg-botoes { display: inline-flex; gap: .3rem; }
+.cfg-botoes button { padding: .35rem .8rem; }
+/* chavinha liga/desliga */
+input.chave {
+  appearance: none; -webkit-appearance: none; flex: 0 0 auto; position: relative; margin: 0; cursor: pointer;
+  width: 3.1rem; height: 1.75rem; border-radius: 99px; background: var(--linha); border: 1px solid var(--linha); transition: background .2s, border-color .2s;
+}
+input.chave::after {
+  content: ""; position: absolute; top: 50%; left: .15rem; width: 1.35rem; height: 1.35rem; border-radius: 50%;
+  background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, .3); transform: translateY(-50%); transition: left .2s;
+}
+input.chave:checked { background: var(--destaque); border-color: var(--destaque); }
+input.chave:checked::after { left: calc(100% - 1.5rem); }
+input.chave:focus-visible { outline: 2px solid var(--destaque); outline-offset: 2px; }
+@media (max-width: 560px) {
+  .cfg-item { flex-wrap: wrap; gap: .5rem; }
+  .cfg-item select { max-width: 100%; flex: 1 1 100%; }
+  .cfg-lista { padding: .2rem .9rem; }
+}

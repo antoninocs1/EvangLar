@@ -154,13 +154,83 @@
     if (!VELOC.includes(veloc)) veloc = 1;
     let sessao = null;   // { bt, caixa, itens: [{ el, texto }], idx, u }
 
-    // Voz do idioma do trecho (português; francês no texto original).
+    const cfg = (k) => window.EVLAR_CONFIG?.get(k);
+    // Voz do idioma do trecho (português; francês no texto original): a escolhida em Configurações ou a automática.
     const vozPara = (lang) => {
         const vs = speechSynthesis.getVoices();
-        if (lang.startsWith("fr")) return vs.find((v) => /^fr[-_]FR$/i.test(v.lang)) || vs.find((v) => /^fr/i.test(v.lang)) || null;
-        return vs.find((v) => /^pt[-_]BR$/i.test(v.lang)) || vs.find((v) => /^pt/i.test(v.lang)) || null;
+        const fr = lang.startsWith("fr");
+        const escolhida = cfg(fr ? "vozFr" : "vozPt");
+        const v = escolhida && vs.find((x) => x.name === escolhida);
+        if (v) return v;
+        if (fr) return vs.find((x) => /^fr[-_]FR$/i.test(x.lang)) || vs.find((x) => /^fr/i.test(x.lang)) || null;
+        return vs.find((x) => /^pt[-_]BR$/i.test(x.lang)) || vs.find((x) => /^pt/i.test(x.lang)) || null;
     };
     if (temVoz) speechSynthesis.getVoices();   // começa a carregar as vozes
+
+    // ---------- destaque da frase e da palavra lidas (CSS Custom Highlight API; sem ela, só o parágrafo) ----------
+    const temMarcaTexto = typeof CSS !== "undefined" && !!CSS.highlights && typeof Highlight === "function";
+    const LETRA = /[\p{L}\p{N}]/u;
+    const soLetras = (t) => [...t].filter((c) => LETRA.test(c)).join("").toLowerCase();
+    // Só as letras e números do parágrafo, com a posição de cada um no texto da página
+    // (assim a frase falada é achada mesmo com pontuação, espaços ou números de nota diferentes).
+    function mapaLetras(el) {
+        const pos = [];
+        let txt = "";
+        const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+        for (let n = w.nextNode(); n; n = w.nextNode()) {
+            if (n.parentElement?.closest("sup")) continue;
+            const t = n.data;
+            for (let i = 0; i < t.length; i++) if (LETRA.test(t[i])) { txt += t[i].toLowerCase(); pos.push([n, i]); }
+        }
+        return { txt, pos, cursor: 0 };
+    }
+    function faixa(m, de, ate) {   // letras [de, ate) → Range
+        if (de < 0 || ate > m.pos.length || de >= ate) return null;
+        const r = document.createRange();
+        r.setStart(m.pos[de][0], m.pos[de][1]);
+        r.setEnd(m.pos[ate - 1][0], m.pos[ate - 1][1] + 1);
+        return r;
+    }
+    function limpaMarcas() {
+        if (!temMarcaTexto) return;
+        CSS.highlights.delete("evlar-frase");
+        CSS.highlights.delete("evlar-palavra");
+    }
+    // Acha a frase do pedaço que vai ser falado dentro do parágrafo.
+    function localiza(s, it) {
+        if (!temMarcaTexto || !it.el) return;
+        if (it.k === undefined) {
+            let m = s.mapas.get(it.el);
+            if (!m) { m = mapaLetras(it.el); s.mapas.set(it.el, m); }
+            const alvo = soLetras(it.texto);
+            let k = alvo ? m.txt.indexOf(alvo, m.cursor) : -1;
+            if (k < 0 && alvo) k = m.txt.indexOf(alvo);
+            it.k = k; it.n = alvo.length; it.m = m;
+            if (k >= 0) m.cursor = k + alvo.length;
+        }
+    }
+    function marcaFrase(it) {
+        limpaMarcas();
+        if (!temMarcaTexto || !it.m || it.k < 0) return;
+        const r = faixa(it.m, it.k, it.k + it.n);
+        if (!r) return;
+        if (cfg("destacarFrase") !== false) CSS.highlights.set("evlar-frase", new Highlight(r));
+        // parágrafos longos (celular): rola para a frase ficar à vista
+        const ret = r.getBoundingClientRect();
+        if (ret.height && (ret.top < 80 || ret.bottom > innerHeight - 30)) {
+            scrollBy({ top: ret.top - innerHeight / 3, behavior: document.documentElement.classList.contains("sem-anim") ? "auto" : "smooth" });
+        }
+    }
+    function marcaPalavra(it, charIndex) {
+        if (!temMarcaTexto || !it.m || it.k < 0 || cfg("destacarPalavra") === false) return;
+        while (charIndex > 0 && LETRA.test(it.texto[charIndex - 1])) charIndex--;   // começo da palavra
+        const resto = it.texto.slice(charIndex);
+        const w = resto.match(/[\p{L}\p{N}]+/u);
+        if (!w) return;
+        const antes = soLetras(it.texto.slice(0, charIndex + w.index)).length;
+        const r = faixa(it.m, it.k + antes, it.k + antes + soLetras(w[0]).length);
+        if (r) CSS.highlights.set("evlar-palavra", new Highlight(r));
+    }
 
     // Frases curtas: alguns navegadores param de falar no meio de textos longos.
     function junta(partes, max) {
@@ -174,7 +244,7 @@
 
     function marca(el) {
         document.querySelectorAll(".lendo").forEach((e) => e.classList.remove("lendo"));
-        if (!el) return;
+        if (!el) { limpaMarcas(); return; }
         el.classList.add("lendo");
         const r = el.getBoundingClientRect();
         if (r.top < 70 || r.bottom > innerHeight - 20) el.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -199,12 +269,16 @@
         if (s.idx >= s.itens.length) { parar(); return; }
         const it = s.itens[s.idx];
         marca(it.el);
+        localiza(s, it);
+        marcaFrase(it);
         const u = new SpeechSynthesisUtterance(it.texto);
         u.lang = it.el?.closest("[lang]:not(html)")?.lang === "fr" ? "fr-FR" : "pt-BR";
         u.rate = veloc;
         const v = vozPara(u.lang); if (v) u.voice = v;
         const segue = () => { if (sessao === s && s.u === u) { s.idx++; fala(); } };
         u.onend = segue; u.onerror = segue;
+        // palavra por palavra (nem toda voz informa: nessas, fica só a frase marcada)
+        u.onboundary = (e) => { if (sessao === s && s.u === u && (!e.name || e.name === "word")) marcaPalavra(it, e.charIndex); };
         s.u = u;
         speechSynthesis.speak(u);
     }
@@ -218,23 +292,65 @@
         const itens = alvo.falas().flatMap((f) => (f.texto ? pedacos(f.texto).map((texto) => ({ el: f.el, texto })) : []));
         if (!itens.length) return;
         speechSynthesis.cancel();
-        sessao = { bt, caixa: alvo.caixa, itens, idx: 0, u: null };
+        sessao = { bt, caixa: alvo.caixa, itens, idx: 0, u: null, mapas: new Map() };
         estadoOuvir(bt, "falando");
         fala();
     }
     const paraSeFor = (caixa) => { if (sessao && sessao.caixa === caixa) parar(); };
 
     const btnVoz = $("btnVoz");
-    const mostraVeloc = () => { btnVoz.textContent = `Voz ${String(veloc).replace(".", ",")}×`; };
+    const cfgVoz = $("cfgVoz");
+    const mostraVeloc = () => {
+        if (btnVoz) btnVoz.textContent = `Voz ${String(veloc).replace(".", ",")}×`;
+        if (cfgVoz) cfgVoz.value = String(veloc);
+    };
+    mostraVeloc();
     if (btnVoz) {
         if (!temVoz) btnVoz.hidden = true;
-        mostraVeloc();
         btnVoz.addEventListener("click", () => {
             veloc = VELOC[(VELOC.indexOf(veloc) + 1) % VELOC.length];
             store.set("voz", veloc); mostraVeloc();
             aviso(`Velocidade da voz: ${String(veloc).replace(".", ",")}×`);
         });
     }
+    cfgVoz?.addEventListener("change", () => { veloc = Number(cfgVoz.value) || 1; store.set("voz", veloc); mostraVeloc(); });
+
+    // ---------- Configurações: escolher a voz (as instaladas no aparelho) e experimentar ----------
+    function listaVozes() {
+        if (!temVoz) {
+            document.querySelectorAll("#cfgVozPt, #cfgVozFr, #cfgVozTeste, #cfgVoz").forEach((el) => { const item = el.closest(".cfg-item"); if (item) item.hidden = true; });
+            return;
+        }
+        const vs = speechSynthesis.getVoices();
+        [["cfgVozPt", /^pt/i, "vozPt"], ["cfgVozFr", /^fr/i, "vozFr"]].forEach(([id, re, k]) => {
+            const sel = $(id);
+            if (!sel) return;
+            const daLingua = vs.filter((v) => re.test(v.lang)).sort((a, b) => a.lang.localeCompare(b.lang) || a.name.localeCompare(b.name));
+            const escolhida = cfg(k) || "";
+            sel.replaceChildren(new Option("Automática", ""), ...daLingua.map((v) =>
+                new Option(`${v.name.replace(/^(Microsoft|Google)\s+/, "")} (${v.lang}${v.localService === false ? ", online" : ""})`, v.name)));
+            if (escolhida && !daLingua.some((v) => v.name === escolhida)) sel.append(new Option(`${escolhida} (não está neste aparelho)`, escolhida));
+            sel.value = escolhida;
+        });
+        const info = $("cfgVozPtInfo");
+        if (info) {
+            const n = vs.filter((v) => /^pt/i.test(v.lang)).length;
+            info.textContent = n ? `${n} ${n === 1 ? "voz instalada" : "vozes instaladas"} neste aparelho.` : "Nenhuma voz em português encontrada neste aparelho (a automática usa a padrão).";
+        }
+    }
+    if (temVoz) speechSynthesis.addEventListener?.("voiceschanged", listaVozes);
+    listaVozes();
+    [["cfgVozPt", "vozPt"], ["cfgVozFr", "vozFr"]].forEach(([id, k]) => $(id)?.addEventListener("change", (e) => window.EVLAR_CONFIG?.set(k, e.target.value)));
+    $("cfgVozTeste")?.addEventListener("click", () => {
+        if (!temVoz) return;
+        parar();
+        speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance("Paz no lar! Onde estiverem dois ou três reunidos em meu nome, ali estarei no meio deles.");
+        u.lang = "pt-BR"; u.rate = veloc;
+        const v = vozPara("pt-BR"); if (v) u.voice = v;
+        speechSynthesis.speak(u);
+    });
+    window.addEventListener("hashchange", () => { if (location.hash === "#config") listaVozes(); });
 
     // ---------- alvos dos botões ----------
     const ALVOS = {

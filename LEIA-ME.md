@@ -2,7 +2,7 @@
 
 Aplicativo em **HTML, CSS e JavaScript puros** (sem frameworks e sem instalação), no mesmo modelo do MathAcs: menu lateral, tema claro/escuro, PWA e modo offline.
 
-**Versão 1.029**
+**Versão 1.030**
 
 ## Como usar
 Abra `index.html` com dois cliques. Funciona sem internet e sem servidor. Publicado em HTTPS (GitHub Pages ou Vercel), também pode ser **instalado como app** e funciona offline.
@@ -10,6 +10,7 @@ Abra `index.html` com dois cliques. Funciona sem internet e sem servidor. Public
 - Ao abrir, a página **já abre uma nova leitura** (com a referência e a tradução logo abaixo) de *O Evangelho Segundo o Espiritismo* e, logo abaixo, uma mensagem de **Minutos de Sabedoria** (C. Torres Pastorino) e outra de **Vida Feliz** (Joanna de Ângelis / Divaldo P. Franco).
 - **↻ Nova Leitura** (`S`): por padrão, um subtema só volta a sair depois que todos os outros foram lidos.
 - **↻ Prece Espírita** (`P`): uma prece da Coletânea (cap. XXVIII).
+- **↶ Voltar** (`B`), ao lado de Nova Leitura, e em cada quadro de mensagem: volta à leitura ou à mensagem que estava na tela antes (sorteada, do livro, da busca...).
 - **← Trecho anterior / Próximo trecho →** (`←` `→`): segue o livro na ordem, mensagem por mensagem; no começo e no fim de cada capítulo aparece *Início do Capítulo …* / *Fim do Capítulo …*.
 - **Pesquisar** (caixa com lupa, tecla `/`): procura palavras ou frases nas leituras, em Minutos de Sabedoria e em Vida Feliz (ignora acentos); clique no resultado para abrir.
 - O livro ao lado do título balança e passa as páginas quando uma leitura é escolhida.
@@ -17,16 +18,21 @@ Abra `index.html` com dois cliques. Funciona sem internet e sem servidor. Public
 - **Nova mensagem** em cada quadro (`M` Minutos de Sabedoria, `V` Vida Feliz); **← Anterior** e **Próxima →** seguem a ordem do livro, com aviso de *Início* e *Fim* do livro; em **nº** digite o número da mensagem (em Vida Feliz, que o livro numera em romanos, vale `200` ou `CC`; aparece *Mensagem CC (200)*). Compartilhar uma mensagem manda o link dela (`#minutos-193`, `#vidafeliz-200`).
 - **Compartilhar com o grupo**: um só link com a leitura e as duas mensagens da tela (`#cap12-5.1&minutos-193&vidafeliz-200`); quem abrir vê exatamente o mesmo — para o Evangelho em grupo pela internet (WhatsApp, Meet, Zoom...).
 - `A−` / `A+` mudam o tamanho da letra; `F` liga a tela cheia.
-- **FR · Original** (`L`): mostra o mesmo trecho, com os títulos, no original em francês de Allan Kardec (3ª edição, 1866, domínio público); a leitura em voz alta usa uma voz francesa. **PT · Português** volta ao texto em português.
-- **Opções**: escolher capítulo e subtema à mão, incluir Prefácio, Introdução e preces em Nova Leitura, recomeçar o ciclo e manter a tela acesa.
-- No canto da leitura e de cada mensagem: **ouvir** em voz alta (`O`, com ajuste de velocidade), guardar nos **favoritos**, **compartilhar** (WhatsApp e outros) e **copiar**.
+- **FR · Original** (`L`): mostra o mesmo trecho, com os títulos, no original em francês de Allan Kardec (3ª edição, 1866, domínio público); a leitura em voz alta usa uma voz francesa. **PT · Português** volta ao texto em português. O arquivo do original (`dados/evangile.js`, 840 KB) só é baixado quando se toca no botão (o service worker o guarda para o modo offline).
+- **Opções**: escolher capítulo e subtema à mão, incluir Prefácio, Introdução e preces em Nova Leitura e recomeçar o ciclo.
+- No canto da leitura e de cada mensagem: **ouvir** em voz alta (`O`, com ajuste de velocidade), guardar nos **favoritos**, **compartilhar** (WhatsApp e outros) e **copiar**. Ao ouvir, a frase e a palavra lidas ficam marcadas no texto (CSS Custom Highlight API; a palavra depende de a voz informar as palavras).
+- A leitura entra deslizando (para o lado no trecho anterior/próximo); as páginas aparecem suavemente.
 - **Modo TV** (`T`, sai com `Esc`): letras grandes e fundo escuro, para a família ler junto na TV.
 - **Roteiro**: os passos do Evangelho no Lar, da prece inicial à prece final, com cronômetro e minuto de silêncio (`←` `→` mudam de passo). Acima da linha dos passos ficam os controles: **voltar**, **▶ iniciar / ⏸ pausar**, **adiantar** e **■ parar** (zera o cronômetro); o cronômetro só começa quando você toca em iniciar. Na prece inicial e na final, as orações ficam numa lista de escolha, como na tela inicial.
   Cada oração (Pai Nosso, Ave Maria, Prece de Cáritas, Oração de São Francisco, poemas do *Parnaso de Além-Túmulo* e as sugestões de prece) fica numa caixa, com botões para **ouvir**, **compartilhar** e **copiar**, sempre com a referência. As sugestões de prece inicial e final (Vera Cristina de Oliveira Millano, *Evangelho no Lar: nosso encontro com a paz*, FEESP, 2013) ficam em sub-abas numeradas; as Vibrações trazem o texto da FEESP.
 - **Orações** (tela inicial, abaixo das mensagens): uma lista com as orações do app — as do roteiro (orações, sugestões de prece inicial e final, vibrações) e as **Orações da Manhã** e **da Noite** e o **Salmo 23**, que só aparecem aqui. Nada aparece até escolher; a oração escolhida vem numa caixa com **ouvir**, **compartilhar** e **copiar**. No celular, as listas de escolha (`<select>`) abrem a lista compacta do DinoGames (`assets/combobox.js`).
 - **Compartilhar**: a leitura começa com *O Evangelho Segundo o Espiritismo (Allan Kardec)* — ou *L’Évangile selon le Spiritisme (Allan Kardec)* quando o original em francês está na tela, com a referência também em francês — e termina com a referência completa. Vai só o texto com o link (sem anexar imagem); a prévia do link (WhatsApp etc.) não traz imagem.
+- **Configurações** (`#config`): Nova Leitura com qualquer mensagem do tema (2ª, 3ª, 4ª..., preferindo as não lidas), tamanho da letra, velocidade da voz, voz em português e em francês (as instaladas no aparelho, com botão para experimentar), destacar a palavra e a frase lidas, manter a tela acesa, fundo que segue a hora do dia (madrugada, manhã, dia, entardecer, noite; padrão ligado), tema (automático/claro/escuro), transições suaves, duração prevista do encontro, respiração guiada no minuto de silêncio e **cópia de segurança** (salvar e abrir um arquivo `.json` com todos os dados `evlar.*` do aparelho). Tudo em `evlar.config` (`hub/config.js`).
+- **Botão Início** (casinha) no canto direito do topo, em todas as páginas fora da tela inicial.
+- **Roteiro**: o anel do cronômetro vai se fechando até a duração prevista (fica laranja ao passar); o minuto de silêncio escurece a tela com um círculo que cresce e diminui (inspire… expire…) e um anel que se fecha em 60 segundos.
+- **Leitura do livro** (Meu Evangelho): um trecho ou mensagem conta como lido depois de uns 15 segundos à vista; mostra a porcentagem lida, **Continuar o livro** (próximo trecho não lido a partir de onde parou) e os mapas dos capítulos (Prefácio, Introdução, I a XXVIII, coloridos conforme o que já foi lido; tocar abre o próximo trecho não lido do capítulo) e das mensagens de Minutos de Sabedoria e Vida Feliz.
 - **Meu Evangelho**: favoritos, histórico dos encontros (botão **Registrar** ou ao concluir o roteiro) e lembrete semanal (notificação, com o app aberto ou instalado, e evento na agenda do celular). Tudo fica guardado só neste aparelho (`localStorage`); limpar o cache pelo botão do topo não apaga esses dados.
-- Menu: **Início**, **Leitura do Evangelho**, **Mensagens**, **Como fazer o Evangelho no Lar**, **Roteiro**, **Meu Evangelho**, **Sobre** e **Outros apps** (MathAcs, SSena, PCF, DinoGames).
+- Menu: **Início**, **Leitura do Evangelho**, **Mensagens**, **Como fazer o Evangelho no Lar**, **Roteiro**, **Meu Evangelho**, **Configurações**, **Sobre** e **Outros apps** (MathAcs, SSena, PCF, DinoGames).
 - Topo: data e hora (relógio que se atualiza; no modo TV, relógio grande no canto), instalar como app, limpar cache e carregar a versão atual, tema claro/escuro e efeito lanterna.
 - Aviso de nova versão e letreiro. No rodapé, o cartão **Visitantes** junta o contador de acessos e o quadro de visitantes por país (Flag Counter, com o link *Ver todos os países e estatísticas*); os dois só aparecem e só contam no site publicado (abrir o arquivo no computador não conta visita).
 - Um link como `index.html#cap12-5` abre direto aquela leitura.
@@ -51,13 +57,15 @@ index.html              # páginas: leitura, como fazer, roteiro, meu evangelho,
 manifest.webmanifest    # PWA
 sw.js                   # modo offline (aumente CACHE_VERSION a cada nova versão)
 hub/hub.css             # estilos (menu lateral + leitura + mensagens), tema claro/escuro
-hub/hub.js              # menu, páginas, tema, instalar como app
+hub/hub.js              # menu, páginas, tema, instalar como app, botão Início
+hub/config.js           # página Configurações, fundo da hora do dia, transições, cópia de segurança
 hub/icons.js            # ícones SVG e logo
 hub/leitura.js          # sorteio e exibição das leituras do Evangelho
 hub/mensagens.js        # mensagens aleatórias (Minutos de Sabedoria e Vida Feliz)
 hub/busca.js            # caixa de busca
 hub/acoes.js            # ouvir, favoritar, compartilhar, copiar; modo TV e tela sempre acesa
 hub/meu.js              # roteiro guiado e página Meu Evangelho (favoritos, histórico, lembrete)
+hub/progresso.js        # trechos e mensagens lidos, Continuar o livro e mapas
 dados/evangelho.js      # o livro dividido (capítulo → subtema → mensagem por autor → parágrafos)
 dados/evangile.js       # o original francês (3ª edição, 1866): capítulo → número do item → parágrafos
 dados/mensagens.js      # 288 mensagens de Minutos de Sabedoria e 200 de Vida Feliz

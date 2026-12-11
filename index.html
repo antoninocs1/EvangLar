@@ -25,10 +25,19 @@
                     (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
             } catch (e) { /* armazenamento indisponível */ }
             document.documentElement.setAttribute("data-theme", tema);
+            // Configuração geral (hub/config.js): fundo que segue a hora do dia e animações, já na primeira pintura.
+            var cfg = {};
+            try { cfg = JSON.parse(localStorage.getItem("evlar.config") || "{}") || {}; } catch (e) { /* padrão */ }
+            var h = new Date().getHours();
+            document.documentElement.setAttribute("data-periodo", h < 5 ? "madrugada" : h < 11 ? "manha" : h < 16 ? "dia" : h < 19 ? "entardecer" : "noite");
+            if (cfg.fundoDia !== false) document.documentElement.classList.add("fundo-dia");
+            if (cfg.animacoes === false) document.documentElement.classList.add("sem-anim");
         })();
     </script>
-    <link rel="stylesheet" href="hub/hub.css?v=1.029">
-    <link rel="stylesheet" href="assets/combobox.css?v=1.029">
+    <!-- original em francês: só é baixado quando se toca em "FR · Original" (hub/leitura.js) -->
+    <meta name="evlar-frances" content="dados/evangile.js?v=1.030">
+    <link rel="stylesheet" href="hub/hub.css?v=1.030">
+    <link rel="stylesheet" href="assets/combobox.css?v=1.030">
 </head>
 <body>
     <div class="app">
@@ -61,7 +70,11 @@
                 </a>
                 <a class="menu-link" href="#meu" data-page="meu">
                     <span class="menu-icon" data-icon="heart"></span>
-                    <span class="menu-title">Meu Evangelho<small>favoritos, histórico, lembrete</small></span>
+                    <span class="menu-title">Meu Evangelho<small>favoritos, histórico, progresso</small></span>
+                </a>
+                <a class="menu-link" href="#config" data-page="config">
+                    <span class="menu-icon" data-icon="gear"></span>
+                    <span class="menu-title">Configurações<small>fundo, letra, voz, cópia dos dados</small></span>
                 </a>
                 <a class="menu-link" href="#sobre" data-page="sobre">
                     <span class="menu-icon" data-icon="info"></span>
@@ -127,6 +140,10 @@
                         <span data-icon="flashlight"></span>
                     </button>
                 </div>
+                <!-- volta à tela principal (aparece nas outras páginas), para quem não usa o menu ☰ -->
+                <a class="icon-btn btn-inicio" id="btn-inicio" href="./" data-home title="Voltar à tela inicial" aria-label="Voltar à tela inicial" hidden>
+                    <span data-icon="home"></span><span class="inicio-label">Início</span>
+                </a>
             </header>
 
             <!-- ==================== Leitura ==================== -->
@@ -164,6 +181,7 @@
                     <div class="botoes">
                         <button id="btnSortear" class="principal" title="Atalho: S">↻ Nova Leitura</button>
                         <button id="btnPrece" title="Atalho: P">↻ Prece Espírita</button>
+                        <button id="btnVoltar" title="Voltar à leitura que estava na tela antes (atalho: B)" disabled><span data-icon="voltar"></span> Voltar</button>
                         <div class="busca" role="search">
                             <span class="busca-lupa" data-icon="search"></span>
                             <input type="search" id="busca" placeholder="Pesquisar mensagem…" aria-label="Pesquisar nas leituras e mensagens" autocomplete="off" title="Atalho: /">
@@ -178,8 +196,8 @@
                             <label><input type="checkbox" id="optIntro"> Prefácio e Introdução</label>
                             <label><input type="checkbox" id="optPreces"> Coletânea de Preces (cap. XXVIII) em Nova Leitura</label>
                             <label><input type="checkbox" id="optRepetir" checked> Não repetir até ler todos os subtemas</label>
-                            <label><input type="checkbox" id="optTelaAcesa" checked> Manter a tela acesa enquanto o EvangLar estiver aberto</label>
                         </div>
+                        <p class="info">Mais opções (fundo, letra, voz, tela acesa, qualquer mensagem do tema em Nova Leitura) em <a href="#config">Configurações</a>.</p>
                         <div class="manual">
                             <select id="selCap" aria-label="Capítulo"></select>
                             <select id="selSec" aria-label="Subtema"></select>
@@ -228,6 +246,7 @@
                         </header>
                         <p class="msg-texto"></p>
                         <div class="msg-nav">
+                            <button class="msg-volta" type="button" title="Voltar à mensagem que estava aqui antes" disabled><span data-icon="voltar"></span> Voltar</button>
                             <button class="msg-ant" type="button" title="Mensagem anterior do livro"><span data-icon="setaEsq"></span> Anterior</button>
                             <button class="msg-nova" type="button" title="Atalho: M">↻ Nova mensagem</button>
                             <button class="msg-prox" type="button" title="Próxima mensagem do livro">Próxima <span data-icon="setaDir"></span></button>
@@ -250,6 +269,7 @@
                         </header>
                         <p class="msg-texto"></p>
                         <div class="msg-nav">
+                            <button class="msg-volta" type="button" title="Voltar à mensagem que estava aqui antes" disabled><span data-icon="voltar"></span> Voltar</button>
                             <button class="msg-ant" type="button" title="Mensagem anterior do livro"><span data-icon="setaEsq"></span> Anterior</button>
                             <button class="msg-nova" type="button" title="Atalho: V">↻ Nova mensagem</button>
                             <button class="msg-prox" type="button" title="Próxima mensagem do livro">Próxima <span data-icon="setaDir"></span></button>
@@ -315,7 +335,7 @@
                     </div>
                 </section>
 
-                <p class="atalhos">Atalhos: <kbd>S</kbd> nova leitura · <kbd>P</kbd> prece · <kbd>/</kbd> pesquisar · <kbd>←</kbd> <kbd>→</kbd> trecho anterior / próximo · <kbd>M</kbd> <kbd>V</kbd> novas mensagens · <kbd>O</kbd> ouvir · <kbd>F</kbd> tela cheia · <kbd>T</kbd> modo TV · <kbd>L</kbd> original em francês</p>
+                <p class="atalhos">Atalhos: <kbd>S</kbd> nova leitura · <kbd>P</kbd> prece · <kbd>/</kbd> pesquisar · <kbd>←</kbd> <kbd>→</kbd> trecho anterior / próximo · <kbd>M</kbd> <kbd>V</kbd> novas mensagens · <kbd>O</kbd> ouvir · <kbd>F</kbd> tela cheia · <kbd>T</kbd> modo TV · <kbd>L</kbd> original em francês · <kbd>B</kbd> voltar à leitura anterior</p>
                 <footer class="rodape-site">
                     <p class="rodape" id="fonte"></p>
                     <!-- visitantes: contador de acessos e Flag Counter (só no site publicado) -->
@@ -367,7 +387,11 @@
 
                 <div class="roteiro-barra">
                     <span id="rotPasso">Passo 1 de 8</span>
-                    <span class="cronometro"><span data-icon="clock"></span> <span id="rotTempo">00:00</span></span>
+                    <span class="cronometro" id="rotCronometro">
+                        <!-- anel que vai se fechando até a duração prevista (Configurações) -->
+                        <svg class="anel" viewBox="0 0 36 36" aria-hidden="true"><circle class="anel-fundo" cx="18" cy="18" r="15.9155"/><circle class="anel-prog" id="rotAnel" cx="18" cy="18" r="15.9155" pathLength="100"/></svg>
+                        <span data-icon="clock"></span> <span id="rotTempo">00:00</span><small class="anel-meta" id="rotMeta"></small>
+                    </span>
                     <div class="rot-controles" role="group" aria-label="Controles do roteiro">
                         <button type="button" id="rotVoltar" title="Voltar ao passo anterior" aria-label="Voltar ao passo anterior"><span data-icon="skipBack"></span></button>
                         <button type="button" id="rotCrono" class="principal" title="Iniciar o cronômetro" aria-label="Iniciar o cronômetro"></button>
@@ -785,6 +809,29 @@
                     <p class="info pequeno-info">A notificação só aparece se o EvangLar estiver aberto ou instalado. Para um aviso garantido, use <strong>Adicionar à agenda</strong>: o encontro entra na agenda toda semana, com alarme 15 minutos antes.</p>
                 </div>
 
+                <!-- progresso da leitura (hub/progresso.js): um trecho ou mensagem conta como lido depois de uns 15 segundos na tela -->
+                <h2><span data-icon="book"></span> Leitura do livro</h2>
+                <div class="cartao progresso">
+                    <p class="prog-texto" id="progTexto"></p>
+                    <div class="barra-prog" role="progressbar" aria-labelledby="progTexto" aria-valuemin="0" aria-valuemax="100" id="progBarraCaixa"><span id="progBarra"></span></div>
+                    <div class="botoes-linha">
+                        <button type="button" class="principal" id="progContinuar"><span data-icon="book"></span> Continuar o livro</button>
+                    </div>
+                    <p class="info" id="progProximo"></p>
+
+                    <h3 class="mapa-titulo"><span data-icon="mapa"></span> Capítulos já lidos <span class="contagem" id="mapaCapsCont"></span></h3>
+                    <div class="mapa-caps" id="mapaCaps"></div>
+                    <p class="legenda"><span class="leg leg-0"></span> não lido <span class="leg leg-meio"></span> em parte <span class="leg leg-1"></span> lido · toque num capítulo para continuar nele</p>
+
+                    <h3 class="mapa-titulo"><span data-icon="sparkles"></span> Minutos de Sabedoria <span class="contagem" id="mapaMinutosCont"></span></h3>
+                    <div class="mapa-msgs" id="mapaMinutos" data-livro="minutos"></div>
+                    <h3 class="mapa-titulo"><span data-icon="sun"></span> Vida Feliz <span class="contagem" id="mapaVidafelizCont"></span></h3>
+                    <div class="mapa-msgs" id="mapaVidafeliz" data-livro="vidafeliz"></div>
+                    <p class="legenda">Cada quadradinho é uma mensagem (as lidas ficam coloridas); toque para abri-la.</p>
+                    <p class="info pequeno-info">Um trecho ou mensagem conta como lido depois de ficar uns 15 segundos na tela.</p>
+                    <button type="button" class="discreto" id="progZerar">Zerar o progresso de leitura</button>
+                </div>
+
                 <h2><span data-icon="star"></span> Favoritos <span class="contagem" id="favCont"></span></h2>
                 <p class="info" id="favVazio">Toque na estrelinha no canto de uma leitura ou mensagem para guardá-la aqui.</p>
                 <ul class="lista" id="favLista"></ul>
@@ -797,6 +844,116 @@
                 </div>
                 <ul class="lista" id="histLista"></ul>
                 <button type="button" class="discreto" id="histLimpar" hidden>Apagar todo o histórico</button>
+
+                <p class="info">Para levar favoritos, histórico e progresso para outro celular ou computador, use a <a href="#config">cópia de segurança em Configurações</a>.</p>
+            </section>
+
+            <!-- ==================== Configurações ==================== -->
+            <section class="page texto-pagina" id="page-config" hidden>
+                <h1>Configurações</h1>
+                <p class="info">As escolhas ficam guardadas neste aparelho.</p>
+
+                <h2>Leitura</h2>
+                <div class="cartao cfg-lista">
+                    <label class="cfg-item">
+                        <span class="cfg-texto"><strong>Nova Leitura pode trazer qualquer mensagem do tema</strong>
+                            <small>Nos temas com várias mensagens (por exemplo, as <em>Instruções dos Espíritos</em>), o sorteio pode abrir a 2ª, a 3ª, a 4ª… e não só a 1ª. Dá preferência às que você ainda não leu.</small></span>
+                        <input type="checkbox" class="chave" data-cfg="qualquerMensagem">
+                    </label>
+                    <div class="cfg-item">
+                        <span class="cfg-texto"><strong>Tamanho da letra</strong><small id="cfgLetraInfo"></small></span>
+                        <span class="cfg-botoes"><button type="button" id="cfgLetraMenor" aria-label="Diminuir a letra">A−</button><button type="button" id="cfgLetraMaior" aria-label="Aumentar a letra">A+</button></span>
+                    </div>
+                    <label class="cfg-item">
+                        <span class="cfg-texto"><strong>Velocidade da voz</strong><small>Para o botão ouvir (ler em voz alta).</small></span>
+                        <select id="cfgVoz">
+                            <option value="0.8">Devagar (0,8×)</option>
+                            <option value="1">Normal (1×)</option>
+                            <option value="1.2">Um pouco rápida (1,2×)</option>
+                            <option value="1.5">Rápida (1,5×)</option>
+                        </select>
+                    </label>
+                    <label class="cfg-item">
+                        <span class="cfg-texto"><strong>Voz em português</strong><small id="cfgVozPtInfo">As vozes instaladas no aparelho.</small></span>
+                        <select id="cfgVozPt"><option value="">Automática</option></select>
+                    </label>
+                    <label class="cfg-item">
+                        <span class="cfg-texto"><strong>Voz em francês</strong><small>Para o original de Allan Kardec (FR · Original).</small></span>
+                        <select id="cfgVozFr"><option value="">Automática</option></select>
+                    </label>
+                    <div class="cfg-item">
+                        <span class="cfg-texto"><strong>Experimentar a voz</strong><small>Ouça um trecho curto com a voz e a velocidade escolhidas.</small></span>
+                        <button type="button" id="cfgVozTeste"><span data-icon="play"></span> Ouvir</button>
+                    </div>
+                    <label class="cfg-item">
+                        <span class="cfg-texto"><strong>Destacar a palavra que está sendo lida</strong>
+                            <small>Ao tocar em ouvir (▶), cada palavra fica marcada no texto conforme a leitura anda. Algumas vozes não informam as palavras: nelas, só a frase é marcada.</small></span>
+                        <input type="checkbox" class="chave" data-cfg="destacarPalavra">
+                    </label>
+                    <label class="cfg-item">
+                        <span class="cfg-texto"><strong>Destacar a frase que está sendo lida</strong>
+                            <small>A frase inteira fica com fundo colorido enquanto é lida.</small></span>
+                        <input type="checkbox" class="chave" data-cfg="destacarFrase">
+                    </label>
+                    <label class="cfg-item">
+                        <span class="cfg-texto"><strong>Manter a tela acesa</strong><small>Enquanto o EvangLar estiver aberto.</small></span>
+                        <input type="checkbox" class="chave" id="optTelaAcesa" checked>
+                    </label>
+                </div>
+
+                <h2>Aparência</h2>
+                <div class="cartao cfg-lista">
+                    <label class="cfg-item">
+                        <span class="cfg-texto"><strong>Fundo que segue a hora do dia</strong>
+                            <small id="cfgFundoInfo">Tons de amanhecer, dia, entardecer e noite, conforme o relógio.</small></span>
+                        <input type="checkbox" class="chave" data-cfg="fundoDia">
+                    </label>
+                    <label class="cfg-item">
+                        <span class="cfg-texto"><strong>Tema</strong><small>Automático segue o tema do celular ou do computador.</small></span>
+                        <select id="cfgTema">
+                            <option value="auto">Automático</option>
+                            <option value="light">Claro</option>
+                            <option value="dark">Escuro</option>
+                        </select>
+                    </label>
+                    <label class="cfg-item">
+                        <span class="cfg-texto"><strong>Transições suaves</strong>
+                            <small>A leitura e as páginas aparecem deslizando devagar. Desligue se preferir sem movimento.</small></span>
+                        <input type="checkbox" class="chave" data-cfg="animacoes">
+                    </label>
+                </div>
+
+                <h2>Roteiro</h2>
+                <div class="cartao cfg-lista">
+                    <label class="cfg-item">
+                        <span class="cfg-texto"><strong>Duração prevista do encontro</strong>
+                            <small>O anel do cronômetro vai se fechando até este tempo.</small></span>
+                        <select data-cfg="duracao">
+                            <option value="20">20 minutos</option>
+                            <option value="30">30 minutos</option>
+                            <option value="45">45 minutos</option>
+                            <option value="60">1 hora</option>
+                        </select>
+                    </label>
+                    <label class="cfg-item">
+                        <span class="cfg-texto"><strong>Respiração guiada no minuto de silêncio</strong>
+                            <small>A tela escurece e um círculo cresce e diminui devagar: inspire… expire…</small></span>
+                        <input type="checkbox" class="chave" data-cfg="respiracao">
+                    </label>
+                </div>
+
+                <h2><span data-icon="download"></span> Cópia de segurança</h2>
+                <div class="cartao">
+                    <p>Guarde num arquivo os favoritos, o histórico, o progresso de leitura, o lembrete e estas configurações. Depois, abra o arquivo em outro celular ou computador (ou no outro endereço do EvangLar) para levar tudo junto.</p>
+                    <div class="botoes-linha">
+                        <button type="button" class="principal" id="cfgExportar"><span data-icon="download"></span> Salvar cópia</button>
+                        <button type="button" id="cfgImportar"><span data-icon="upload"></span> Abrir cópia</button>
+                        <input type="file" id="cfgArquivo" accept=".json,application/json" hidden>
+                    </div>
+                    <p class="info pequeno-info">Ao abrir uma cópia, os dados deste aparelho são substituídos pelos do arquivo.</p>
+                </div>
+
+                <p class="centro"><button type="button" class="discreto" id="cfgPadrao">Voltar às configurações padrão</button></p>
             </section>
 
             <!-- ==================== Sobre ==================== -->
@@ -815,7 +972,7 @@
                     <li><strong>Compartilhar com o grupo</strong>: manda um só link com a leitura e as duas mensagens que estão na tela. Quem abrir vê exatamente o mesmo — ideal para o Evangelho em grupo pela internet (WhatsApp, Meet, Zoom...).</li>
                     <li><strong>Pesquisar</strong> (tecla <kbd>/</kbd>): procura uma palavra ou frase nas leituras do Evangelho, em Minutos de Sabedoria e em Vida Feliz.</li>
                     <li><kbd>A−</kbd> / <kbd>A+</kbd> mudam o tamanho da letra; <kbd>F</kbd> liga a tela cheia.</li>
-                    <li>Em <strong>Opções</strong>: escolher capítulo e subtema à mão, incluir Prefácio, Introdução e preces em Nova Leitura, recomeçar o ciclo e manter a tela acesa.</li>
+                    <li>Em <strong>Opções</strong>: escolher capítulo e subtema à mão, incluir Prefácio, Introdução e preces em Nova Leitura e recomeçar o ciclo.</li>
                     <li>No canto da leitura e de cada mensagem: <strong>ouvir</strong> em voz alta (tecla <kbd>O</kbd>), guardar nos <strong>favoritos</strong>, <strong>compartilhar</strong> (WhatsApp e outros) e <strong>copiar</strong>.</li>
                     <li><strong>FR · Original</strong> (tecla <kbd>L</kbd>): mostra o mesmo trecho no original em francês de Allan Kardec (3ª edição, 1866, domínio público); toque em <strong>PT · Português</strong> para voltar.</li>
                     <li><strong>Modo TV</strong> (tecla <kbd>T</kbd>): letras grandes e fundo escuro, para a família ler junto na TV.</li>
@@ -823,6 +980,12 @@
                     <li><strong>Orações</strong> (na tela inicial, abaixo das mensagens): escolha na lista uma das orações do app (as do roteiro, as Orações da Manhã e da Noite e o Salmo 23); ela aparece numa caixa com botões para <strong>ouvir</strong>, <strong>compartilhar</strong> e <strong>copiar</strong>.</li>
                     <li>Ao compartilhar uma leitura, o texto começa com <em>O Evangelho Segundo o Espiritismo (Allan Kardec)</em> — ou <em lang="fr">L’Évangile selon le Spiritisme (Allan Kardec)</em> no original em francês — e termina com a referência completa; onde o aparelho permite, o ícone do EvangLar vai junto.</li>
                     <li><strong>Meu Evangelho</strong>: favoritos, histórico dos encontros e lembrete semanal (notificação e agenda do celular). Tudo fica guardado só neste aparelho.</li>
+                    <li><strong>↶ Voltar</strong> (tecla <kbd>B</kbd>), ao lado de Nova Leitura, e em cada quadro de mensagem: volta à leitura ou à mensagem que estava na tela antes.</li>
+                    <li>Ao <strong>ouvir</strong>, a frase e a palavra que estão sendo lidas ficam marcadas no texto.</li>
+                    <li><strong>Leitura do livro</strong> (em Meu Evangelho): quanto do livro já foi lido, <strong>Continuar o livro</strong> de onde parou e o mapa dos capítulos e das mensagens já lidos.</li>
+                    <li><strong>Roteiro</strong>: o anel do cronômetro vai se fechando até a duração prevista; no minuto de silêncio, respiração guiada.</li>
+                    <li><strong>Configurações</strong>: Nova Leitura com qualquer mensagem do tema, letra, voz (velocidade e tipo de voz), destaque da leitura, tela acesa, fundo que segue a hora do dia, tema, transições suaves e <strong>cópia de segurança</strong> dos dados.</li>
+                    <li>A <strong>casinha</strong> no canto de cima, à direita, volta para a tela inicial de qualquer página.</li>
                 </ul>
 
                 <div class="stats">
@@ -874,6 +1037,17 @@
         <button type="button" id="rotPillVoltar">Voltar ao roteiro</button>
     </div>
 
+    <!-- minuto de silêncio com respiração guiada (hub/meu.js; pode ser desligado em Configurações) -->
+    <div class="silencio-tela" id="silencioTela" role="dialog" aria-modal="true" aria-label="Minuto de silêncio" hidden>
+        <div class="respira">
+            <svg class="respira-anel" viewBox="0 0 36 36" aria-hidden="true"><circle class="anel-fundo" cx="18" cy="18" r="15.9155"/><circle class="anel-prog" id="silencioAnel" cx="18" cy="18" r="15.9155" pathLength="100"/></svg>
+            <span class="respira-circulo" aria-hidden="true"></span>
+            <span class="respira-texto" id="respiraTexto" aria-live="polite">Inspire…</span>
+        </div>
+        <p class="silencio-resta"><span id="silencioResta">60</span> s</p>
+        <p class="silencio-dica">Minuto de silêncio · toque em qualquer lugar para encerrar</p>
+    </div>
+
     <!-- relógio grande no canto, só no modo TV (o do topo some junto com a barra) -->
     <time class="relogio relogio-tv" aria-hidden="true"><span class="rel-ic" data-icon="clock"></span><span><span class="rel-hora"></span></span></time>
     <button class="sair-tv" id="sairTV" type="button" hidden>✕ Sair do modo TV</button>
@@ -883,16 +1057,17 @@
         <button class="principal" id="btn-update" type="button">Atualizar</button>
     </div>
 
-    <script src="hub/icons.js?v=1.029"></script>
-    <script src="dados/evangelho.js?v=1.029"></script>
-    <script src="dados/evangile.js?v=1.029"></script>
-    <script src="dados/mensagens.js?v=1.029"></script>
-    <script src="hub/hub.js?v=1.029"></script>
-    <script src="hub/leitura.js?v=1.029"></script>
-    <script src="hub/mensagens.js?v=1.029"></script>
-    <script src="hub/busca.js?v=1.029"></script>
-    <script src="hub/acoes.js?v=1.029"></script>
-    <script src="hub/meu.js?v=1.029"></script>
-    <script src="assets/combobox.js?v=1.029"></script>
+    <script src="hub/icons.js?v=1.030"></script>
+    <script src="dados/evangelho.js?v=1.030"></script>
+    <script src="dados/mensagens.js?v=1.030"></script>
+    <script src="hub/hub.js?v=1.030"></script>
+    <script src="hub/config.js?v=1.030"></script>
+    <script src="hub/leitura.js?v=1.030"></script>
+    <script src="hub/mensagens.js?v=1.030"></script>
+    <script src="hub/busca.js?v=1.030"></script>
+    <script src="hub/acoes.js?v=1.030"></script>
+    <script src="hub/meu.js?v=1.030"></script>
+    <script src="hub/progresso.js?v=1.030"></script>
+    <script src="assets/combobox.js?v=1.030"></script>
 </body>
 </html>

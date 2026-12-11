@@ -9,7 +9,7 @@
     const themeMeta = document.querySelector('meta[name="theme-color"]');
     const mobileQuery = window.matchMedia("(max-width: 860px)");
 
-    const APP_VERSION = "1.029";
+    const APP_VERSION = "1.030";
     $("app-version").textContent = `EvangLar · versão ${APP_VERSION}`;
 
     const storage = {
@@ -29,6 +29,7 @@
         "como-fazer": { el: $("page-como-fazer"), title: "Como fazer o Evangelho no Lar" },
         roteiro: { el: $("page-roteiro"), title: "Roteiro do Evangelho no Lar" },
         meu: { el: $("page-meu"), title: "Meu Evangelho no Lar" },
+        config: { el: $("page-config"), title: "Configurações" },
         sobre: { el: $("page-sobre"), title: "Sobre" },
     };
 
@@ -45,6 +46,8 @@
         $("topbar-title").textContent = PAGES[name].title;
         document.title = name === "leitura" ? "Evangelho no Lar" : `${PAGES[name].title} · EvangLar`;
         marcaMenu(name);
+        // botão da casinha no topo: só fora da tela principal
+        $("btn-inicio").hidden = name === "leitura";
     };
 
     const route = () => {
@@ -95,6 +98,7 @@
         const label = t === "dark" ? "Mudar para tema claro" : "Mudar para tema escuro";
         $("btn-theme").title = label;
         $("btn-theme").setAttribute("aria-label", label);
+        document.dispatchEvent(new CustomEvent("evlar:tema"));
     };
     $("btn-theme").addEventListener("click", () => {
         const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
@@ -104,6 +108,17 @@
     window.matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", (e) => {
         if (!storage.get("evlar.tema")) applyTheme(e.matches ? "dark" : "light");
     });
+
+    // Configurações (hub/config.js): "auto" segue o tema do aparelho.
+    window.EVLAR_TEMA = {
+        atual: () => storage.get("evlar.tema") || "auto",
+        escolhe(t) {
+            if (t === "auto") {
+                try { localStorage.removeItem("evlar.tema"); } catch { /* indisponível */ }
+                applyTheme(window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+            } else { storage.set("evlar.tema", t); applyTheme(t); }
+        },
+    };
 
     // ---------- efeito lanterna ----------
     const glowBtn = $("btn-glow");

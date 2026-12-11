@@ -60,6 +60,22 @@
   }
 
   // ---------- sorteio ----------
+  const aleatorio = (n) => {
+    const arr = new Uint32Array(1);
+    (window.crypto || window.msCrypto).getRandomValues(arr);
+    return arr[0] % n;
+  };
+  // Configurações → "Nova Leitura pode trazer qualquer mensagem do tema": sorteia também a mensagem
+  // (2ª, 3ª, 4ª...), dando preferência às que ainda não foram lidas (progresso, hub/progresso.js).
+  function blocoSorteado(s) {
+    const n = s.sec.blocos.length;
+    if (n < 2 || !window.EVLAR_CONFIG?.get('qualquerMensagem')) return 0;
+    const lidos = new Set((store.get('progresso', {}) || {}).t || []);
+    const todos = Array.from({ length: n }, (_, i) => i);
+    const naoLidos = todos.filter((i) => !lidos.has(s.id + '.' + i));
+    const pool = naoLidos.length ? naoLidos : todos;
+    return pool[aleatorio(pool.length)];
+  }
   function sortear(lista, chaveHist) {
     if (!lista.length) return null;
     let hist = store.get(chaveHist, []);
@@ -71,9 +87,7 @@
     }
     const atual = estado.secao && estado.secao.id;
     if (pool.length > 1) pool = pool.filter((s) => s.id !== atual);
-    const arr = new Uint32Array(1);
-    (window.crypto || window.msCrypto).getRandomValues(arr);
-    const escolhido = pool[arr[0] % pool.length];
+    const escolhido = pool[aleatorio(pool.length)];
     hist.push(escolhido.id);
     store.set(chaveHist, hist);
     return escolhido;
@@ -122,7 +136,25 @@
   }
 
   // ---------- texto original em francês (dados/evangile.js) ----------
-  const F = window.EVANGILE || (typeof EVANGILE !== 'undefined' ? EVANGILE : null);
+  // O arquivo (840 KB) só é baixado quando se pede o original (botão FR · Original ou tecla L).
+  const pegaF = () => window.EVANGILE || (typeof EVANGILE !== 'undefined' ? EVANGILE : null);
+  let F = pegaF();
+  let carregandoF = null;
+  function carregaFrances() {
+    if (F) return Promise.resolve(F);
+    if (!carregandoF) {
+      carregandoF = new Promise((ok, erro) => {
+        const meta = document.querySelector('meta[name="evlar-frances"]');
+        const sc = document.createElement('script');
+        sc.src = meta ? meta.content : 'dados/evangile.js';
+        sc.onload = () => { F = pegaF(); if (F) ok(F); else { carregandoF = null; erro(); } };
+        sc.onerror = () => { carregandoF = null; sc.remove(); erro(); };
+        document.head.appendChild(sc);
+      });
+      atualizaBotaoIdioma();
+    }
+    return carregandoF;
+  }
   const faixaItens = (s) => {
     const m = String(s || '').match(/^(\d+)(?:\s*a\s*(\d+))?$/);
     if (!m) return [];
@@ -181,24 +213,42 @@
       titulo: t ? t.replace(/\.$/, '') : sec.titulo,
     };
   }
-  let idioma = F && store.get('idioma', 'pt') === 'fr' ? 'fr' : 'pt';
+  let idioma = store.get('idioma', 'pt') === 'fr' ? 'fr' : 'pt';
   function atualizaBotaoIdioma() {
     const bt = $('btnIdioma');
     if (!bt) return;
-    bt.hidden = !F;
-    bt.textContent = idioma === 'fr' ? 'PT · Português' : 'FR · Original';
+    bt.hidden = false;
+    const esperando = idioma === 'fr' && !F && carregandoF;
+    bt.disabled = !!esperando;
+    bt.textContent = esperando ? 'Carregando o original…' : idioma === 'fr' ? 'PT · Português' : 'FR · Original';
     bt.title = idioma === 'fr' ? 'Voltar ao texto em português (atalho: L)' : 'Ver o texto original em francês, de Allan Kardec (atalho: L)';
     bt.setAttribute('aria-pressed', String(idioma === 'fr'));
   }
   function trocaIdioma() {
-    if (!F) return;
+    if (idioma === 'fr' && carregandoF && !F) return;     // já está baixando
     idioma = idioma === 'fr' ? 'pt' : 'fr';
     store.set('idioma', idioma);
+    if (idioma === 'fr' && !F) { carregaOriginal(); return; }
     atualizaBotaoIdioma();
-    if (estado.secao) mostrar(estado.secao, estado.bloco);
+    if (estado.secao) mostrar(estado.secao, estado.bloco, 'idioma');
+  }
+  function carregaOriginal() {
+    carregaFrances().then(() => {
+      atualizaBotaoIdioma();
+      if (estado.secao) mostrar(estado.secao, estado.bloco, 'idioma');
+    }, () => {
+      idioma = 'pt';
+      store.set('idioma', 'pt');
+      atualizaBotaoIdioma();
+      window.EVLAR_ACOES?.aviso('Não foi possível abrir o original em francês (sem internet?). Tente de novo.');
+    });
   }
 
   const estado = { secao: null, bloco: 0 };
+  // Leituras que já estiveram na tela, para o botão "Voltar" (só nesta visita).
+  const pilha = [];
+  const chave = (s, b) => s.id + '.' + b;
+  function atualizaVoltar() { $('btnVoltar').disabled = !pilha.length; }
 
   function nomeParte(s) {
     if (ehPrece(s)) return 'Coletânea de Preces';
@@ -214,8 +264,14 @@
     return s.sec.parte === 'instrucoes' ? 'Instructions des Esprits' : 'L’Évangile et les commentaires d’Allan Kardec';
   }
 
-  function mostrar(secao, bloco) {
-    estado.secao = secao; estado.bloco = bloco || 0;
+  // origem: sorteio, prece, seq (trecho anterior/próximo), autor, manual, endereco, busca, livro, voltar, idioma
+  function mostrar(secao, bloco, origem, dir) {
+    bloco = bloco || 0;
+    if (estado.secao && origem !== 'voltar' && origem !== 'idioma' && chave(estado.secao, estado.bloco) !== chave(secao, bloco)) {
+      pilha.push({ s: estado.secao, b: estado.bloco });
+      if (pilha.length > 50) pilha.shift();
+    }
+    estado.secao = secao; estado.bloco = bloco;
     const { cap, sec } = secao;
     const blocos = sec.blocos;
     const b = blocos[estado.bloco];
@@ -287,13 +343,21 @@
       (fr
         ? '<p><span class="ref-rotulo">Texto original:</span> <em lang="fr">L’Évangile selon le Spiritisme</em>, 3ª edição (1866), domínio público. Texto digital da Union Spirite Française et Francophone.</p>'
         : '<p><span class="ref-rotulo">Tradução da 3ª edição por:</span> Guillon Ribeiro.</p>') +
-      (idioma === 'fr' && !fr ? '<p class="info">Este trecho não foi encontrado no original em francês; mostrando em português.</p>' : '') +
+      (idioma === 'fr' && !fr && F ? '<p class="info">Este trecho não foi encontrado no original em francês; mostrando em português.</p>' : '') +
       '</footer>';
 
     leitura.classList.remove('vazia');
     leitura.innerHTML = html;
     leitura.querySelectorAll('.autores button').forEach((bt) =>
-      bt.addEventListener('click', () => mostrar(secao, +bt.dataset.b)));
+      bt.addEventListener('click', () => mostrar(secao, +bt.dataset.b, 'autor', +bt.dataset.b > estado.bloco ? 1 : -1)));
+    // transição suave (desligável em Configurações): desliza para o lado no trecho anterior/próximo
+    if (origem !== 'idioma') {
+      leitura.classList.remove('entra', 'entra-dir', 'entra-esq');
+      void leitura.offsetWidth;
+      leitura.classList.add(dir > 0 ? 'entra-dir' : dir < 0 ? 'entra-esq' : 'entra');
+    }
+    atualizaVoltar();
+    if (idioma === 'fr' && !F && !carregandoF) carregaOriginal();
 
     const doCap = SEQ.filter((x) => x.s.cap === cap);
     $('navSeq').hidden = false;
@@ -312,7 +376,7 @@
 
     sincronizaSelects();
     atualizaInfo();
-    document.dispatchEvent(new CustomEvent('evlar:leitura'));
+    document.dispatchEvent(new CustomEvent('evlar:leitura', { detail: { origem: origem || '', id: secao.id, bloco: estado.bloco } }));
   }
 
   // "Chapitre XVI – On ne peut servir Dieu et Mammon, no 6" (referência em francês).
@@ -353,7 +417,7 @@
     if (!estado.secao) return;
     const x = SEQ[posSeq[estado.secao.id + '.' + estado.bloco] + d];
     if (!x) return;
-    mostrar(x.s, x.b);
+    mostrar(x.s, x.b, 'seq', d);
     leitura.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
@@ -381,7 +445,7 @@
   }
   selCap.addEventListener('change', encheSecoes);
   encheSecoes();
-  $('btnAbrir').addEventListener('click', () => { const s = porId[selSec.value]; if (s) mostrar(s, 0); });
+  $('btnAbrir').addEventListener('click', () => { const s = porId[selSec.value]; if (s) mostrar(s, 0, 'manual'); });
 
   // ---------- botões ----------
   // Ícone do título: o livro passa as páginas quando uma leitura é escolhida.
@@ -396,14 +460,26 @@
     tFolha = setTimeout(() => el.classList.remove('folheando'), 2000);
   }
   $('btnSortear').addEventListener('click', () => {
-    const s = sortear(elegiveis(), 'lidos'); if (s) { mostrar(s, 0); folhear(); }
+    const s = sortear(elegiveis(), 'lidos'); if (s) { mostrar(s, blocoSorteado(s), 'sorteio'); folhear(); }
   });
   $('btnPrece').addEventListener('click', () => {
-    const s = sortear(precesElegiveis(), 'precesLidas'); if (s) { mostrar(s, 0); folhear(); }
+    const s = sortear(precesElegiveis(), 'precesLidas'); if (s) { mostrar(s, blocoSorteado(s), 'prece'); folhear(); }
   });
   $('btnAbrir').addEventListener('click', folhear);
   // usado pela busca (hub/busca.js)
-  window.EVLAR_LEITURA = { secoes: SECOES, atual, abrir(id, bloco) { const s = porId[id]; if (s) { mostrar(s, bloco || 0); folhear(); } } };
+  // usado também pelo progresso (hub/progresso.js)
+  window.EVLAR_LEITURA = {
+    secoes: SECOES, seq: SEQ, capitulos: D.capitulos, atual,
+    abrir(id, bloco, origem) { const s = porId[id]; if (s) { mostrar(s, bloco || 0, origem || 'busca'); folhear(); } },
+  };
+  // Voltar: a leitura que estava na tela antes (sorteada, do livro, da busca...).
+  function voltar() {
+    const x = pilha.pop();
+    if (!x) return;
+    mostrar(x.s, x.b, 'voltar', -1);
+    folhear();
+  }
+  $('btnVoltar').addEventListener('click', voltar);
   $('btnSeqAnt').addEventListener('click', () => seguir(-1));
   $('btnSeqProx').addEventListener('click', () => seguir(1));
   $('btnLimpar').addEventListener('click', () => { store.set('lidos', []); store.set('precesLidas', []); atualizaInfo(); });
@@ -446,6 +522,7 @@
     else if (k === 'p' || k === 'P') $('btnPrece').click();
     else if (k === 'f' || k === 'F') telaCheia();
     else if (k === 'l' || k === 'L') trocaIdioma();
+    else if (k === 'b' || k === 'B') voltar();
     else if (k === 'Escape' && document.body.classList.contains('tela-cheia')) telaCheia();
   });
 
@@ -457,7 +534,7 @@
     if (!h) return false;
     const [id, b] = h.split('.');
     if (!porId[id]) return false;
-    mostrar(porId[id], Math.min(+b || 0, porId[id].sec.blocos.length - 1));
+    mostrar(porId[id], Math.min(+b || 0, porId[id].sec.blocos.length - 1), 'endereco');
     return true;
   }
   window.addEventListener('hashchange', abrePeloEndereco);

@@ -36,9 +36,17 @@
         pontos.appendChild(li);
     });
 
+    const cfg = (k) => window.EVLAR_CONFIG?.get(k);
     function mostraTempo() {
         const t = mmss(segundos());
         $("rotTempo").textContent = t;
+        // anel que vai se fechando até a duração prevista (Configurações)
+        const meta = Number(cfg("duracao")) || 30;
+        const frac = segundos() / (meta * 60);
+        $("rotAnel").style.strokeDashoffset = String(100 - Math.min(1, frac) * 100);
+        $("rotCronometro").classList.toggle("passou", frac >= 1);
+        $("rotCronometro").title = `${Math.floor(segundos() / 60)} de ${meta} minutos previstos (mude a duração em Configurações)`;
+        $("rotMeta").textContent = `/ ${meta} min`;
         const bc = $("rotCrono");
         const rotulo = rot.rodando ? "Pausar" : rot.acumulado ? "Continuar" : "Iniciar";
         if (bc.dataset.rotulo !== rotulo) {
@@ -156,21 +164,40 @@
             setTimeout(() => ctx.close(), 2500);
         } catch { /* sem som */ }
     }
+    // Respiração guiada (Configurações): a tela escurece, o círculo cresce (inspire) e diminui (expire) a cada 4 s
+    // e o anel em volta vai se fechando até completar o minuto.
+    const tela = $("silencioTela");
+    function mostraSilencio(resta) {
+        $("silencioResta").textContent = String(resta);
+        $("silencioAnel").style.strokeDashoffset = String((resta / 60) * 100);
+        $("respiraTexto").textContent = Math.floor((60 - resta) / 4) % 2 ? "Expire…" : "Inspire…";
+    }
     function paraSilencio() {
         clearInterval(silencio); silencio = 0;
         $("rotSilencio").textContent = "Iniciar 1 minuto de silêncio";
+        if (!tela.hidden) { tela.hidden = true; $("rotSilencio").focus?.(); }
     }
     $("rotSilencio").addEventListener("click", () => {
         if (silencio) { paraSilencio(); return; }
         let resta = 60;
         const b = $("rotSilencio");
         b.textContent = `Silêncio… ${resta}s (tocar para parar)`;
+        if (cfg("respiracao") !== false) {
+            mostraSilencio(resta);
+            tela.hidden = false;
+            tela.focus?.();
+        }
         silencio = setInterval(() => {
             resta--;
             if (resta <= 0) { paraSilencio(); sininho(); return; }
             b.textContent = `Silêncio… ${resta}s (tocar para parar)`;
+            if (!tela.hidden) mostraSilencio(resta);
         }, 1000);
     });
+    tela.tabIndex = -1;
+    tela.addEventListener("click", paraSilencio);
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !tela.hidden) paraSilencio(); });
+    document.addEventListener("evlar:config", mostraTempo);
 
     document.addEventListener("evlar:leitura", () => { preencheLeitura(); preencheFim(); });
     document.addEventListener("evlar:mensagem", preencheMensagens);
