@@ -232,6 +232,22 @@
         if (r) CSS.highlights.set("evlar-palavra", new Highlight(r));
     }
 
+    // Para estimar a palavra falada quando a voz não informa: cada letra pesa 1 e as pausas
+    // da pontuação pesam mais; o ritmo (peso por segundo, na velocidade 1×) vai sendo medido.
+    let ritmoAtual = Number(store.get("vozRitmo", 15)) || 15;
+    const ritmoVoz = () => ritmoAtual;
+    function pesos(t) {
+        const palavras = [];
+        let p = 0, dentro = false;
+        for (let c = 0; c < t.length; c++) {
+            const ch = t[c];
+            if (LETRA.test(ch)) { if (!dentro) palavras.push({ c, p }); dentro = true; p += 1; continue; }
+            dentro = false;
+            p += /[.!?…]/.test(ch) ? 7 : /[,;:—–]/.test(ch) ? 4 : /\s/.test(ch) ? 1 : 0.5;
+        }
+        return { palavras, total: p };
+    }
+
     // Frases curtas: alguns navegadores param de falar no meio de textos longos.
     function junta(partes, max) {
         const out = []; let cur = "";
@@ -275,10 +291,41 @@
         u.lang = it.el?.closest("[lang]:not(html)")?.lang === "fr" ? "fr-FR" : "pt-BR";
         u.rate = veloc;
         const v = vozPara(u.lang); if (v) u.voice = v;
-        const segue = () => { if (sessao === s && s.u === u) { s.idx++; fala(); } };
+        // palavra por palavra: a voz informa cada palavra (onboundary); quando não informa
+        // (vozes do Android, por exemplo), a palavra é estimada pelo tempo, no ritmo medido da voz.
+        const vale = () => sessao === s && s.u === u;
+        let real = false, relogio = 0, t0 = 0;
+        const ritmo = pesos(it.texto);
+        const estima = () => {
+            if (real || !vale()) return;
+            const pos = ((performance.now() - t0) / 1000) * ritmoVoz() * veloc;
+            let i = 0;
+            while (i + 1 < ritmo.palavras.length && ritmo.palavras[i + 1].p <= pos) i++;
+            marcaPalavra(it, ritmo.palavras[i].c);
+            const prox = ritmo.palavras[i + 1];
+            if (prox) relogio = setTimeout(estima, Math.max(30, ((prox.p - pos) / (ritmoVoz() * veloc)) * 1000));
+        };
+        u.onstart = () => {
+            t0 = performance.now();
+            if (temMarcaTexto && ritmo.palavras.length && cfg("destacarPalavra") !== false) relogio = setTimeout(estima, 120);
+        };
+        u.onboundary = (e) => {
+            if (!vale() || (e.name && e.name !== "word")) return;
+            if (!real) { real = true; clearTimeout(relogio); }
+            marcaPalavra(it, e.charIndex);
+        };
+        const segue = (e) => {
+            clearTimeout(relogio);
+            if (!vale()) return;
+            // aprende o ritmo desta voz (só quando a frase foi falada inteira)
+            const dur = (performance.now() - t0) / 1000;
+            if (e?.type === "end" && t0 && dur > 1 && ritmo.total > 20) {
+                const medido = ritmo.total / dur / veloc;
+                if (medido > 4 && medido < 40) { ritmoAtual = ritmoAtual * 0.6 + medido * 0.4; store.set("vozRitmo", ritmoAtual); }
+            }
+            s.idx++; fala();
+        };
         u.onend = segue; u.onerror = segue;
-        // palavra por palavra (nem toda voz informa: nessas, fica só a frase marcada)
-        u.onboundary = (e) => { if (sessao === s && s.u === u && (!e.name || e.name === "word")) marcaPalavra(it, e.charIndex); };
         s.u = u;
         speechSynthesis.speak(u);
     }
