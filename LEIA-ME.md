@@ -95,7 +95,8 @@ node ferramentas/ingles.js                # confere as partes e grava dados/gosp
 ```
 Mensagens — Node.js, a partir do widget de mensagens aleatórias do WordPress:
 ```
-node ferramentas/mensagens.js "widget.txt" dados/mensagens.js
+node ferramentas/mensagens.js "widget.txt" dados/mensagens.js   # uma mensagem por linha, agrupadas por livro
+node ferramentas/mensagens.js --formatar dados/mensagens.js   # só reorganiza o arquivo existente
 ```
 Ícones — Python com Pillow: `python ferramentas/icones.py assets/icons`
 
