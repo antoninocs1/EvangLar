@@ -13,7 +13,7 @@
         destacarFrase: true,       // marca a frase lida em voz alta
         respiracao: true,          // respiração guiada no minuto de silêncio
         duracao: 30,               // minutos previstos para o encontro (anel do cronômetro)
-        vozPt: "", vozFr: "",      // nome da voz escolhida ("" = automática)
+        vozPt: "", vozFr: "", vozEn: "",      // nome da voz escolhida ("" = automática)
     };
     const le = () => { try { return JSON.parse(localStorage.getItem("evlar.config") || "{}") || {}; } catch { return {}; } };
     let cfg = { ...PADRAO, ...le() };

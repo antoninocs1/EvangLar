@@ -38,10 +38,9 @@
         c.querySelectorAll(".selo").forEach((s) => { if (s.nextSibling) s.after(" · "); });   // "… Allan Kardec · item 6"
         return limpa(c.textContent);
     }
-    // Título e autor no início (em francês quando o original está na tela); a referência completa vem no fim.
-    const leituraEmFrances = () => !!$("leitura").querySelector('[lang="fr"]');
-    const obraLeitura = () => (leituraEmFrances()
-        ? "L’Évangile selon le Spiritisme (Allan Kardec)"
+    // Título e autor no início (em francês ou inglês quando esse texto está na tela); a referência completa vem no fim.
+    const obraLeitura = () => ($("leitura").querySelector('.texto-fr[lang="fr"]') ? "L’Évangile selon le Spiritisme (Allan Kardec)"
+        : $("leitura").querySelector('.texto-fr[lang="en"]') ? "The Gospel According to Spiritism (Allan Kardec)"
         : "O Evangelho Segundo o Espiritismo (Allan Kardec)");
     const textoLeitura = () => [obraLeitura(), ...elementosLeitura().map(textoDe)].filter(Boolean).join("\n\n");
     const q = (box, sel) => limpa(box.querySelector(sel)?.textContent);
@@ -155,14 +154,15 @@
     let sessao = null;   // { bt, caixa, itens: [{ el, texto }], idx, u }
 
     const cfg = (k) => window.EVLAR_CONFIG?.get(k);
-    // Voz do idioma do trecho (português; francês no texto original): a escolhida em Configurações ou a automática.
+    // Voz do idioma do trecho (português; francês no original; inglês na tradução): a escolhida em Configurações ou a automática.
     const vozPara = (lang) => {
         const vs = speechSynthesis.getVoices();
-        const fr = lang.startsWith("fr");
-        const escolhida = cfg(fr ? "vozFr" : "vozPt");
+        const l = lang.slice(0, 2);
+        const escolhida = cfg(l === "fr" ? "vozFr" : l === "en" ? "vozEn" : "vozPt");
         const v = escolhida && vs.find((x) => x.name === escolhida);
         if (v) return v;
-        if (fr) return vs.find((x) => /^fr[-_]FR$/i.test(x.lang)) || vs.find((x) => /^fr/i.test(x.lang)) || null;
+        if (l === "fr") return vs.find((x) => /^fr[-_]FR$/i.test(x.lang)) || vs.find((x) => /^fr/i.test(x.lang)) || null;
+        if (l === "en") return vs.find((x) => /^en[-_]US$/i.test(x.lang)) || vs.find((x) => /^en/i.test(x.lang)) || null;
         return vs.find((x) => /^pt[-_]BR$/i.test(x.lang)) || vs.find((x) => /^pt/i.test(x.lang)) || null;
     };
     if (temVoz) speechSynthesis.getVoices();   // começa a carregar as vozes
@@ -288,7 +288,8 @@
         localiza(s, it);
         marcaFrase(it);
         const u = new SpeechSynthesisUtterance(it.texto);
-        u.lang = it.el?.closest("[lang]:not(html)")?.lang === "fr" ? "fr-FR" : "pt-BR";
+        const lg = it.el?.closest("[lang]:not(html)")?.lang;
+        u.lang = lg === "fr" ? "fr-FR" : lg === "en" ? "en-US" : "pt-BR";
         u.rate = veloc;
         const v = vozPara(u.lang); if (v) u.voice = v;
         // palavra por palavra: a voz informa cada palavra (onboundary); quando não informa
@@ -365,11 +366,11 @@
     // ---------- Configurações: escolher a voz (as instaladas no aparelho) e experimentar ----------
     function listaVozes() {
         if (!temVoz) {
-            document.querySelectorAll("#cfgVozPt, #cfgVozFr, #cfgVozTeste, #cfgVoz").forEach((el) => { const item = el.closest(".cfg-item"); if (item) item.hidden = true; });
+            document.querySelectorAll("#cfgVozPt, #cfgVozFr, #cfgVozEn, #cfgVozTeste, #cfgVoz").forEach((el) => { const item = el.closest(".cfg-item"); if (item) item.hidden = true; });
             return;
         }
         const vs = speechSynthesis.getVoices();
-        [["cfgVozPt", /^pt/i, "vozPt"], ["cfgVozFr", /^fr/i, "vozFr"]].forEach(([id, re, k]) => {
+        [["cfgVozPt", /^pt/i, "vozPt"], ["cfgVozFr", /^fr/i, "vozFr"], ["cfgVozEn", /^en/i, "vozEn"]].forEach(([id, re, k]) => {
             const sel = $(id);
             if (!sel) return;
             const daLingua = vs.filter((v) => re.test(v.lang)).sort((a, b) => a.lang.localeCompare(b.lang) || a.name.localeCompare(b.name));
@@ -387,7 +388,7 @@
     }
     if (temVoz) speechSynthesis.addEventListener?.("voiceschanged", listaVozes);
     listaVozes();
-    [["cfgVozPt", "vozPt"], ["cfgVozFr", "vozFr"]].forEach(([id, k]) => $(id)?.addEventListener("change", (e) => window.EVLAR_CONFIG?.set(k, e.target.value)));
+    [["cfgVozPt", "vozPt"], ["cfgVozFr", "vozFr"], ["cfgVozEn", "vozEn"]].forEach(([id, k]) => $(id)?.addEventListener("change", (e) => window.EVLAR_CONFIG?.set(k, e.target.value)));
     $("cfgVozTeste")?.addEventListener("click", () => {
         if (!temVoz) return;
         parar();

@@ -34,10 +34,12 @@
             if (cfg.animacoes === false) document.documentElement.classList.add("sem-anim");
         })();
     </script>
-    <!-- original em francês: só é baixado quando se toca em "FR · Original" (hub/leitura.js) -->
-    <meta name="evlar-frances" content="dados/evangile.js?v=1.031">
-    <link rel="stylesheet" href="hub/hub.css?v=1.031">
-    <link rel="stylesheet" href="assets/combobox.css?v=1.031">
+    <!-- original em francês: só é baixado quando se escolhe "FR · Original" na lista de idioma (hub/leitura.js) -->
+    <meta name="evlar-frances" content="dados/evangile.js?v=1.032">
+    <!-- tradução inglesa (IA, a partir do original francês): só é baixada quando se escolhe "EN · English" -->
+    <meta name="evlar-ingles" content="dados/gospel.js?v=1.032">
+    <link rel="stylesheet" href="hub/hub.css?v=1.032">
+    <link rel="stylesheet" href="assets/combobox.css?v=1.032">
 </head>
 <body>
     <div class="app">
@@ -226,7 +228,11 @@
                     <button id="btnMenor" title="Diminuir letra">A−</button>
                     <button id="btnMaior" title="Aumentar letra">A+</button>
                     <button id="btnTela" title="Tela cheia (atalho: F)">Tela cheia</button>
-                    <button id="btnIdioma" title="Ver o texto original em francês, de Allan Kardec (atalho: L)" aria-pressed="false" hidden>FR · Original</button>
+                    <select id="selIdioma" aria-label="Idioma do texto" title="Idioma do texto da leitura: português, original francês de Allan Kardec ou inglês (tradução por IA, sem revisão). Atalhos: L francês, E inglês">
+                        <option value="pt">PT · Português</option>
+                        <option value="fr">FR · Original</option>
+                        <option value="en" lang="en">EN · English</option>
+                    </select>
                     <button id="btnTV" title="Letras grandes e fundo escuro, para mostrar na TV (atalho: T)"><span data-icon="tv"></span> Modo TV</button>
                     <button id="btnVoz" title="Velocidade da leitura em voz alta">Voz 1×</button>
                     <button id="btnGrupo" title="Um só link com a leitura e as duas mensagens que estão na tela, para mandar ao grupo (WhatsApp, reunião online...)"><span data-icon="share"></span> Compartilhar com o grupo</button>
@@ -881,6 +887,10 @@
                         <span class="cfg-texto"><strong>Voz em francês</strong><small>Para o original de Allan Kardec (FR · Original).</small></span>
                         <select id="cfgVozFr"><option value="">Automática</option></select>
                     </label>
+                    <label class="cfg-item">
+                        <span class="cfg-texto"><strong>Voz em inglês</strong><small>Para a tradução inglesa (EN · English).</small></span>
+                        <select id="cfgVozEn"><option value="">Automática</option></select>
+                    </label>
                     <div class="cfg-item">
                         <span class="cfg-texto"><strong>Experimentar a voz</strong><small>Ouça um trecho curto com a voz e a velocidade escolhidas.</small></span>
                         <button type="button" id="cfgVozTeste"><span data-icon="play"></span> Ouvir</button>
@@ -974,7 +984,8 @@
                     <li><kbd>A−</kbd> / <kbd>A+</kbd> mudam o tamanho da letra; <kbd>F</kbd> liga a tela cheia.</li>
                     <li>Em <strong>Opções</strong>: escolher capítulo e subtema à mão, incluir Prefácio, Introdução e preces em Nova Leitura e recomeçar o ciclo.</li>
                     <li>No canto da leitura e de cada mensagem: <strong>ouvir</strong> em voz alta (tecla <kbd>O</kbd>), guardar nos <strong>favoritos</strong>, <strong>compartilhar</strong> (WhatsApp e outros) e <strong>copiar</strong>.</li>
-                    <li><strong>FR · Original</strong> (tecla <kbd>L</kbd>): mostra o mesmo trecho no original em francês de Allan Kardec (3ª edição, 1866, domínio público); toque em <strong>PT · Português</strong> para voltar.</li>
+                    <li><strong>FR · Original</strong> (na lista de idioma, ou tecla <kbd>L</kbd>): mostra o mesmo trecho no original em francês de Allan Kardec (3ª edição, 1866, domínio público); escolha <strong>PT · Português</strong> para voltar.</li>
+                    <li><strong>EN · English</strong> (na lista de idioma, ou tecla <kbd>E</kbd>): o mesmo trecho em inglês, numa tradução feita com inteligência artificial a partir do original francês (não há tradução inglesa em domínio público); ainda não foi revisada.</li>
                     <li><strong>Modo TV</strong> (tecla <kbd>T</kbd>): letras grandes e fundo escuro, para a família ler junto na TV.</li>
                     <li><strong>Roteiro</strong>: os passos do Evangelho no Lar, da prece inicial à prece final, com cronômetro (▶ iniciar/pausar, voltar, adiantar e ■ parar, acima da linha dos passos; ele só começa quando você pedir) e minuto de silêncio. As sugestões de prece inicial e final ficam em sub-abas numeradas (1, 2, 3...). Na prece inicial e na final, as orações (Pai Nosso, Ave Maria, Prece de Cáritas, Oração de São Francisco...) ficam numa lista de escolha; a escolhida aparece numa caixa, com botões para <strong>ouvir</strong>, <strong>compartilhar</strong> e <strong>copiar</strong>.</li>
                     <li><strong>Orações</strong> (na tela inicial, abaixo das mensagens): escolha na lista uma das orações do app (as do roteiro, as Orações da Manhã e da Noite e o Salmo 23); ela aparece numa caixa com botões para <strong>ouvir</strong>, <strong>compartilhar</strong> e <strong>copiar</strong>.</li>
@@ -998,7 +1009,8 @@
                 <h2>Fontes</h2>
                 <ul>
                     <li><em>O Evangelho Segundo o Espiritismo</em> — Allan Kardec. Tradução da 3ª edição por: Guillon Ribeiro (FEB). Versão digital de Ery Lopes (2007).</li>
-                    <li lang="fr"><em>L’Évangile selon le Spiritisme</em> — Allan Kardec. 3<sup>e</sup> édition (1866), domaine public. Texte numérique de l’Union Spirite Française et Francophone. <span lang="pt-BR">(original em francês, usado no botão <strong>FR · Original</strong>)</span></li>
+                    <li lang="fr"><em>L’Évangile selon le Spiritisme</em> — Allan Kardec. 3<sup>e</sup> édition (1866), domaine public. Texte numérique de l’Union Spirite Française et Francophone. <span lang="pt-BR">(original em francês: <strong>FR · Original</strong> na lista de idioma)</span></li>
+                    <li lang="en"><em>The Gospel According to Spiritism</em> — Allan Kardec. English translation made with artificial intelligence from the 3rd French edition (1866), not reviewed. <span lang="pt-BR">(<strong>EN · English</strong> na lista de idioma)</span></li>
                     <li><em>Minutos de Sabedoria</em> — C. Torres Pastorino.</li>
                     <li><em>Vida Feliz</em> — Joanna de Ângelis (Espírito), psicografia de Divaldo Pereira Franco.</li>
                 </ul>
@@ -1057,17 +1069,17 @@
         <button class="principal" id="btn-update" type="button">Atualizar</button>
     </div>
 
-    <script src="hub/icons.js?v=1.031"></script>
-    <script src="dados/evangelho.js?v=1.031"></script>
-    <script src="dados/mensagens.js?v=1.031"></script>
-    <script src="hub/hub.js?v=1.031"></script>
-    <script src="hub/config.js?v=1.031"></script>
-    <script src="hub/leitura.js?v=1.031"></script>
-    <script src="hub/mensagens.js?v=1.031"></script>
-    <script src="hub/busca.js?v=1.031"></script>
-    <script src="hub/acoes.js?v=1.031"></script>
-    <script src="hub/meu.js?v=1.031"></script>
-    <script src="hub/progresso.js?v=1.031"></script>
-    <script src="assets/combobox.js?v=1.031"></script>
+    <script src="hub/icons.js?v=1.032"></script>
+    <script src="dados/evangelho.js?v=1.032"></script>
+    <script src="dados/mensagens.js?v=1.032"></script>
+    <script src="hub/hub.js?v=1.032"></script>
+    <script src="hub/config.js?v=1.032"></script>
+    <script src="hub/leitura.js?v=1.032"></script>
+    <script src="hub/mensagens.js?v=1.032"></script>
+    <script src="hub/busca.js?v=1.032"></script>
+    <script src="hub/acoes.js?v=1.032"></script>
+    <script src="hub/meu.js?v=1.032"></script>
+    <script src="hub/progresso.js?v=1.032"></script>
+    <script src="assets/combobox.js?v=1.032"></script>
 </body>
 </html>

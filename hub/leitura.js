@@ -135,25 +135,37 @@
     return html;
   }
 
-  // ---------- texto original em francês (dados/evangile.js) ----------
-  // O arquivo (840 KB) só é baixado quando se pede o original (botão FR · Original ou tecla L).
-  const pegaF = () => window.EVANGILE || (typeof EVANGILE !== 'undefined' ? EVANGILE : null);
-  let F = pegaF();
-  let carregandoF = null;
-  function carregaFrances() {
-    if (F) return Promise.resolve(F);
-    if (!carregandoF) {
-      carregandoF = new Promise((ok, erro) => {
-        const meta = document.querySelector('meta[name="evlar-frances"]');
+  // ---------- outro idioma: original francês (dados/evangile.js) e tradução inglesa (dados/gospel.js) ----------
+  // Cada arquivo (uns 800 KB) só é baixado quando se pede o idioma (botões FR · Original / EN · English, teclas L / E).
+  const LINGUAS = {
+    fr: {
+      meta: 'evlar-frances', arq: 'dados/evangile.js', carregando: 'Carregando o original…',
+      erro: 'Não foi possível abrir o original em francês (sem internet?). Tente de novo.',
+      pega: () => window.EVANGILE || (typeof EVANGILE !== 'undefined' ? EVANGILE : null),
+    },
+    en: {
+      meta: 'evlar-ingles', arq: 'dados/gospel.js', carregando: 'Loading English…',
+      erro: 'Não foi possível abrir o texto em inglês (sem internet?). Tente de novo.',
+      pega: () => window.GOSPEL || (typeof GOSPEL !== 'undefined' ? GOSPEL : null),
+    },
+  };
+  const dados = { fr: LINGUAS.fr.pega(), en: LINGUAS.en.pega() };
+  const carregando = {};
+  function carregaLingua(l) {
+    if (dados[l]) return Promise.resolve(dados[l]);
+    if (!carregando[l]) {
+      const L = LINGUAS[l];
+      carregando[l] = new Promise((ok, erro) => {
+        const meta = document.querySelector(`meta[name="${L.meta}"]`);
         const sc = document.createElement('script');
-        sc.src = meta ? meta.content : 'dados/evangile.js';
-        sc.onload = () => { F = pegaF(); if (F) ok(F); else { carregandoF = null; erro(); } };
-        sc.onerror = () => { carregandoF = null; sc.remove(); erro(); };
+        sc.src = meta ? meta.content : L.arq;
+        sc.onload = () => { dados[l] = L.pega(); if (dados[l]) ok(dados[l]); else { carregando[l] = null; erro(); } };
+        sc.onerror = () => { carregando[l] = null; sc.remove(); erro(); };
         document.head.appendChild(sc);
       });
       atualizaBotaoIdioma();
     }
-    return carregandoF;
+    return carregando[l];
   }
   const faixaItens = (s) => {
     const m = String(s || '').match(/^(\d+)(?:\s*a\s*(\d+))?$/);
@@ -161,23 +173,23 @@
     const a = +m[1], z = m[2] ? +m[2] : a;
     return Array.from({ length: z - a + 1 }, (_, i) => String(a + i));
   };
-  // Parágrafos em francês que correspondem à leitura na tela (ou null, se não houver).
-  function parasFrances(secao, b) {
-    if (!F) return null;
+  // Parágrafos no outro idioma (X = dados do francês ou do inglês) que correspondem à leitura na tela (ou null).
+  function parasOutra(secao, b, X) {
+    if (!X) return null;
     const { cap, sec } = secao;
-    if (cap.id === 'prefacio') return F.prefacio;
+    if (cap.id === 'prefacio') return X.prefacio;
     if (cap.id === 'introducao') {
       const m = sec.titulo.match(/^(I{1,3}|IV)\s*–/);
-      return F.introducao[m ? m[1] : 'resumo'] || null;
+      return X.introducao[m ? m[1] : 'resumo'] || null;
     }
-    const fc = F.capitulos[cap.id];
+    const fc = X.capitulos[cap.id];
     if (!fc) return null;
     const paras = faixaItens(b.itens || sec.itens).flatMap((i) => fc.itens[i] || []);
     return paras.length ? paras : null;
   }
-  const ehCitacao = (t) => /\((Saint|Saints|St\.?) [^()]*ch\.[^()]*\)\s*$/.test(t);
-  function htmlFrances(paras) {
-    let html = '<div class="texto-fr" lang="fr">';
+  const ehCitacao = (t) => /\((Saint|Saints|St\.?|Sts\.?) [^()]*ch\.[^()]*\)\s*$/.test(t);
+  function htmlOutra(paras, l) {
+    let html = `<div class="texto-fr" lang="${l}">`;
     paras.forEach((p, i) => {
       if (p[0] === '§') { if (i > 0) html += `<h3 class="subtitulo-fr">${esc(p.slice(1))}</h3>`; }
       else if (ehCitacao(p)) html += `<blockquote class="evangelho"><p>${esc(p)}</p></blockquote>`;
@@ -185,62 +197,101 @@
     });
     return html + '</div>';
   }
-  // Títulos em francês (capítulo, grupo de preces, seção), como no livro original.
-  const INTRO_FR = {
-    I: 'I. But de cet ouvrage',
-    II: 'II. Autorité de la doctrine spirite. Contrôle universel de l’enseignement des Esprits',
-    III: 'III. Notices historiques',
-    IV: 'IV. Socrate et Platon précurseurs de l’idée chrétienne et du Spiritisme',
-    resumo: 'Résumé de la doctrine de Socrate et de Platon',
+  // Títulos no outro idioma (capítulo, grupo de preces, seção), como no livro original.
+  const TXT = {
+    fr: {
+      cap: 'Chapitre', prefacio: 'Préface', intro: 'Introduction', obra: 'L’Évangile selon le Spiritisme',
+      INTRO: {
+        I: 'I. But de cet ouvrage',
+        II: 'II. Autorité de la doctrine spirite. Contrôle universel de l’enseignement des Esprits',
+        III: 'III. Notices historiques',
+        IV: 'IV. Socrate et Platon précurseurs de l’idée chrétienne et du Spiritisme',
+        resumo: 'Résumé de la doctrine de Socrate et de Platon',
+      },
+      GRUPOS: {
+        I: 'I. Prières générales', II: 'II. Prières pour soi-même', III: 'III. Prières pour autrui',
+        IV: 'IV. Prières pour ceux qui ne sont plus sur la terre', V: 'V. Prières pour les malades et les obsédés',
+      },
+      partes: ['Recueil de prières spirites', 'Préface', 'Introduction — Allan Kardec', 'Instructions des Esprits', 'L’Évangile et les commentaires d’Allan Kardec'],
+      itens: (s) => `${/\D/.test(s) ? 'nos' : 'no'} ${s.replace(' a ', ' à ')}`,
+      ref: 'Référence :',
+      limite: (qual, cap, nome) => (qual === 'inicio' ? 'Début ' : 'Fin ') +
+        (cap.id === 'prefacio' ? 'de la Préface' : cap.id === 'introducao' ? 'de l’Introduction' : 'du ' + nome),
+      fonte: '<p><span class="ref-rotulo">Texto original:</span> <em lang="fr">L’Évangile selon le Spiritisme</em>, 3ª edição (1866), domínio público. Texto digital da Union Spirite Française et Francophone.</p>',
+    },
+    en: {
+      cap: 'Chapter', prefacio: 'Preface', intro: 'Introduction', obra: 'The Gospel According to Spiritism',
+      INTRO: {
+        I: 'I. Purpose of this work',
+        II: 'II. Authority of the Spiritist doctrine. Universal control of the teaching of the Spirits',
+        III: 'III. Historical notes',
+        IV: 'IV. Socrates and Plato, forerunners of the Christian idea and of Spiritism',
+        resumo: 'Summary of the doctrine of Socrates and Plato',
+      },
+      GRUPOS: {
+        I: 'I. General prayers', II: 'II. Prayers for oneself', III: 'III. Prayers for others',
+        IV: 'IV. Prayers for those who are no longer on earth', V: 'V. Prayers for the sick and the obsessed',
+      },
+      partes: ['Collection of Spiritist prayers', 'Preface', 'Introduction — Allan Kardec', 'Instructions of the Spirits', 'The Gospel and Allan Kardec’s commentaries'],
+      itens: (s) => `${/\D/.test(s) ? 'items' : 'item'} ${s.replace(' a ', ' to ')}`,
+      ref: 'Reference:',
+      limite: (qual, cap, nome) => (qual === 'inicio' ? 'Beginning of ' : 'End of ') +
+        (cap.id === 'prefacio' ? 'the Preface' : cap.id === 'introducao' ? 'the Introduction' : nome),
+      fonte: '<p lang="en"><span class="ref-rotulo">Translation:</span> English translation made with artificial intelligence from Allan Kardec’s French original (<em lang="fr">L’Évangile selon le Spiritisme</em>, 3rd edition, 1866, public domain); it has not been reviewed.</p>',
+    },
   };
-  const GRUPOS_FR = {
-    I: 'I. Prières générales', II: 'II. Prières pour soi-même', III: 'III. Prières pour autrui',
-    IV: 'IV. Prières pour ceux qui ne sont plus sur la terre', V: 'V. Prières pour les malades et les obsédés',
-  };
-  function titulosFrances(secao, b) {
+  function titulosOutra(secao, b, X, l) {
     const { cap, sec } = secao;
-    if (cap.id === 'prefacio') return { rotulo: 'Préface', titulo: 'Préface' };
+    const T = TXT[l];
+    if (cap.id === 'prefacio') return { rotulo: T.prefacio, titulo: T.prefacio };
     if (cap.id === 'introducao') {
       const m = sec.titulo.match(/^(I{1,3}|IV)\s*–/);
-      return { rotulo: 'Introduction', titulo: INTRO_FR[m ? m[1] : 'resumo'] };
+      return { rotulo: T.intro, titulo: T.INTRO[m ? m[1] : 'resumo'] };
     }
     const ini = String(sec.itens || b.itens || '').split(' ')[0];
-    const t = F.titulos?.[cap.id]?.[ini];
+    const t = X.titulos?.[cap.id]?.[ini];
     return {
-      rotulo: cap.rotulo.replace('Capítulo', 'Chapitre'),
-      grupo: sec.grupo && (GRUPOS_FR[sec.grupo.split(' ')[0]] || sec.grupo),
-      capitulo: F.capitulos[cap.id]?.titulo || cap.titulo,
+      rotulo: cap.rotulo.replace('Capítulo', T.cap),
+      grupo: sec.grupo && (T.GRUPOS[sec.grupo.split(' ')[0]] || sec.grupo),
+      capitulo: X.capitulos[cap.id]?.titulo || cap.titulo,
       titulo: t ? t.replace(/\.$/, '') : sec.titulo,
     };
   }
-  let idioma = store.get('idioma', 'pt') === 'fr' ? 'fr' : 'pt';
+  let idioma = store.get('idioma', 'pt');
+  if (!LINGUAS[idioma]) idioma = 'pt';
+  // Lista de idioma (PT · Português / FR · Original / EN · English) na barra de ferramentas da leitura.
+  const ROTULOS = { pt: 'PT · Português', fr: 'FR · Original', en: 'EN · English' };
   function atualizaBotaoIdioma() {
-    const bt = $('btnIdioma');
-    if (!bt) return;
-    bt.hidden = false;
-    const esperando = idioma === 'fr' && !F && carregandoF;
-    bt.disabled = !!esperando;
-    bt.textContent = esperando ? 'Carregando o original…' : idioma === 'fr' ? 'PT · Português' : 'FR · Original';
-    bt.title = idioma === 'fr' ? 'Voltar ao texto em português (atalho: L)' : 'Ver o texto original em francês, de Allan Kardec (atalho: L)';
-    bt.setAttribute('aria-pressed', String(idioma === 'fr'));
+    const sel = $('selIdioma');
+    if (!sel) return;
+    const esperando = idioma !== 'pt' && !dados[idioma] && carregando[idioma];
+    sel.disabled = !!esperando;
+    [...sel.options].forEach((o) => {
+      o.textContent = esperando && o.value === idioma ? LINGUAS[idioma].carregando : ROTULOS[o.value];
+    });
+    sel.value = idioma;
   }
-  function trocaIdioma() {
-    if (idioma === 'fr' && carregandoF && !F) return;     // já está baixando
-    idioma = idioma === 'fr' ? 'pt' : 'fr';
+  // tecla L / E: liga o francês / inglês, ou volta ao português se já estiver nele
+  function trocaIdioma(l) { defineIdioma(idioma === l ? 'pt' : l); }
+  function defineIdioma(l) {
+    if (idioma !== 'pt' && carregando[idioma] && !dados[idioma]) return;     // já está baixando
+    if (!LINGUAS[l]) l = 'pt';
+    if (l === idioma) { atualizaBotaoIdioma(); return; }
+    idioma = l;
     store.set('idioma', idioma);
-    if (idioma === 'fr' && !F) { carregaOriginal(); return; }
+    if (idioma !== 'pt' && !dados[idioma]) { carregaOutra(); return; }
     atualizaBotaoIdioma();
     if (estado.secao) mostrar(estado.secao, estado.bloco, 'idioma');
   }
-  function carregaOriginal() {
-    carregaFrances().then(() => {
+  function carregaOutra() {
+    const l = idioma;
+    carregaLingua(l).then(() => {
       atualizaBotaoIdioma();
       if (estado.secao) mostrar(estado.secao, estado.bloco, 'idioma');
     }, () => {
-      idioma = 'pt';
-      store.set('idioma', 'pt');
+      if (idioma === l) { idioma = 'pt'; store.set('idioma', 'pt'); }
       atualizaBotaoIdioma();
-      window.EVLAR_ACOES?.aviso('Não foi possível abrir o original em francês (sem internet?). Tente de novo.');
+      window.EVLAR_ACOES?.aviso(LINGUAS[l].erro);
     });
   }
 
@@ -257,11 +308,12 @@
     return s.sec.parte === 'instrucoes' ? 'Instruções dos Espíritos' : 'O Evangelho e os comentários de Allan Kardec';
   }
 
-  function nomeParteFr(s) {
-    if (ehPrece(s)) return 'Recueil de prières spirites';
-    if (s.cap.id === 'prefacio') return 'Préface';
-    if (s.cap.id === 'introducao') return 'Introduction — Allan Kardec';
-    return s.sec.parte === 'instrucoes' ? 'Instructions des Esprits' : 'L’Évangile et les commentaires d’Allan Kardec';
+  function nomeParteOutra(s, l) {
+    const P = TXT[l].partes;
+    if (ehPrece(s)) return P[0];
+    if (s.cap.id === 'prefacio') return P[1];
+    if (s.cap.id === 'introducao') return P[2];
+    return s.sec.parte === 'instrucoes' ? P[3] : P[4];
   }
 
   // origem: sorteio, prece, seq (trecho anterior/próximo), autor, manual, endereco, busca, livro, voltar, idioma
@@ -277,8 +329,10 @@
     const b = blocos[estado.bloco];
     const mapa = {};
 
-    const fr = idioma === 'fr' ? parasFrances(secao, b) : null;
-    const tf = fr ? titulosFrances(secao, b) : null;
+    const X = idioma !== 'pt' ? dados[idioma] : null;
+    const fr = X ? parasOutra(secao, b, X) : null;          // parágrafos no outro idioma (francês ou inglês)
+    const tf = fr ? titulosOutra(secao, b, X, idioma) : null;
+    const lg = fr ? ` lang="${idioma}"` : '';
 
     // Início / fim do capítulo, para quem segue o livro em sequência.
     const iSeq = posSeq[secao.id + '.' + estado.bloco];
@@ -288,13 +342,13 @@
     };
 
     let html = '';
-    if (limite.inicio) html += `<p class="limite-cap"${tf ? ' lang="fr"' : ''}>${esc(avisoLimite('inicio', !!tf))}</p>`;
+    if (limite.inicio) html += `<p class="limite-cap"${lg}>${esc(avisoLimite('inicio', !!tf))}</p>`;
     if (tf) {
-      html += `<div lang="fr"><p class="capitulo">${esc(tf.rotulo)}${tf.grupo ? ' · ' + esc(tf.grupo) : ''}</p>`;
+      html += `<div${lg}><p class="capitulo">${esc(tf.rotulo)}${tf.grupo ? ' · ' + esc(tf.grupo) : ''}</p>`;
       if (cap.num) html += `<p class="titulo-cap">${esc(tf.capitulo)}</p>`;
       html += `<h2>${esc(tf.titulo)}</h2>`;
-      const nos = sec.itens ? `${/\D/.test(sec.itens) ? 'nos' : 'no'} ${sec.itens.replace(' a ', ' à ')}` : '';
-      html += `<p class="meta"><span class="selo">${esc(nomeParteFr(secao))}</span>${esc(nos)}</p></div>`;
+      const nos = sec.itens ? TXT[idioma].itens(sec.itens) : '';
+      html += `<p class="meta"><span class="selo">${esc(nomeParteOutra(secao, idioma))}</span>${esc(nos)}</p></div>`;
     } else {
       html += `<p class="capitulo">${esc(cap.rotulo)}${sec.grupo ? ' · ' + esc(sec.grupo) : ''}</p>`;
       if (cap.num) html += `<p class="titulo-cap">${esc(cap.titulo)}</p>`;
@@ -312,11 +366,11 @@
       html += '</div>';
     }
 
-    if (fr) html += htmlFrances(fr);
+    if (fr) html += htmlOutra(fr, idioma);
     else html += htmlParagrafos(b.paras, mapa);
-    if (limite.fim) html += `<p class="limite-cap fim"${fr ? ' lang="fr"' : ''}>${esc(avisoLimite('fim', !!fr))}</p>`;
+    if (limite.fim) html += `<p class="limite-cap fim"${lg}>${esc(avisoLimite('fim', !!fr))}</p>`;
 
-    const mostraAutor = !fr && (sec.parte === 'instrucoes' || cap.id === 'prefacio');   // em francês a assinatura já vem no texto
+    const mostraAutor = !fr && (sec.parte === 'instrucoes' || cap.id === 'prefacio');   // no outro idioma a assinatura já vem no texto
     if (mostraAutor && b.autor && b.autor !== 'Allan Kardec') {
       html += `<p class="assinatura">— ${esc(b.autor)}${b.local ? ` <span class="local">(${esc(b.local)})</span>` : ''}</p>`;
     } else if (mostraAutor && b.autor === 'Allan Kardec' && sec.parte === 'instrucoes') {
@@ -339,11 +393,9 @@
     if (itensRef) ref += `, ${/\D/.test(itensRef) ? 'itens' : 'item'} ${itensRef}`;
     html += '<footer class="referencia">' +
       `<p><span class="ref-rotulo">Referência:</span> <em>O Evangelho Segundo o Espiritismo</em> — Allan Kardec. ${comChamadas(ref, {})}.</p>` +
-      (tf ? `<p lang="fr"><span class="ref-rotulo">Référence :</span> <em>L’Évangile selon le Spiritisme</em> — Allan Kardec. ${esc(refFr(cap, tf, itensRef))}.</p>` : '') +
-      (fr
-        ? '<p><span class="ref-rotulo">Texto original:</span> <em lang="fr">L’Évangile selon le Spiritisme</em>, 3ª edição (1866), domínio público. Texto digital da Union Spirite Française et Francophone.</p>'
-        : '<p><span class="ref-rotulo">Tradução da 3ª edição por:</span> Guillon Ribeiro.</p>') +
-      (idioma === 'fr' && !fr && F ? '<p class="info">Este trecho não foi encontrado no original em francês; mostrando em português.</p>' : '') +
+      (tf ? `<p${lg}><span class="ref-rotulo">${TXT[idioma].ref}</span> <em>${TXT[idioma].obra}</em> — Allan Kardec. ${esc(refOutra(cap, tf, itensRef, idioma))}.</p>` : '') +
+      (fr ? TXT[idioma].fonte : '<p><span class="ref-rotulo">Tradução da 3ª edição por:</span> Guillon Ribeiro.</p>') +
+      (X && !fr ? `<p class="info">Este trecho não foi encontrado ${idioma === 'fr' ? 'no original em francês' : 'na tradução inglesa'}; mostrando em português.</p>` : '') +
       '</footer>';
 
     leitura.classList.remove('vazia');
@@ -357,7 +409,7 @@
       leitura.classList.add(dir > 0 ? 'entra-dir' : dir < 0 ? 'entra-esq' : 'entra');
     }
     atualizaVoltar();
-    if (idioma === 'fr' && !F && !carregandoF) carregaOriginal();
+    if (idioma !== 'pt' && !dados[idioma] && !carregando[idioma]) carregaOutra();
 
     const doCap = SEQ.filter((x) => x.s.cap === cap);
     $('navSeq').hidden = false;
@@ -379,10 +431,10 @@
     document.dispatchEvent(new CustomEvent('evlar:leitura', { detail: { origem: origem || '', id: secao.id, bloco: estado.bloco } }));
   }
 
-  // "Chapitre XVI – On ne peut servir Dieu et Mammon, no 6" (referência em francês).
-  function refFr(cap, tf, itens) {
-    let r = cap.num ? `${cap.rotulo.replace('Capítulo', 'Chapitre')} – ${tf.capitulo}` : tf.rotulo;
-    if (itens) r += `, ${/\D/.test(itens) ? 'nos' : 'no'} ${itens.replace(' a ', ' à ')}`;
+  // "Chapitre XVI – On ne peut servir Dieu et Mammon, no 6" / "Chapter XVI – …, item 6" (referência no outro idioma).
+  function refOutra(cap, tf, itens, l) {
+    let r = cap.num ? `${tf.rotulo} – ${tf.capitulo}` : tf.rotulo;
+    if (itens) r += `, ${TXT[l].itens(itens)}`;
     return r;
   }
 
@@ -400,12 +452,12 @@
   }
 
   // "Início do Capítulo V – ..." / "Fim do Capítulo V – ..." (em francês quando o original está na tela).
-  function avisoLimite(qual, emFrances) {
+  function avisoLimite(qual, outra) {
     const { cap } = estado.secao;
-    if (emFrances) {
-      const nome = cap.id === 'prefacio' ? 'la Préface' : cap.id === 'introducao' ? 'l’Introduction'
-        : `${cap.rotulo.replace('Capítulo', 'Chapitre')} – ${F.capitulos[cap.id]?.titulo || cap.titulo}`;
-      return (qual === 'inicio' ? 'Début ' : 'Fin ') + (cap.num ? 'du ' + nome : 'de ' + nome);
+    if (outra) {
+      const X = dados[idioma];
+      const nome = `${cap.rotulo.replace('Capítulo', TXT[idioma].cap)} – ${X.capitulos[cap.id]?.titulo || cap.titulo}`;
+      return TXT[idioma].limite(qual, cap, nome);
     }
     const nome = cap.id === 'prefacio' ? 'do Prefácio' : cap.id === 'introducao' ? 'da Introdução'
       : `do ${cap.rotulo} – ${cap.titulo}`;
@@ -500,7 +552,7 @@
     } catch (e) { /* ignora */ }
   }
   $('btnTela').addEventListener('click', telaCheia);
-  $('btnIdioma')?.addEventListener('click', trocaIdioma);
+  $('selIdioma')?.addEventListener('change', (e) => defineIdioma(e.target.value));
   atualizaBotaoIdioma();
   // saiu da tela cheia pelo navegador (Esc): volta ao layout normal
   document.addEventListener('fullscreenchange', () => {
@@ -521,7 +573,8 @@
     else if (k === 's' || k === 'S') $('btnSortear').click();
     else if (k === 'p' || k === 'P') $('btnPrece').click();
     else if (k === 'f' || k === 'F') telaCheia();
-    else if (k === 'l' || k === 'L') trocaIdioma();
+    else if (k === 'l' || k === 'L') trocaIdioma('fr');
+    else if (k === 'e' || k === 'E') trocaIdioma('en');
     else if (k === 'b' || k === 'B') voltar();
     else if (k === 'Escape' && document.body.classList.contains('tela-cheia')) telaCheia();
   });

@@ -161,6 +161,7 @@ sup.chamada a { color: var(--destaque); text-decoration: none; font-size: .75em;
 .leitura > .limite-cap:first-child { margin: 0 8.6rem 1rem 0; }  /* espaço para os ícones do canto */
 .ferramentas { display: flex; flex-wrap: wrap; gap: .3rem; justify-content: center; margin-top: 1rem; padding-top: .9rem; border-top: 1px solid var(--linha); }
 .ferramentas button { white-space: nowrap; }
+.ferramentas select { padding: .3rem .5rem; font-size: .8rem; width: auto; }
 .ferramentas button { padding: .3rem .6rem; font-size: .8rem; }
 
 /* ---------- botões do canto: ouvir, favorito, compartilhar, copiar ---------- */
