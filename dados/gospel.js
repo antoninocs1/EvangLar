@@ -1,4 +1,4 @@
-// Gerado por ferramentas/ingles.js a partir de ferramentas/ingles/*.json. Não editar à mão.
+// Gerado por ferramentas/traducao.js a partir de ferramentas/ingles/*.json. Não editar à mão.
 const GOSPEL = {
  "fonte": "The Gospel According to Spiritism — Allan Kardec. English translation made with artificial intelligence (not reviewed) from the 3rd French edition (1866), public domain.",
  "prefacio": [

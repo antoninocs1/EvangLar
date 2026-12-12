@@ -2,7 +2,7 @@
 
 Aplicativo em **HTML, CSS e JavaScript puros** (sem frameworks e sem instalação), no mesmo modelo do MathAcs: menu lateral, tema claro/escuro, PWA e modo offline.
 
-**Versão 1.032**
+**Versão 1.033**
 
 ## Como usar
 Abra `index.html` com dois cliques. Funciona sem internet e sem servidor. Publicado em HTTPS (GitHub Pages ou Vercel), também pode ser **instalado como app** e funciona offline.
@@ -18,7 +18,7 @@ Abra `index.html` com dois cliques. Funciona sem internet e sem servidor. Public
 - **Nova mensagem** em cada quadro (`M` Minutos de Sabedoria, `V` Vida Feliz); **← Anterior** e **Próxima →** seguem a ordem do livro, com aviso de *Início* e *Fim* do livro; em **nº** digite o número da mensagem (em Vida Feliz, que o livro numera em romanos, vale `200` ou `CC`; aparece *Mensagem CC (200)*). Compartilhar uma mensagem manda o link dela (`#minutos-193`, `#vidafeliz-200`).
 - **Compartilhar com o grupo**: um só link com a leitura e as duas mensagens da tela (`#cap12-5.1&minutos-193&vidafeliz-200`); quem abrir vê exatamente o mesmo — para o Evangelho em grupo pela internet (WhatsApp, Meet, Zoom...).
 - `A−` / `A+` mudam o tamanho da letra; `F` liga a tela cheia.
-- **Idioma** (lista de escolha na barra da leitura): **PT · Português**, **FR · Original** (`L`) — o mesmo trecho, com os títulos, no original em francês de Allan Kardec (3ª edição, 1866, domínio público), lido em voz francesa — e **EN · English** (`E`) — tradução para o inglês feita com IA a partir do original francês, ainda não revisada, lida em voz inglesa. Os arquivos (`dados/evangile.js`, 840 KB; `dados/gospel.js`, 760 KB) só são baixados quando se escolhe o idioma (o service worker os guarda para o modo offline).
+- **Idioma** (lista de escolha na barra da leitura): **PT · Português**, **FR · Original** (`L`) — o mesmo trecho, com os títulos, no original em francês de Allan Kardec (3ª edição, 1866, domínio público), lido em voz francesa —, **EN · English** (`E`) e **IT · Italiano** (`I`) — traduções para o inglês e o italiano feitas com IA a partir do original francês, ainda não revisadas, lidas em voz inglesa e italiana. Os arquivos (`dados/evangile.js`, 840 KB; `dados/gospel.js`, 760 KB; `dados/vangelo.js`, 790 KB) só são baixados quando se escolhe o idioma (o service worker os guarda para o modo offline).
 - **Opções**: escolher capítulo e subtema à mão, incluir Prefácio, Introdução e preces em Nova Leitura e recomeçar o ciclo.
 - No canto da leitura e de cada mensagem: **ouvir** em voz alta (`O`, com ajuste de velocidade), guardar nos **favoritos**, **compartilhar** (WhatsApp e outros) e **copiar**. Ao ouvir, a frase e a palavra lidas ficam marcadas no texto (CSS Custom Highlight API; a palavra depende de a voz informar as palavras).
 - A leitura entra deslizando (para o lado no trecho anterior/próximo); as páginas aparecem suavemente.
@@ -26,8 +26,8 @@ Abra `index.html` com dois cliques. Funciona sem internet e sem servidor. Public
 - **Roteiro**: os passos do Evangelho no Lar, da prece inicial à prece final, com cronômetro e minuto de silêncio (`←` `→` mudam de passo). Acima da linha dos passos ficam os controles: **voltar**, **▶ iniciar / ⏸ pausar**, **adiantar** e **■ parar** (zera o cronômetro); o cronômetro só começa quando você toca em iniciar. Na prece inicial e na final, as orações ficam numa lista de escolha, como na tela inicial.
   Cada oração (Pai Nosso, Ave Maria, Prece de Cáritas, Oração de São Francisco, poemas do *Parnaso de Além-Túmulo* e as sugestões de prece) fica numa caixa, com botões para **ouvir**, **compartilhar** e **copiar**, sempre com a referência. As sugestões de prece inicial e final (Vera Cristina de Oliveira Millano, *Evangelho no Lar: nosso encontro com a paz*, FEESP, 2013) ficam em sub-abas numeradas; as Vibrações trazem o texto da FEESP.
 - **Orações** (tela inicial, abaixo das mensagens): uma lista com as orações do app — as do roteiro (orações, sugestões de prece inicial e final, vibrações) e as **Orações da Manhã** e **da Noite** e o **Salmo 23**, que só aparecem aqui. Nada aparece até escolher; a oração escolhida vem numa caixa com **ouvir**, **compartilhar** e **copiar**. No celular, as listas de escolha (`<select>`) abrem a lista compacta do DinoGames (`assets/combobox.js`).
-- **Compartilhar**: a leitura começa com *O Evangelho Segundo o Espiritismo (Allan Kardec)* — ou *L’Évangile selon le Spiritisme (Allan Kardec)* quando o original em francês está na tela, ou *The Gospel According to Spiritism (Allan Kardec)* em inglês, com a referência no mesmo idioma — e termina com a referência completa. Vai só o texto com o link (sem anexar imagem); a prévia do link (WhatsApp etc.) não traz imagem.
-- **Configurações** (`#config`): Nova Leitura com qualquer mensagem do tema (2ª, 3ª, 4ª..., preferindo as não lidas), tamanho da letra, velocidade da voz, voz em português, em francês e em inglês (as instaladas no aparelho, com botão para experimentar), destacar a palavra e a frase lidas, manter a tela acesa, fundo que segue a hora do dia (madrugada, manhã, dia, entardecer, noite; padrão ligado), tema (automático/claro/escuro), transições suaves, duração prevista do encontro, respiração guiada no minuto de silêncio e **cópia de segurança** (salvar e abrir um arquivo `.json` com todos os dados `evlar.*` do aparelho). Tudo em `evlar.config` (`hub/config.js`).
+- **Compartilhar**: a leitura começa com *O Evangelho Segundo o Espiritismo (Allan Kardec)* — ou *L’Évangile selon le Spiritisme (Allan Kardec)* quando o original em francês está na tela, *The Gospel According to Spiritism (Allan Kardec)* em inglês ou *Il Vangelo secondo lo Spiritismo (Allan Kardec)* em italiano, com a referência no mesmo idioma — e termina com a referência completa. Vai só o texto com o link (sem anexar imagem); a prévia do link (WhatsApp etc.) não traz imagem.
+- **Configurações** (`#config`): Nova Leitura com qualquer mensagem do tema (2ª, 3ª, 4ª..., preferindo as não lidas), tamanho da letra, velocidade da voz, voz em português, em francês, em inglês e em italiano (as instaladas no aparelho, com botão para experimentar), destacar a palavra e a frase lidas, manter a tela acesa, fundo que segue a hora do dia (madrugada, manhã, dia, entardecer, noite; padrão ligado), tema (automático/claro/escuro), transições suaves, duração prevista do encontro, respiração guiada no minuto de silêncio e **cópia de segurança** (salvar e abrir um arquivo `.json` com todos os dados `evlar.*` do aparelho). Tudo em `evlar.config` (`hub/config.js`).
 - **Botão Início** (casinha) no canto direito do topo, em todas as páginas fora da tela inicial.
 - **Roteiro**: o anel do cronômetro vai se fechando até a duração prevista (fica laranja ao passar); o minuto de silêncio escurece a tela com um círculo que cresce e diminui (inspire… expire…) e um anel que se fecha em 60 segundos.
 - **Leitura do livro** (Meu Evangelho): um trecho ou mensagem conta como lido depois de uns 15 segundos à vista; mostra a porcentagem lida, **Continuar o livro** (próximo trecho não lido a partir de onde parou) e os mapas dos capítulos (Prefácio, Introdução, I a XXVIII, coloridos conforme o que já foi lido; tocar abre o próximo trecho não lido do capítulo) e das mensagens de Minutos de Sabedoria e Vida Feliz.
@@ -69,6 +69,7 @@ hub/progresso.js        # trechos e mensagens lidos, Continuar o livro e mapas
 dados/evangelho.js      # o livro dividido (capítulo → subtema → mensagem por autor → parágrafos)
 dados/evangile.js       # o original francês (3ª edição, 1866): capítulo → número do item → parágrafos
 dados/gospel.js         # tradução inglesa (IA, a partir do francês), mesma estrutura
+dados/vangelo.js        # tradução italiana (IA, a partir do francês), mesma estrutura
 dados/mensagens.js      # 288 mensagens de Minutos de Sabedoria e 200 de Vida Feliz
 assets/                 # logo (evanglar.svg) e ícones PNG do PWA
 ferramentas/            # scripts que geram os dados e os ícones
@@ -88,10 +89,11 @@ Original em francês — `pdftotext` (Poppler), a partir do PDF da Union Spirite
 pdftotext -enc UTF-8 evangile.pdf evangile.txt
 python ferramentas/frances.py evangile.txt dados/evangile.js   # usa dados/evangelho.js para casar os itens
 ```
-Tradução inglesa — uma parte por capítulo em `ferramentas/ingles/*.json`, conferida com o francês (mesmos itens, parágrafos e títulos):
+Traduções inglesa e italiana — uma parte por capítulo em `ferramentas/ingles/*.json` e `ferramentas/italiano/*.json`, conferidas com o francês (mesmos itens, parágrafos e títulos):
 ```
-node ferramentas/ingles.js partes PASTA   # exporta as partes em francês para traduzir
-node ferramentas/ingles.js                # confere as partes e grava dados/gospel.js
+node ferramentas/traducao.js partes PASTA   # exporta as partes em francês para traduzir
+node ferramentas/traducao.js en             # confere as partes e grava dados/gospel.js
+node ferramentas/traducao.js it             # confere as partes e grava dados/vangelo.js
 ```
 Mensagens — Node.js, a partir do widget de mensagens aleatórias do WordPress:
 ```

@@ -135,8 +135,8 @@
     return html;
   }
 
-  // ---------- outro idioma: original francês (dados/evangile.js) e tradução inglesa (dados/gospel.js) ----------
-  // Cada arquivo (uns 800 KB) só é baixado quando se pede o idioma (botões FR · Original / EN · English, teclas L / E).
+  // ---------- outro idioma: original francês (dados/evangile.js) e traduções inglesa (dados/gospel.js) e italiana (dados/vangelo.js) ----------
+  // Cada arquivo (uns 800 KB) só é baixado quando se pede o idioma (lista de idioma, teclas L / E / I).
   const LINGUAS = {
     fr: {
       meta: 'evlar-frances', arq: 'dados/evangile.js', carregando: 'Carregando o original…',
@@ -148,8 +148,13 @@
       erro: 'Não foi possível abrir o texto em inglês (sem internet?). Tente de novo.',
       pega: () => window.GOSPEL || (typeof GOSPEL !== 'undefined' ? GOSPEL : null),
     },
+    it: {
+      meta: 'evlar-italiano', arq: 'dados/vangelo.js', carregando: 'Caricamento dell’italiano…',
+      erro: 'Não foi possível abrir o texto em italiano (sem internet?). Tente de novo.',
+      pega: () => window.VANGELO || (typeof VANGELO !== 'undefined' ? VANGELO : null),
+    },
   };
-  const dados = { fr: LINGUAS.fr.pega(), en: LINGUAS.en.pega() };
+  const dados = { fr: LINGUAS.fr.pega(), en: LINGUAS.en.pega(), it: LINGUAS.it.pega() };
   const carregando = {};
   function carregaLingua(l) {
     if (dados[l]) return Promise.resolve(dados[l]);
@@ -187,7 +192,8 @@
     const paras = faixaItens(b.itens || sec.itens).flatMap((i) => fc.itens[i] || []);
     return paras.length ? paras : null;
   }
-  const ehCitacao = (t) => /\((Saint|Saints|St\.?|Sts\.?) [^()]*ch\.[^()]*\)\s*$/.test(t);
+  const ehCitacao = (t) => /\((Saint|Saints|St\.?|Sts\.?) [^()]*ch\.[^()]*\)\s*$/.test(t) ||
+    /\((San|Santo|Santi|Ss\.) [^()]*cap\.[^()]*\)\s*$/.test(t);
   function htmlOutra(paras, l) {
     let html = `<div class="texto-fr" lang="${l}">`;
     paras.forEach((p, i) => {
@@ -239,6 +245,26 @@
         (cap.id === 'prefacio' ? 'the Preface' : cap.id === 'introducao' ? 'the Introduction' : nome),
       fonte: '<p lang="en"><span class="ref-rotulo">Translation:</span> English translation made with artificial intelligence from Allan Kardec’s French original (<em lang="fr">L’Évangile selon le Spiritisme</em>, 3rd edition, 1866, public domain); it has not been reviewed.</p>',
     },
+    it: {
+      cap: 'Capitolo', prefacio: 'Prefazione', intro: 'Introduzione', obra: 'Il Vangelo secondo lo Spiritismo',
+      INTRO: {
+        I: 'I. Scopo di quest’opera',
+        II: 'II. Autorità della dottrina spiritista. Controllo universale dell’insegnamento degli Spiriti',
+        III: 'III. Notizie storiche',
+        IV: 'IV. Socrate e Platone precursori dell’idea cristiana e dello Spiritismo',
+        resumo: 'Sunto della dottrina di Socrate e di Platone',
+      },
+      GRUPOS: {
+        I: 'I. Preghiere generali', II: 'II. Preghiere per se stessi', III: 'III. Preghiere per gli altri',
+        IV: 'IV. Preghiere per coloro che non sono più sulla terra', V: 'V. Preghiere per i malati e gli ossessi',
+      },
+      partes: ['Raccolta di preghiere spiritiste', 'Prefazione', 'Introduzione — Allan Kardec', 'Istruzioni degli Spiriti', 'Il Vangelo e i commenti di Allan Kardec'],
+      itens: (s) => `${/\D/.test(s) ? 'nn.' : 'n.'} ${s}`,
+      ref: 'Riferimento:',
+      limite: (qual, cap, nome) => (qual === 'inicio' ? 'Inizio ' : 'Fine ') +
+        (cap.id === 'prefacio' ? 'della Prefazione' : cap.id === 'introducao' ? 'dell’Introduzione' : 'del ' + nome),
+      fonte: '<p lang="it"><span class="ref-rotulo">Traduzione:</span> traduzione italiana fatta con l’intelligenza artificiale dall’originale francese di Allan Kardec (<em lang="fr">L’Évangile selon le Spiritisme</em>, 3ª edizione, 1866, di pubblico dominio); non è stata rivista.</p>',
+    },
   };
   function titulosOutra(secao, b, X, l) {
     const { cap, sec } = secao;
@@ -259,8 +285,8 @@
   }
   let idioma = store.get('idioma', 'pt');
   if (!LINGUAS[idioma]) idioma = 'pt';
-  // Lista de idioma (PT · Português / FR · Original / EN · English) na barra de ferramentas da leitura.
-  const ROTULOS = { pt: 'PT · Português', fr: 'FR · Original', en: 'EN · English' };
+  // Lista de idioma (PT · Português / FR · Original / EN · English / IT · Italiano) na barra de ferramentas da leitura.
+  const ROTULOS = { pt: 'PT · Português', fr: 'FR · Original', en: 'EN · English', it: 'IT · Italiano' };
   function atualizaBotaoIdioma() {
     const sel = $('selIdioma');
     if (!sel) return;
@@ -271,7 +297,7 @@
     });
     sel.value = idioma;
   }
-  // tecla L / E: liga o francês / inglês, ou volta ao português se já estiver nele
+  // tecla L / E / I: liga o francês / inglês / italiano, ou volta ao português se já estiver nele
   function trocaIdioma(l) { defineIdioma(idioma === l ? 'pt' : l); }
   function defineIdioma(l) {
     if (idioma !== 'pt' && carregando[idioma] && !dados[idioma]) return;     // já está baixando
@@ -575,6 +601,7 @@
     else if (k === 'f' || k === 'F') telaCheia();
     else if (k === 'l' || k === 'L') trocaIdioma('fr');
     else if (k === 'e' || k === 'E') trocaIdioma('en');
+    else if (k === 'i' || k === 'I') trocaIdioma('it');
     else if (k === 'b' || k === 'B') voltar();
     else if (k === 'Escape' && document.body.classList.contains('tela-cheia')) telaCheia();
   });

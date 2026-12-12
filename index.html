@@ -35,11 +35,13 @@
         })();
     </script>
     <!-- original em francês: só é baixado quando se escolhe "FR · Original" na lista de idioma (hub/leitura.js) -->
-    <meta name="evlar-frances" content="dados/evangile.js?v=1.032">
+    <meta name="evlar-frances" content="dados/evangile.js?v=1.033">
     <!-- tradução inglesa (IA, a partir do original francês): só é baixada quando se escolhe "EN · English" -->
-    <meta name="evlar-ingles" content="dados/gospel.js?v=1.032">
-    <link rel="stylesheet" href="hub/hub.css?v=1.032">
-    <link rel="stylesheet" href="assets/combobox.css?v=1.032">
+    <meta name="evlar-ingles" content="dados/gospel.js?v=1.033">
+    <!-- tradução italiana (IA, a partir do original francês): só é baixada quando se escolhe "IT · Italiano" -->
+    <meta name="evlar-italiano" content="dados/vangelo.js?v=1.033">
+    <link rel="stylesheet" href="hub/hub.css?v=1.033">
+    <link rel="stylesheet" href="assets/combobox.css?v=1.033">
 </head>
 <body>
     <div class="app">
@@ -228,10 +230,11 @@
                     <button id="btnMenor" title="Diminuir letra">A−</button>
                     <button id="btnMaior" title="Aumentar letra">A+</button>
                     <button id="btnTela" title="Tela cheia (atalho: F)">Tela cheia</button>
-                    <select id="selIdioma" aria-label="Idioma do texto" title="Idioma do texto da leitura: português, original francês de Allan Kardec ou inglês (tradução por IA, sem revisão). Atalhos: L francês, E inglês">
+                    <select id="selIdioma" aria-label="Idioma do texto" title="Idioma do texto da leitura: português, original francês de Allan Kardec, inglês ou italiano (traduções por IA, sem revisão). Atalhos: L francês, E inglês, I italiano">
                         <option value="pt">PT · Português</option>
                         <option value="fr">FR · Original</option>
                         <option value="en" lang="en">EN · English</option>
+                        <option value="it" lang="it">IT · Italiano</option>
                     </select>
                     <button id="btnTV" title="Letras grandes e fundo escuro, para mostrar na TV (atalho: T)"><span data-icon="tv"></span> Modo TV</button>
                     <button id="btnVoz" title="Velocidade da leitura em voz alta">Voz 1×</button>
@@ -891,6 +894,10 @@
                         <span class="cfg-texto"><strong>Voz em inglês</strong><small>Para a tradução inglesa (EN · English).</small></span>
                         <select id="cfgVozEn"><option value="">Automática</option></select>
                     </label>
+                    <label class="cfg-item">
+                        <span class="cfg-texto"><strong>Voz em italiano</strong><small>Para a tradução italiana (IT · Italiano).</small></span>
+                        <select id="cfgVozIt"><option value="">Automática</option></select>
+                    </label>
                     <div class="cfg-item">
                         <span class="cfg-texto"><strong>Experimentar a voz</strong><small>Ouça um trecho curto com a voz e a velocidade escolhidas.</small></span>
                         <button type="button" id="cfgVozTeste"><span data-icon="play"></span> Ouvir</button>
@@ -986,6 +993,7 @@
                     <li>No canto da leitura e de cada mensagem: <strong>ouvir</strong> em voz alta (tecla <kbd>O</kbd>), guardar nos <strong>favoritos</strong>, <strong>compartilhar</strong> (WhatsApp e outros) e <strong>copiar</strong>.</li>
                     <li><strong>FR · Original</strong> (na lista de idioma, ou tecla <kbd>L</kbd>): mostra o mesmo trecho no original em francês de Allan Kardec (3ª edição, 1866, domínio público); escolha <strong>PT · Português</strong> para voltar.</li>
                     <li><strong>EN · English</strong> (na lista de idioma, ou tecla <kbd>E</kbd>): o mesmo trecho em inglês, numa tradução feita com inteligência artificial a partir do original francês (não há tradução inglesa em domínio público); ainda não foi revisada.</li>
+                    <li><strong>IT · Italiano</strong> (na lista de idioma, ou tecla <kbd>I</kbd>): o mesmo trecho em italiano, também numa tradução feita com inteligência artificial a partir do original francês; ainda não foi revisada.</li>
                     <li><strong>Modo TV</strong> (tecla <kbd>T</kbd>): letras grandes e fundo escuro, para a família ler junto na TV.</li>
                     <li><strong>Roteiro</strong>: os passos do Evangelho no Lar, da prece inicial à prece final, com cronômetro (▶ iniciar/pausar, voltar, adiantar e ■ parar, acima da linha dos passos; ele só começa quando você pedir) e minuto de silêncio. As sugestões de prece inicial e final ficam em sub-abas numeradas (1, 2, 3...). Na prece inicial e na final, as orações (Pai Nosso, Ave Maria, Prece de Cáritas, Oração de São Francisco...) ficam numa lista de escolha; a escolhida aparece numa caixa, com botões para <strong>ouvir</strong>, <strong>compartilhar</strong> e <strong>copiar</strong>.</li>
                     <li><strong>Orações</strong> (na tela inicial, abaixo das mensagens): escolha na lista uma das orações do app (as do roteiro, as Orações da Manhã e da Noite e o Salmo 23); ela aparece numa caixa com botões para <strong>ouvir</strong>, <strong>compartilhar</strong> e <strong>copiar</strong>.</li>
@@ -1011,6 +1019,7 @@
                     <li><em>O Evangelho Segundo o Espiritismo</em> — Allan Kardec. Tradução da 3ª edição por: Guillon Ribeiro (FEB). Versão digital de Ery Lopes (2007).</li>
                     <li lang="fr"><em>L’Évangile selon le Spiritisme</em> — Allan Kardec. 3<sup>e</sup> édition (1866), domaine public. Texte numérique de l’Union Spirite Française et Francophone. <span lang="pt-BR">(original em francês: <strong>FR · Original</strong> na lista de idioma)</span></li>
                     <li lang="en"><em>The Gospel According to Spiritism</em> — Allan Kardec. English translation made with artificial intelligence from the 3rd French edition (1866), not reviewed. <span lang="pt-BR">(<strong>EN · English</strong> na lista de idioma)</span></li>
+                    <li lang="it"><em>Il Vangelo secondo lo Spiritismo</em> — Allan Kardec. Traduzione italiana fatta con l’intelligenza artificiale dalla 3ª edizione francese (1866), non rivista. <span lang="pt-BR">(<strong>IT · Italiano</strong> na lista de idioma)</span></li>
                     <li><em>Minutos de Sabedoria</em> — C. Torres Pastorino.</li>
                     <li><em>Vida Feliz</em> — Joanna de Ângelis (Espírito), psicografia de Divaldo Pereira Franco.</li>
                 </ul>
@@ -1069,17 +1078,17 @@
         <button class="principal" id="btn-update" type="button">Atualizar</button>
     </div>
 
-    <script src="hub/icons.js?v=1.032"></script>
-    <script src="dados/evangelho.js?v=1.032"></script>
-    <script src="dados/mensagens.js?v=1.032"></script>
-    <script src="hub/hub.js?v=1.032"></script>
-    <script src="hub/config.js?v=1.032"></script>
-    <script src="hub/leitura.js?v=1.032"></script>
-    <script src="hub/mensagens.js?v=1.032"></script>
-    <script src="hub/busca.js?v=1.032"></script>
-    <script src="hub/acoes.js?v=1.032"></script>
-    <script src="hub/meu.js?v=1.032"></script>
-    <script src="hub/progresso.js?v=1.032"></script>
-    <script src="assets/combobox.js?v=1.032"></script>
+    <script src="hub/icons.js?v=1.033"></script>
+    <script src="dados/evangelho.js?v=1.033"></script>
+    <script src="dados/mensagens.js?v=1.033"></script>
+    <script src="hub/hub.js?v=1.033"></script>
+    <script src="hub/config.js?v=1.033"></script>
+    <script src="hub/leitura.js?v=1.033"></script>
+    <script src="hub/mensagens.js?v=1.033"></script>
+    <script src="hub/busca.js?v=1.033"></script>
+    <script src="hub/acoes.js?v=1.033"></script>
+    <script src="hub/meu.js?v=1.033"></script>
+    <script src="hub/progresso.js?v=1.033"></script>
+    <script src="assets/combobox.js?v=1.033"></script>
 </body>
 </html>
