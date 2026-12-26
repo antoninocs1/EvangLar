@@ -899,3 +899,7 @@ body.modo-tv .cartao-abertura, body.tela-cheia .cartao-abertura { display: none;
 /* listas de Configurações não passam da largura da tela (nomes de voz compridos) */
 .cfg-lista { grid-template-columns: minmax(0, 1fr); }
 @media (max-width: 560px) { .cfg-texto { flex: 1 1 0; } .cfg-item:has(select) .cfg-texto { flex-basis: 100%; } }
+
+/* retrato em Fontes (Sobre): só o traço, com fundo transparente; no tema escuro, um fundo claro para o traço aparecer */
+.retrato-fontes { display: block; width: 150px; max-width: 45%; height: auto; margin: .4rem auto 1rem; }
+:root[data-theme="dark"] .retrato-fontes { background: #ece5d8; border-radius: 12px; padding: .5rem .5rem 0; }
