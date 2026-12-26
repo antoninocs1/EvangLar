@@ -100,6 +100,36 @@
         $("rotResumo").textContent = `Tempo do encontro: ${duracaoTexto(segundos())}` + (a ? ` · Leitura: ${a.titulo}` : "") + ".";
     }
 
+    // ---------- perguntas para conversar (dados/perguntas.js): duas do capítulo lido, uma geral e uma para as crianças ----------
+    let rodizio = Math.floor(Math.random() * 30);
+    function preenchePerguntas() {
+        const P = window.PERGUNTAS;
+        if (!P) return;                                       // fica a lista padrão do HTML
+        const cap = (window.EVLAR_LEITURA?.atual?.()?.id || "").split("-")[0];
+        const lista = [...(P.capitulos[cap] || []), P.gerais[rodizio % P.gerais.length], `Para as crianças: ${P.criancas[rodizio % P.criancas.length]}`];
+        $("rotPerguntas").replaceChildren(...lista.map((t) => { const li = document.createElement("li"); li.textContent = t; return li; }));
+    }
+    $("rotOutrasPerguntas").addEventListener("click", () => { A.parar(); rodizio++; preenchePerguntas(); });
+
+    // ---------- anotações do encontro ----------
+    // "encontro" é o rascunho: os participantes voltam no próximo encontro; a reflexão só vale por 12 horas.
+    // "nomesOracao" é a lista de nomes das vibrações, que continua de um encontro para o outro.
+    const campoPart = $("rotParticipantes"), campoRefl = $("rotReflexao"), campoNomes = $("rotNomes");
+    const rascunho = store.get("encontro", {}) || {};
+    campoPart.value = rascunho.participantes || "";
+    if (Date.now() - (rascunho.quando || 0) < 12 * 3600 * 1000) campoRefl.value = rascunho.reflexao || "";
+    campoNomes.value = store.get("nomesOracao", "") || "";
+    const emLinha = (t) => t.split(/[\n,;]+/).map((x) => x.trim()).filter(Boolean).join(", ");
+    function mostraNomes() {
+        const nomes = emLinha(campoNomes.value);
+        $("rotNomesLidos").hidden = !nomes;
+        $("rotNomesLidos").textContent = nomes ? `Vibremos também por: ${nomes}.` : "";
+    }
+    const salvaRascunho = () => store.set("encontro", { quando: Date.now(), participantes: campoPart.value, reflexao: campoRefl.value });
+    [campoPart, campoRefl].forEach((c) => c.addEventListener("input", salvaRascunho));
+    campoNomes.addEventListener("input", () => { store.set("nomesOracao", campoNomes.value); mostraNomes(); });
+    mostraNomes();
+
     function vaiPasso(i) {
         i = Math.max(0, Math.min(passos.length - 1, i));
         if (i !== rot.passo) A.parar();
@@ -131,7 +161,9 @@
         vaiPasso(0);
     }
     $("rotConcluir").addEventListener("click", () => {
-        A.registrar(segundos());
+        A.registrar(segundos(), { participantes: campoPart.value, reflexao: campoRefl.value, oramos: emLinha(campoNomes.value) });
+        campoRefl.value = "";
+        salvaRascunho();
         reinicia();
         location.hash = "meu";
     });
@@ -142,6 +174,12 @@
         const acao = b.dataset.rot;
         if (acao === "abrir-leitura") irPara("leitura", "leitura");
         else if (acao === "nova-leitura") { $("btnSortear").click(); aviso("Nova leitura aberta."); }
+        else if (acao === "continuar-livro") {
+            const L = window.EVLAR_LEITURA, x = L?.seq[L.proximoNaoLido()];
+            if (!x) { aviso("Você já leu o livro inteiro. Graças a Deus!"); return; }
+            L.abrir(x.s.id, x.b, "livro");
+            aviso("Próximo trecho do livro aberto.");
+        }
         else if (acao === "ver-mensagens") irPara("mensagens", "mensagens");
         else if (acao === "msg-minutos" || acao === "msg-vidafeliz") window.EVLAR_MSG?.mostrar(acao.slice(4));
     }));
@@ -199,7 +237,7 @@
     document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !tela.hidden) paraSilencio(); });
     document.addEventListener("evlar:config", mostraTempo);
 
-    document.addEventListener("evlar:leitura", () => { preencheLeitura(); preencheFim(); });
+    document.addEventListener("evlar:leitura", () => { preencheLeitura(); preenchePerguntas(); preencheFim(); });
     document.addEventListener("evlar:mensagem", preencheMensagens);
     document.addEventListener("keydown", (e) => {
         if (e.ctrlKey || e.metaKey || e.altKey || $("page-roteiro").hidden) return;
@@ -208,6 +246,7 @@
         if (e.key === "ArrowRight") { vaiPasso(rot.passo + 1); e.preventDefault(); }
         else if (e.key === "ArrowLeft") { vaiPasso(rot.passo - 1); e.preventDefault(); }
     });
+    preenchePerguntas();
     vaiPasso(0);
 
     // =================== Meu Evangelho: favoritos ===================
@@ -246,6 +285,95 @@
     }
 
     // =================== Meu Evangelho: histórico ===================
+    const NOTAS = [["participantes", "Quem participou"], ["reflexao", "O que refletimos"], ["oramos", "Por quem oramos"]];
+    // Anotações de um encontro: o texto e o botão Anotar / Editar, que troca o texto por um formulário.
+    function notasDoEncontro(h) {
+        const caixa = document.createElement("div");
+        caixa.className = "hist-notas";
+        const botao = (texto, classe, type = "button") => {
+            const b = document.createElement("button");
+            b.type = type; b.className = classe; b.textContent = texto;
+            return b;
+        };
+        const ver = () => {
+            const tem = NOTAS.filter(([k]) => h[k]);
+            const editar = botao(tem.length ? "Editar anotações" : "Anotar", "discreto");
+            editar.addEventListener("click", form);
+            caixa.replaceChildren(...tem.map(([k, rotulo]) => {
+                const p = document.createElement("p"), s = document.createElement("strong");
+                s.textContent = `${rotulo}: `;
+                p.append(s, h[k]);
+                return p;
+            }), editar);
+        };
+        const form = () => {
+            const f = document.createElement("form");
+            const campos = NOTAS.map(([k, rotulo]) => {
+                const l = document.createElement("label"), s = document.createElement("span"), t = document.createElement("textarea");
+                l.className = "campo-nota"; s.textContent = rotulo; t.rows = k === "reflexao" ? 3 : 1; t.name = k; t.value = h[k] || "";
+                l.append(s, t);
+                return l;
+            });
+            const linha = document.createElement("div");
+            linha.className = "botoes-linha";
+            const cancelar = botao("Cancelar", "");
+            cancelar.addEventListener("click", ver);
+            linha.append(botao("Salvar", "principal", "submit"), cancelar);
+            f.append(...campos, linha);
+            f.addEventListener("submit", (e) => {
+                e.preventDefault();
+                A.anotaHist(h.quando, Object.fromEntries(NOTAS.map(([k]) => [k, f.elements[k].value])));
+                aviso("Anotações guardadas.");
+            });
+            caixa.replaceChildren(f);
+            f.elements[0].focus();
+        };
+        ver();
+        return caixa;
+    }
+
+    // ---------- calendário dos encontros ----------
+    const hojeCal = new Date();
+    let mesCal = new Date(hojeCal.getFullYear(), hojeCal.getMonth(), 1);
+    function desenhaCalendario() {
+        const ano = mesCal.getFullYear(), mes = mesCal.getMonth();
+        const feitos = new Set(A.historico().map((h) => h.dia));
+        const l = lembrete();
+        const prox = ativo(l) ? A.diaLocal(proximoEncontro(l)) : "";
+        const hoje = A.diaLocal();
+        $("calMes").textContent = mesCal.toLocaleDateString("pt-BR", { month: "long", year: "numeric" });
+        const celulas = ["D", "S", "T", "Q", "Q", "S", "S"].map((d) => {
+            const c = document.createElement("span");
+            c.className = "cal-sem"; c.textContent = d; c.setAttribute("aria-hidden", "true");
+            return c;
+        });
+        const total = new Date(ano, mes + 1, 0).getDate();
+        for (let n = 1; n <= total; n++) {
+            const d = new Date(ano, mes, n), dia = A.diaLocal(d), feito = feitos.has(dia);
+            const c = document.createElement(feito ? "button" : "span");
+            c.className = "cal-dia"; c.textContent = String(n);
+            if (n === 1) c.style.gridColumnStart = String(d.getDay() + 1);
+            if (dia === hoje) { c.classList.add("hoje"); c.setAttribute("aria-current", "date"); }
+            if (dia === prox) { c.classList.add("previsto"); c.title = "Próximo encontro"; }
+            if (feito) {
+                c.type = "button"; c.classList.add("feito"); c.title = "Ver este encontro";
+                c.setAttribute("aria-label", `${d.toLocaleDateString("pt-BR", { day: "numeric", month: "long" })}: encontro realizado, ver no histórico`);
+                c.addEventListener("click", () => {
+                    const li = $("histLista").querySelector(`[data-dia="${dia}"]`);
+                    if (!li) return;
+                    li.scrollIntoView({ behavior: "smooth", block: "center" });
+                    li.classList.add("achada");
+                    setTimeout(() => li.classList.remove("achada"), 2500);
+                });
+            }
+            celulas.push(c);
+        }
+        $("calGrade").replaceChildren(...celulas);
+    }
+    const mudaMes = (n) => { mesCal = new Date(mesCal.getFullYear(), mesCal.getMonth() + n, 1); desenhaCalendario(); };
+    $("calAnt").addEventListener("click", () => mudaMes(-1));
+    $("calProx").addEventListener("click", () => mudaMes(1));
+
     function desenhaHistorico() {
         const hist = A.historico();
         $("histLista").replaceChildren(...hist.map((h) => {
@@ -253,7 +381,7 @@
             const partes = [];
             if (h.leitura) partes.push(h.leitura.titulo);
             h.mensagens.forEach((m) => partes.push(m.titulo));
-            return itemLista({
+            const li = itemLista({
                 titulo: data.charAt(0).toUpperCase() + data.slice(1),
                 sub: (h.leitura ? h.leitura.capitulo : "") + (h.duracao ? ` · ${duracaoTexto(h.duracao)}` : ""),
                 trecho: partes.join(" · "),
@@ -261,6 +389,10 @@
                 remover: () => { if (confirm("Apagar este registro do histórico?")) A.removeHist(h.quando); },
                 rotuloRemover: "Apagar este registro",
             });
+            li.classList.add("item-hist");
+            li.dataset.dia = h.dia;
+            li.append(notasDoEncontro(h));
+            return li;
         }));
         $("histVazio").hidden = hist.length > 0;
         $("histLimpar").hidden = !hist.length;
@@ -293,6 +425,13 @@
         return d;
     }
 
+    // Como proximaData, mas se o encontro de hoje já foi registrado passa para a semana seguinte.
+    function proximoEncontro(l) {
+        const p = proximaData(l), dia = A.diaLocal(p);
+        if (dia === A.diaLocal() && A.historico().some((h) => h.dia === dia)) p.setDate(p.getDate() + 7);
+        return p;
+    }
+
     function desenhaLembrete() {
         const l = lembrete();
         lemDia.value = ativo(l) ? String(l.dia) : "";
@@ -313,6 +452,7 @@
         }
         store.set("lembrete", l);
         desenhaLembrete();
+        desenhaCalendario();
         agendaNotificacao();
         mostraFaixa();
     }
@@ -363,21 +503,40 @@
         }, falta);
     }
 
+    // Cartão de abertura (Configurações): saudação, próximo encontro e o último registrado.
+    function desenhaCartao(l, hoje, feito, ehHoje) {
+        const h = hoje.getHours();
+        $("cartaoSaudacao").textContent = `${h >= 5 && h < 12 ? "Bom dia" : h >= 12 && h < 18 ? "Boa tarde" : "Boa noite"}! Paz neste lar.`;
+        const prox = ativo(l) ? proximoEncontro(l).toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long" }) : "";
+        $("cartaoProximo").textContent = ehHoje ? `Hoje é dia do Evangelho no Lar, às ${l.hora}.`
+            : prox ? `${feito ? "O encontro de hoje já foi registrado. " : ""}Próximo encontro: ${prox}, às ${l.hora}.`
+            : feito ? "O encontro de hoje já foi registrado." : "Reserve um dia e um horário da semana para o Evangelho no Lar.";
+        const ult = A.historico()[0];
+        $("cartaoUltimo").hidden = !ult || feito;
+        if (ult) $("cartaoUltimo").textContent = `Último encontro: ${new Date(ult.quando).toLocaleDateString("pt-BR", { day: "numeric", month: "long", year: "numeric" })}.`;
+        $("cartaoDia").hidden = ativo(l);
+    }
+
     // Faixa na página da leitura: "Hoje é dia do Evangelho no Lar".
     function mostraFaixa() {
         const l = lembrete();
         const hoje = new Date();
         const feito = A.historico().some((h) => h.dia === A.diaLocal(hoje));
         const faixa = $("avisoLembrete");
-        faixa.hidden = !ativo(l) || Number(l.dia) !== hoje.getDay() || feito;
+        const ehHoje = ativo(l) && Number(l.dia) === hoje.getDay() && !feito;
+        const cartao = !!cfg("cartaoInicio");
+        faixa.hidden = !ehHoje || cartao;                     // com o cartão de abertura, o aviso já vem nele
+        $("cartaoInicio").hidden = !cartao;
+        if (cartao) desenhaCartao(l, hoje, feito, ehHoje);
         if (!faixa.hidden) $("avisoLembreteTexto").textContent = `Hoje é dia do Evangelho no Lar, às ${l.hora}.`;
     }
     $("avisoLembreteIr").addEventListener("click", () => { location.hash = "roteiro"; });
 
     // =================== início ===================
-    const desenhaMeu = () => { desenhaFavoritos(); desenhaHistorico(); desenhaLembrete(); };
+    const desenhaMeu = () => { desenhaFavoritos(); desenhaHistorico(); desenhaLembrete(); desenhaCalendario(); };
     document.addEventListener("evlar:favoritos", desenhaFavoritos);
-    document.addEventListener("evlar:historico", () => { desenhaHistorico(); mostraFaixa(); });
+    document.addEventListener("evlar:historico", () => { desenhaHistorico(); desenhaCalendario(); mostraFaixa(); });
+    document.addEventListener("evlar:config", mostraFaixa);
     window.addEventListener("hashchange", () => { mostraTempo(); if (location.hash === "#meu") desenhaMeu(); });
     window.addEventListener("popstate", mostraTempo);
     document.addEventListener("visibilitychange", () => { if (!document.hidden) { mostraFaixa(); agendaNotificacao(); } });

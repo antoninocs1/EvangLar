@@ -823,3 +823,79 @@ body.modo-tv .busca-oracao { display: none; }
 .oracoes-inicio .oracao-escolha select { max-width: none; font-size: 1.05rem; padding-top: .65rem; padding-bottom: .65rem; color: var(--destaque); background-color: var(--destaque-claro); border: 2px solid var(--destaque); border-radius: 10px; }
 .oracoes-inicio .oracao-escolha select option, .oracoes-inicio .oracao-escolha select optgroup { color: var(--tinta); background: var(--papel); }
 @media (max-width: 560px) { .oracoes-inicio .oracao-escolha select { flex-basis: 100%; } }
+
+/* =====================================================================
+   Versão 1.040: anotações do encontro, perguntas, calendário, cartão de abertura e barra inferior.
+   ===================================================================== */
+.leitura .limite-cap { text-align: center; hyphens: manual; }
+.leitura > .limite-cap.inicio { width: fit-content; }
+
+.campo-nota { display: grid; gap: .25rem; margin: .9rem 0; }
+.campo-nota > span { font-size: .9rem; color: var(--destaque); }
+.campo-nota small { color: var(--suave); }
+.campo-nota input, .campo-nota textarea {
+  width: 100%; font: inherit; font-size: 1rem; line-height: 1.5; color: var(--tinta); background: var(--papel);
+  border: 1px solid var(--linha); border-radius: 8px; padding: .5rem .7rem; resize: vertical;
+}
+.campo-nota :is(input, textarea):focus { outline: 2px solid var(--destaque); outline-offset: 1px; border-color: var(--destaque); }
+.passo h3.rot-perg-titulo { font-size: 1.05rem; font-weight: normal; color: var(--destaque); margin: 1rem 0 .3rem; }
+.rot-nomes { overflow-wrap: anywhere; }
+
+.item-hist { flex-wrap: wrap; }
+.item-hist .item-abrir { flex: 1 1 0; }
+.item-hist.achada { outline: 3px solid var(--destaque); outline-offset: 2px; }
+.hist-notas { flex: 1 0 100%; border-top: 1px solid var(--linha); padding: .4rem .8rem .5rem; font-size: .9rem; min-width: 0; }
+.hist-notas p { margin: .2rem 0; white-space: pre-line; overflow-wrap: anywhere; }
+.hist-notas strong { font-weight: normal; color: var(--destaque); }
+
+.calendario { max-width: 24rem; margin: .8rem 0; }
+.cal-topo { display: flex; align-items: center; justify-content: space-between; margin-bottom: .5rem; }
+.cal-topo strong { display: inline-block; font-weight: normal; color: var(--destaque); }
+.cal-topo strong::first-letter { text-transform: uppercase; }
+.cal-topo button { padding: .55rem .8rem; }
+.cal-grade { display: grid; grid-template-columns: repeat(7, 1fr); gap: .2rem; }
+.cal-sem, .cal-dia { display: grid; place-items: center; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; font-size: .85rem; }
+.cal-sem { color: var(--suave); font-size: .75rem; }
+.cal-dia { min-height: 2.3rem; padding: 0; border: 1px solid transparent; border-radius: 8px; background: none; color: var(--tinta); }
+.cal-dia.hoje { font-weight: bold; text-decoration: underline; text-underline-offset: 3px; }
+.cal-dia.previsto, .leg-prox { border: 1px dashed var(--destaque); }
+.cal-dia.feito { background: var(--destaque); border-color: var(--destaque); color: var(--sobre-destaque); }
+
+.cartao-abertura {
+  background: var(--papel); border: 1px solid var(--destaque); border-radius: 12px; box-shadow: var(--sombra);
+  padding: 1.1rem 1.4rem .6rem; margin: 1rem 0 0; text-align: center;
+}
+.cartao-abertura h2 { margin: 0; font-size: 1.35rem; font-weight: normal; color: var(--destaque); }
+.cartao-abertura p { margin: .3rem 0; }
+.cartao-abertura .botoes-linha { justify-content: center; }
+body.modo-tv .cartao-abertura, body.tela-cheia .cartao-abertura { display: none; }
+
+.barra-celular { display: none; }
+@media (max-width: 860px) {
+  :root.com-barra { --barra: 3.6rem; }
+  :root.com-barra .barra-celular {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 25; height: var(--barra);
+    display: grid; grid-template-columns: repeat(4, 1fr); background: var(--papel); border-top: 1px solid var(--linha);
+  }
+  .barra-link { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .15rem; font-size: .75rem; line-height: 1.2; color: var(--suave); text-decoration: none; }
+  .barra-link [data-icon] svg { width: 1.35rem; height: 1.35rem; }
+  .barra-link.active { color: var(--destaque); background: var(--destaque-claro); }
+  .barra-link:focus-visible { outline-offset: -3px; }
+  :root.com-barra body:not(.modo-tv, .tela-cheia) .main { padding-bottom: var(--barra); }
+  :root.com-barra body:not(.modo-tv, .tela-cheia) :is(.roteiro-pill, .update-toast) { bottom: calc(var(--barra) + .7rem); }
+  :root.com-barra body:not(.modo-tv, .tela-cheia) > .aviso-rapido { bottom: calc(var(--barra) + .9rem); }
+  :root.com-barra body:is(.modo-tv, .tela-cheia) .barra-celular { display: none; }
+}
+@media print { .barra-celular, .cartao-abertura { display: none !important; } }
+/* celular estreito: o topo cabe na tela mesmo com Instalar e Início juntos */
+@media (max-width: 420px) {
+  .topbar { gap: .35rem; padding: .5rem .6rem; }
+  .topbar-tools { gap: .25rem; }
+  .relogio { margin-right: 0; padding: .18rem .35rem; }
+  .relogio .rel-ic { display: none; }
+  .relogio .rel-hora { margin-left: .3em; }
+}
+@media (max-width: 860px) { :root.com-barra .btn-inicio { display: none; } }   /* o Início já está na barra */
+/* listas de Configurações não passam da largura da tela (nomes de voz compridos) */
+.cfg-lista { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 560px) { .cfg-texto { flex: 1 1 0; } .cfg-item:has(select) .cfg-texto { flex-basis: 100%; } }

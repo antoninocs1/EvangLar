@@ -9,7 +9,7 @@
     const themeMeta = document.querySelector('meta[name="theme-color"]');
     const mobileQuery = window.matchMedia("(max-width: 860px)");
 
-    const APP_VERSION = "1.039";
+    const APP_VERSION = "1.040";
     $("app-version").textContent = `EvangLar · versão ${APP_VERSION}`;
 
     const storage = {
@@ -35,7 +35,7 @@
     };
 
     const marcaMenu = (key) => {
-        document.querySelectorAll(".menu-link").forEach((a) => {
+        document.querySelectorAll(".menu-link, .barra-link").forEach((a) => {
             const on = a.dataset.page === key;
             a.classList.toggle("active", on);
             if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");

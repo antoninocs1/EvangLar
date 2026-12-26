@@ -368,7 +368,7 @@
     };
 
     let html = '';
-    if (limite.inicio) html += `<p class="limite-cap"${lg}>${esc(avisoLimite('inicio', !!tf))}</p>`;
+    if (limite.inicio) html += `<p class="limite-cap inicio"${lg}>${esc(avisoLimite('inicio', !!tf))}</p>`;
     if (tf) {
       html += `<div${lg}><p class="capitulo">${esc(tf.rotulo)}${tf.grupo ? ' · ' + esc(tf.grupo) : ''}</p>`;
       if (cap.num) html += `<p class="titulo-cap">${esc(tf.capitulo)}</p>`;
@@ -477,16 +477,17 @@
     };
   }
 
-  // "Início do Capítulo V – ..." / "Fim do Capítulo V – ..." (em francês quando o original está na tela).
+  // "Início do Capítulo V" (o título já vem logo abaixo) / "Fim do Capítulo V – ..." (em francês quando o original está na tela).
   function avisoLimite(qual, outra) {
     const { cap } = estado.secao;
+    const comTitulo = (t) => (qual === 'inicio' ? '' : ` – ${t}`);
     if (outra) {
       const X = dados[idioma];
-      const nome = `${cap.rotulo.replace('Capítulo', TXT[idioma].cap)} – ${X.capitulos[cap.id]?.titulo || cap.titulo}`;
+      const nome = `${cap.rotulo.replace('Capítulo', TXT[idioma].cap)}${comTitulo(X.capitulos[cap.id]?.titulo || cap.titulo)}`;
       return TXT[idioma].limite(qual, cap, nome);
     }
     const nome = cap.id === 'prefacio' ? 'do Prefácio' : cap.id === 'introducao' ? 'da Introdução'
-      : `do ${cap.rotulo} – ${cap.titulo}`;
+      : `do ${cap.rotulo}${comTitulo(cap.titulo)}`;
     return (qual === 'inicio' ? 'Início ' : 'Fim ') + nome;
   }
 
@@ -547,9 +548,19 @@
   // usado pela busca (hub/busca.js)
   // usado também pelo progresso (hub/progresso.js)
   window.EVLAR_LEITURA = {
-    secoes: SECOES, seq: SEQ, capitulos: D.capitulos, atual,
+    secoes: SECOES, seq: SEQ, capitulos: D.capitulos, atual, proximoNaoLido,
     abrir(id, bloco, origem) { const s = porId[id]; if (s) { mostrar(s, bloco || 0, origem || 'busca'); folhear(); } },
   };
+  // Próximo trecho do livro ainda não lido, depois do último aberto em sequência ("livroPos"); -1 se já leu tudo.
+  function proximoNaoLido() {
+    const de = store.get('livroPos', -1);
+    const lidos = new Set((store.get('progresso', {}) || {}).t || []);
+    for (let n = 1; n <= SEQ.length; n++) {
+      const i = (de + n + SEQ.length) % SEQ.length;
+      if (!lidos.has(chave(SEQ[i].s, SEQ[i].b))) return i;
+    }
+    return -1;
+  }
   // Voltar: a leitura que estava na tela antes (sorteada, do livro, da busca...).
   function voltar() {
     const x = pilha.pop();
@@ -618,7 +629,13 @@
     return true;
   }
   window.addEventListener('hashchange', abrePeloEndereco);
-  // Ao abrir a página: sorteia um tema, como se "Sortear leitura" fosse pressionado.
-  if (!abrePeloEndereco()) $('btnSortear').click();
+  // Ao abrir a página: o próximo trecho do livro (Configurações → Leitura ao abrir: Sequencial)
+  // ou um tema sorteado, como se "Nova Leitura" fosse pressionado.
+  function abreInicial() {
+    const i = window.EVLAR_CONFIG?.get('leituraAbrir') === 'sequencial' ? proximoNaoLido() : -1;
+    if (i >= 0) mostrar(SEQ[i].s, SEQ[i].b, 'abertura');
+    else $('btnSortear').click();
+  }
+  if (!abrePeloEndereco()) abreInicial();
   atualizaInfo();
 })();

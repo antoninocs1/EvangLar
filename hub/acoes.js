@@ -107,7 +107,9 @@
 
     // ---------- histórico ----------
     const historico = () => store.get("historico", []);
-    function registrar(duracao) {
+    // notas (opcional): { participantes, reflexao, oramos }, anotadas no roteiro ou no histórico.
+    const NOTAS = ["participantes", "reflexao", "oramos"];
+    function registrar(duracao, notas = {}) {
         const a = window.EVLAR_LEITURA?.atual?.();
         const mensagens = ["minutos", "vidafeliz"].map((id) => window.EVLAR_MSG?.atual?.(id)).filter(Boolean)
             .map((m) => ({ livro: m.id, i: m.i, titulo: `${m.livro} — ${m.rotulo}` }));
@@ -119,12 +121,21 @@
         };
         const hist = historico();
         const j = hist.findIndex((h) => h.dia === entrada.dia);     // um registro por dia
+        NOTAS.forEach((k) => { const v = (notas[k] || "").trim() || hist[j]?.[k]; if (v) entrada[k] = v; });
         if (j >= 0) { if (!entrada.duracao) entrada.duracao = hist[j].duracao; hist[j] = entrada; }
         else hist.unshift(entrada);
         hist.sort((x, y) => y.quando.localeCompare(x.quando));
         store.set("historico", hist);
         avisa("evlar:historico");
         aviso(j >= 0 ? "Registro de hoje atualizado no histórico." : "Registrado no histórico. Que a paz permaneça neste lar!");
+    }
+    function anotaHist(quando, notas) {
+        const hist = historico();
+        const h = hist.find((x) => x.quando === quando);
+        if (!h) return;
+        NOTAS.forEach((k) => { const v = (notas[k] || "").trim(); if (v) h[k] = v; else delete h[k]; });
+        store.set("historico", hist);
+        avisa("evlar:historico");
     }
     function removeHist(quando) { store.set("historico", historico().filter((h) => h.quando !== quando)); avisa("evlar:historico"); }
     function limpaHist() { store.set("historico", []); avisa("evlar:historico"); }
@@ -841,5 +852,5 @@
         else if (e.key === "o" || e.key === "O") document.querySelector('[data-acoes="leitura"] .acao-ouvir')?.click();
     });
 
-    window.EVLAR_ACOES = { store, aviso, diaLocal, enderecoApp, favoritos, removeFav, historico, registrar, removeHist, limpaHist, parar, copiaTexto };
+    window.EVLAR_ACOES = { store, aviso, diaLocal, enderecoApp, favoritos, removeFav, historico, registrar, anotaHist, removeHist, limpaHist, parar, copiaTexto };
 })();

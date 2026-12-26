@@ -17,6 +17,8 @@
     { "src": "assets/evanglar.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
   ],
   "shortcuts": [
+    { "name": "Roteiro do Evangelho no Lar", "short_name": "Roteiro", "url": "./#roteiro", "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Meu Evangelho", "url": "./#meu", "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192" }] },
     { "name": "Como fazer o Evangelho no Lar", "url": "./#como-fazer", "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192" }] }
   ]
 }

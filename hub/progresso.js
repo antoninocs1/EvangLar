@@ -63,14 +63,7 @@
         const d = e.detail || {};
         if (d.origem === "seq" || d.origem === "livro") store.set("livroPos", indiceSeq[`${d.id}.${d.bloco}`] ?? -1);
     });
-    function proximoNaoLido(de) {
-        const lidos = new Set(le().t);
-        for (let n = 1; n <= SEQ.length; n++) {
-            const i = (de + n + SEQ.length) % SEQ.length;
-            if (!lidos.has(chaveSeq[i])) return i;
-        }
-        return -1;
-    }
+    const { proximoNaoLido } = L;
     const nomeTrecho = (i) => {
         const { s, b } = SEQ[i];
         const cap = s.cap.num ? s.cap.rotulo : s.cap.titulo;
@@ -86,7 +79,7 @@
         setTimeout(() => $("leitura").scrollIntoView({ behavior: "smooth", block: "start" }), 80);
     }
     $("progContinuar")?.addEventListener("click", () => {
-        const i = proximoNaoLido(store.get("livroPos", -1));
+        const i = proximoNaoLido();
         if (i < 0) { aviso("Você já leu o livro inteiro. Graças a Deus!"); return; }
         abreTrecho(i);
     });
@@ -112,7 +105,7 @@
             ` de O Evangelho Segundo o Espiritismo (${feitos} de ${total} trechos).`);
         $("progBarra").style.width = `${porc}%`;
         $("progBarraCaixa").setAttribute("aria-valuenow", String(porc));
-        const prox = proximoNaoLido(store.get("livroPos", -1));
+        const prox = proximoNaoLido();
         $("progProximo").textContent = prox < 0 ? "Livro inteiro lido!" : `Próximo trecho: ${nomeTrecho(prox)}.`;
         $("progContinuar").disabled = prox < 0;
 

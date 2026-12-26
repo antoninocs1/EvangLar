@@ -7,6 +7,9 @@
 
     const PADRAO = {
         qualquerMensagem: false,   // Nova Leitura pode abrir a 2ª, 3ª... mensagem do tema
+        leituraAbrir: "aleatoria", // ao abrir: "aleatoria" (sorteio) ou "sequencial" (próximo trecho do livro não lido)
+        cartaoInicio: false,       // cartão de abertura na tela inicial (hub/meu.js)
+        barraCelular: false,       // barra inferior no celular
         mensagemDia: true,         // ao abrir, a mensagem do dia (a mesma em todos os aparelhos) em vez do sorteio
         oracaoHora: true,          // ao abrir, a Oração da Manhã ou a da Noite já escolhida na lista de orações
         fundoDia: true,            // fundo que segue a hora do dia
@@ -37,6 +40,7 @@
         root.dataset.periodo = p;
         root.classList.toggle("fundo-dia", !!cfg.fundoDia);
         root.classList.toggle("sem-anim", !cfg.animacoes);
+        root.classList.toggle("com-barra", !!cfg.barraCelular);
         const info = $("cfgFundoInfo");
         if (info) info.textContent = `Tons de amanhecer, dia, entardecer e noite, conforme o relógio. Agora: ${PERIODOS[p]}.`;
     }
@@ -109,7 +113,7 @@
             return;
         }
         const quando = obj.criado ? new Date(obj.criado).toLocaleString("pt-BR") : "data desconhecida";
-        if (!confirm(`Abrir a cópia de ${quando}?\nOs favoritos, histórico, progresso e configurações deste aparelho serão substituídos pelos do arquivo.`)) return;
+        if (!confirm(`Abrir a cópia de ${quando}?\nOs favoritos, histórico, anotações, progresso e configurações deste aparelho serão substituídos pelos do arquivo.`)) return;
         try {
             Object.keys(localStorage).filter((k) => k.startsWith("evlar.")).forEach((k) => localStorage.removeItem(k));
             Object.entries(obj.dados).forEach(([k, v]) => { if (k.startsWith("evlar.") && typeof v === "string") localStorage.setItem(k, v); });

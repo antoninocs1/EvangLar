@@ -2,7 +2,7 @@
 
 Aplicativo em **HTML, CSS e JavaScript puros** (sem frameworks e sem instalação), no mesmo modelo do MathAcs: menu lateral, tema claro/escuro, PWA e modo offline.
 
-**Versão 1.039**
+**Versão 1.040**
 
 ## Como usar
 Abra `index.html` com dois cliques. Funciona sem internet e sem servidor. Publicado em HTTPS (GitHub Pages ou Vercel), também pode ser **instalado como app** e funciona offline.
@@ -12,13 +12,14 @@ Abra `index.html` com dois cliques. Funciona sem internet e sem servidor. Public
 - **↻ Prece Espírita** (`P`): uma prece da Coletânea (cap. XXVIII).
 - **↶ Voltar** (`B`), ao lado de Nova Leitura, e em cada quadro de mensagem: volta à leitura ou à mensagem que estava na tela antes (sorteada, do livro, da busca...).
 - **← Trecho anterior / Próximo trecho →** (`←` `→`): segue o livro na ordem, mensagem por mensagem; no começo e no fim de cada capítulo aparece *Início do Capítulo …* / *Fim do Capítulo …*.
+- **Leitura ao abrir** (Configurações): *Aleatória* (padrão) ou *Sequencial*, que abre o próximo trecho do livro ainda não lido. No Roteiro, o passo Leitura também tem **Continuar o livro**.
 - **Pesquisar** (caixa com lupa, tecla `/`): procura palavras ou frases nas leituras, em Minutos de Sabedoria, em Vida Feliz, nas falas de Jesus e no Novo Testamento, nas frases impulsionadoras e nas orações e salmos (ignora acentos); clique no resultado para abrir.
 - O livro ao lado do título balança e passa as páginas quando uma leitura é escolhida.
 - Temas das *Instruções dos Espíritos* com várias mensagens aparecem separados por autor: `←` `→`.
 - **Nova mensagem** em cada quadro (`M` Minutos de Sabedoria, `V` Vida Feliz); **← Anterior** e **Próxima →** seguem a ordem do livro, com aviso de *Início* e *Fim* do livro; em **nº** digite o número da mensagem (em Vida Feliz, que o livro numera em romanos, vale `200` ou `CC`; aparece *Mensagem CC (200)*). Compartilhar uma mensagem manda o link dela (`#minutos-193`, `#vidafeliz-200`).
 - **Compartilhar com o grupo**: um só link com a leitura e as duas mensagens da tela (`#cap12-5.1&minutos-193&vidafeliz-200`); quem abrir vê exatamente o mesmo — para o Evangelho em grupo pela internet (WhatsApp, Meet, Zoom...).
 - `A−` / `A+` mudam o tamanho da letra; `F` liga a tela cheia.
-- **Idioma** (lista de escolha na barra da leitura): **PT · Português**, **FR · Original** (`L`) — o mesmo trecho, com os títulos, no original em francês de Allan Kardec (3ª edição, 1866, domínio público), lido em voz francesa —, **EN · English** (`E`) e **IT · Italiano** (`I`) — traduções para o inglês e o italiano feitas com IA a partir do original francês, ainda não revisadas, lidas em voz inglesa e italiana. Os arquivos (`dados/evangile.js`, 840 KB; `dados/gospel.js`, 760 KB; `dados/vangelo.js`, 790 KB) só são baixados quando se escolhe o idioma (o service worker os guarda para o modo offline).
+- **Idioma** (lista de escolha na barra da leitura): **PT · Português**, **FR · Original** (`L`) — o mesmo trecho, com os títulos, no original em francês de Allan Kardec (3ª edição, 1866, domínio público), lido em voz francesa —, **EN · English** (`E`) e **IT · Italiano** (`I`) — traduções para o inglês e o italiano feitas com IA a partir do original francês, ainda não revisadas, lidas em voz inglesa e italiana. Os arquivos (`dados/evangile.js`, 840 KB; `dados/gospel.js`, 760 KB; `dados/vangelo.js`, 790 KB) só são baixados quando se escolhe o idioma (a partir daí o service worker os guarda para o modo offline).
 - **Opções**: escolher capítulo e subtema à mão, incluir Prefácio, Introdução e preces em Nova Leitura e recomeçar o ciclo.
 - No canto da leitura e de cada mensagem: **ouvir** em voz alta (`O`, com ajuste de velocidade), guardar nos **favoritos**, **compartilhar** (WhatsApp e outros) e **copiar**. Ao ouvir, a frase e a palavra lidas ficam marcadas no texto (CSS Custom Highlight API; a palavra depende de a voz informar as palavras).
 - A leitura entra deslizando (para o lado no trecho anterior/próximo); as páginas aparecem suavemente.
@@ -32,6 +33,10 @@ Abra `index.html` com dois cliques. Funciona sem internet e sem servidor. Public
 - **Botão Início** (casinha) no canto direito do topo, em todas as páginas fora da tela inicial.
 - **Roteiro**: o anel do cronômetro vai se fechando até a duração prevista (fica laranja ao passar); o minuto de silêncio escurece a tela com um círculo que cresce e diminui (inspire… expire…) e um anel que se fecha em 60 segundos.
 - **Leitura do livro** (Meu Evangelho): um trecho ou mensagem conta como lido depois de uns 15 segundos à vista; mostra a porcentagem lida, **Continuar o livro** (próximo trecho não lido a partir de onde parou) e os mapas dos capítulos (Prefácio, Introdução, I a XXVIII, coloridos conforme o que já foi lido; tocar abre o próximo trecho não lido do capítulo) e das mensagens de Minutos de Sabedoria e Vida Feliz.
+- **Anotações do encontro**: no Roteiro, *Quem participa hoje* (Preparação), *O que refletimos* (Comentários) e *Por quem vamos orar* (Vibrações; os nomes continuam para os próximos encontros). Ao concluir, vão para o histórico, onde podem ser editadas (**Anotar** / **Editar anotações**). Ficam só no aparelho e entram na cópia de segurança.
+- **Perguntas para conversar** (passo Comentários): duas sobre o capítulo lido, uma geral e uma para as crianças; **↻ Outras perguntas** troca as duas últimas (`dados/perguntas.js`).
+- **Calendário dos encontros** (Meu Evangelho): dias realizados e o próximo encontro; tocar num dia realizado mostra o registro.
+- **Cartão de abertura** e **Barra inferior no celular**: opções em Configurações, desligadas por padrão.
 - **Meu Evangelho**: favoritos, histórico dos encontros (botão **Registrar** ou ao concluir o roteiro) e lembrete semanal (notificação, com o app aberto ou instalado, e evento na agenda do celular). Tudo fica guardado só neste aparelho (`localStorage`); limpar o cache pelo botão do topo não apaga esses dados.
 - **Mensagens de Apoio** (`#apoio`): sete textos sobre a importância do Evangelho no Lar e da família, em caixas que abrem, com ouvir, favoritos, compartilhar e copiar; entram na busca e cada um tem seu link (`#apoio-jesus-contigo`).
 - Menu: **Início**, **Leitura do Evangelho**, **Mensagens**, **Como fazer o Evangelho no Lar**, **Mensagens de Apoio**, **Roteiro**, **Meu Evangelho**, **Configurações**, **Sobre** e **Outros apps** (MathAcs, SSena, PCF, DinoGames).
@@ -72,6 +77,7 @@ dados/evangelho.js      # o livro dividido (capítulo → subtema → mensagem p
 dados/evangile.js       # o original francês (3ª edição, 1866): capítulo → número do item → parágrafos
 dados/gospel.js         # tradução inglesa (IA, a partir do francês), mesma estrutura
 dados/vangelo.js        # tradução italiana (IA, a partir do francês), mesma estrutura
+dados/perguntas.js      # perguntas para conversar, por capítulo (passo Comentários)
 dados/mensagens.js      # 288 mensagens de Minutos de Sabedoria, 200 de Vida Feliz, 169 do Novo testamento (104 falas de Jesus e 65 outras passagens) e 91 frases impulsionadoras
 assets/                 # logo (evanglar.svg) e ícones PNG do PWA
 ferramentas/            # scripts que geram os dados e os ícones
