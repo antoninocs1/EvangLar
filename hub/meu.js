@@ -229,7 +229,7 @@
     }
     function abreLeitura(id, bloco) { irPara(bloco ? `${id}.${bloco}` : id, "leitura"); }
     function abreMensagem(livro, i) {
-        irPara("mensagens", "msg-" + livro);
+        irPara("mensagens", window.EVLAR_MSG?.quadro(livro) || "mensagens");
         window.EVLAR_MSG?.mostrar(livro, i);
     }
 
@@ -238,7 +238,7 @@
         const ul = $("favLista");
         ul.replaceChildren(...lista.map((f) => itemLista({
             titulo: f.titulo, sub: f.tipo === "leitura" ? `${f.sub}` : f.sub, trecho: f.trecho,
-            abrir: () => (f.tipo === "leitura" ? abreLeitura(f.id, f.bloco) : abreMensagem(f.livro, f.i)),
+            abrir: () => (f.tipo === "oracao" ? (location.hash = f.slug) : f.tipo === "leitura" ? abreLeitura(f.id, f.bloco) : abreMensagem(f.livro, f.i)),
             remover: () => A.removeFav(f.k), rotuloRemover: "Tirar dos favoritos",
         })));
         $("favVazio").hidden = lista.length > 0;

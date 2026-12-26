@@ -47,6 +47,9 @@
     const q = (box, sel) => limpa(box.querySelector(sel)?.textContent);
     function textoMensagem(box) {
         const num = q(box, ".msg-num");
+        // falas de Jesus, Novo Testamento e frases: a referência (ou o autor) no lugar do número
+        const ref = box.querySelector(".msg-ref");
+        if (ref) return `${q(box, ".msg-texto")}\n\n— ${ref.hidden ? q(box, ".msg-livro") : `${limpa(ref.textContent)} · ${q(box, ".msg-livro")}`}`;
         return `${q(box, ".msg-texto")}\n\n— ${q(box, ".msg-livro")}${num ? `, ${num}` : ""} · ${q(box, ".msg-autor")}`;
     }
     const linkMensagem = (livro) => {
@@ -89,7 +92,7 @@
     function favMensagem(livro) {
         const m = window.EVLAR_MSG?.atual?.(livro);
         if (!m) return null;
-        return { k: `M:${livro}:${m.i}`, tipo: "msg", livro, i: m.i, titulo: `${m.livro} — ${m.rotulo}`, sub: m.autor, trecho: corta(m.t) };
+        return { k: `M:${livro}:${m.i}`, tipo: "msg", livro, i: m.i, titulo: `${m.livro} — ${m.rotulo}`, sub: m.r || m.autor, trecho: corta(m.t) };
     }
     function alternaFav(item) {
         if (!item) return;
@@ -413,7 +416,8 @@
             const box = bt.closest(".mensagem");
             return {
                 caixa: box,
-                falas: () => [{ el: null, texto: `${q(box, ".msg-livro")}. ${q(box, ".msg-num")}.` }, { el: box.querySelector(".msg-texto"), texto: q(box, ".msg-texto") }],
+                falas: () => [{ el: null, texto: `${q(box, ".msg-livro")}. ${q(box, ".msg-num")}.` }, { el: box.querySelector(".msg-texto"), texto: q(box, ".msg-texto") },
+                    ...[...box.querySelectorAll(".msg-ref:not([hidden]), .msg-nota:not([hidden])")].map((el) => ({ el, texto: limpa(el.textContent) }))],
                 texto: () => textoMensagem(box), link: () => linkMensagem(box.dataset.livro), fav: () => favMensagem(box.dataset.livro), titulo: () => q(box, ".msg-livro"),
             };
         },
@@ -434,7 +438,11 @@
                 caixa: o,
                 falas: () => [{ el: null, texto: titulo() + "." }, ...corpo().map((el) => ({ el, texto: limpa(textoComQuebras(semNumeros(el))) }))],
                 texto: () => [titulo(), ...corpo().map((el) => (el.tagName === "LI" ? "• " : "") + textoComQuebras(el)), ref() ? `— ${ref()}` : ""].filter(Boolean).join("\n\n"),
-                link: () => (o.dataset.link || `${enderecoApp()}#roteiro`),
+                link: () => `${enderecoApp()}#${o.dataset.slug || "roteiro"}`,
+                fav: () => (o.dataset.slug ? {
+                    k: `O:${o.dataset.slug}`, tipo: "oracao", slug: o.dataset.slug, titulo: titulo(), sub: ref() || "Oração",
+                    trecho: corta(corpo().slice(0, 2).map((el) => textoComQuebras(semNumeros(el))).join(" ")),
+                } : null),
                 titulo,
             };
         },
@@ -510,13 +518,27 @@
         mostra(0);
     });
 
-    // Botões ouvir, compartilhar e copiar em cada sugestão de prece (dentro do quadro, logo abaixo do título).
+    // Nome de cada oração no endereço (#salmo-91, #oracao-da-noite, #prece-inicial-sugestao-1), usado no link e nos favoritos.
+    // Títulos repetidos (Pai Nosso, Ave Maria) levam também o autor: #pai-nosso-jose-silverio-horta.
+    const autorDe = (el) => limpa(el.querySelector(":scope > summary small")?.textContent).replace(/^\(|\)$/g, "");
+    const paraSlug = (t) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    const fontesOracoes = [...document.querySelectorAll("#oracoes > details, #oracoesExtras > details, .passo [data-abas] > blockquote[data-titulo]")];
+    const slugs = new Set();
+    // as orações sem autor primeiro, para ficarem com o nome simples
+    [...fontesOracoes].sort((a, b) => !!autorDe(a) - !!autorDe(b)).forEach((el) => {
+        let s = paraSlug(tituloOracao(el));
+        if (slugs.has(s)) s = paraSlug(`${tituloOracao(el)} ${autorDe(el).split(" - ")[0]}`);
+        slugs.add(s);
+        el.dataset.slug = s;
+    });
+
+    // Botões ouvir, favoritar, compartilhar e copiar em cada sugestão de prece (dentro do quadro, logo abaixo do título).
     document.querySelectorAll(".passo blockquote.evangelho[data-titulo]").forEach((o) => {
         o.classList.add("oracao");
         const cont = document.createElement("div");
         cont.className = "acoes acoes-oracao";
         cont.dataset.acoes = "oracao";
-        cont.dataset.botoes = "ouvir compartilhar copiar";
+        cont.dataset.botoes = "ouvir favorito compartilhar copiar";
         cont.setAttribute("aria-label", "Ações da oração");
         const s = o.querySelector(":scope > summary");
         if (s) s.after(cont); else o.prepend(cont);
@@ -566,14 +588,14 @@
 
     // ---------- orações em listas de escolha (tela inicial, prece inicial e prece final) ----------
     // As listas são montadas com as orações escritas uma vez só no HTML (#oracoes, no roteiro, e #oracoesExtras).
-    // Nada aparece até escolher; a escolhida vem numa caixa com ouvir, compartilhar e copiar.
-    const autorDe = (el) => limpa(el.querySelector(":scope > summary small")?.textContent).replace(/^\(|\)$/g, "");
+    // Nada aparece até escolher; a escolhida vem numa caixa com ouvir, favoritar, compartilhar e copiar.
     const itensOracoes = (els) => els.filter((el) => el.tagName === "DETAILS").map((el) => {
         const autor = autorDe(el).split(" - ")[0];
-        return { grupo: "Orações", rotulo: tituloOracao(el) + (autor ? ` (${autor})` : ""), el };
+        return { grupo: el.dataset.grupo || "Orações", rotulo: tituloOracao(el) + (autor ? ` (${autor})` : ""), el };
     });
+    const opcaoOracao = (sel, chave) => [...(sel?.options || [])].find((o) => o.dataset.oracao === chave || o.dataset.slug === chave);
     function escolheOracao(sel, chave) {
-        const op = sel?.querySelector(`option[data-oracao="${chave}"]`);
+        const op = opcaoOracao(sel, chave);
         if (!op) return;
         sel.value = op.value;
         sel.dispatchEvent(new Event("change"));
@@ -596,6 +618,7 @@
             }
             const op = new Option(rotulo, String(fontes.length));
             if (el.dataset.oracao) op.dataset.oracao = el.dataset.oracao;
+            op.dataset.slug = el.dataset.slug || "";
             g.append(op);
             fontes.push(el);
         });
@@ -608,11 +631,11 @@
             const o = document.createElement("article");
             o.className = "oracao oracao-avulsa" + (src.classList.contains("poema") ? " poema" : "");
             o.dataset.titulo = src.dataset.titulo || tituloOracao(src);
-            o.dataset.link = caixa.closest("#page-roteiro") ? `${enderecoApp()}#roteiro` : enderecoApp();
+            o.dataset.slug = src.dataset.slug || "";
             const acoes = document.createElement("div");
             acoes.className = "acoes acoes-oracao";
             acoes.dataset.acoes = "oracao";
-            acoes.dataset.botoes = "ouvir compartilhar copiar";
+            acoes.dataset.botoes = "ouvir favorito compartilhar copiar";
             acoes.setAttribute("aria-label", "Ações da oração");
             montaAcoes(acoes);
             const h = document.createElement("h3");
@@ -627,6 +650,7 @@
             }
             [...src.children].filter((el) => !el.matches("summary, .acoes")).forEach((el) => o.append(el.cloneNode(true)));
             caixa.append(o);
+            atualizaEstrelas();
         });
     }
     const oracoesRoteiro = [...($("oracoes")?.children || [])];
@@ -644,8 +668,48 @@
     document.querySelectorAll(".passo .sel-oracao").forEach((sel) =>
         montaEscolha(sel, sel.closest("label").nextElementSibling, itensOracoes(oracoesRoteiro)));
 
+    // Oração conforme a hora (Configurações): deixa aberta a da Manhã (5h às 12h) ou a da Noite (18h às 5h), sem rolar a tela.
+    // Quando a pessoa escolhe outra na lista, a escolha dela fica.
+    const selInicio = $("selOracao");
+    let escolhaPropria = false, trocaAutomatica = false;
+    selInicio?.addEventListener("change", () => { if (!trocaAutomatica) escolhaPropria = true; });
+    function oracaoDaHora() {
+        if (!selInicio || escolhaPropria) return;
+        const h = new Date().getHours();
+        const slug = !cfg("oracaoHora") ? "" : h >= 5 && h < 12 ? "oracao-da-manha" : h >= 18 || h < 5 ? "oracao-da-noite" : "";
+        const valor = (slug && opcaoOracao(selInicio, slug)?.value) || "";
+        if (selInicio.value === valor) return;
+        trocaAutomatica = true;
+        selInicio.value = valor;
+        selInicio.dispatchEvent(new Event("change"));
+        trocaAutomatica = false;
+    }
+    oracaoDaHora();
+    document.addEventListener("evlar:config", oracaoDaHora);
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) oracaoDaHora(); });
+
+    // Abre a oração indicada no endereço (#salmo-91).
+    function oracaoPeloEndereco() {
+        let h = "";
+        try { h = decodeURIComponent(location.hash.slice(1)); } catch { /* endereço inválido */ }
+        const slug = h.split("&").find((s) => slugs.has(s));
+        if (slug) setTimeout(() => escolheOracao(selInicio, slug), 120);
+    }
+    oracaoPeloEndereco();
+    window.addEventListener("hashchange", oracaoPeloEndereco);
+
+    // usado pela busca (hub/busca.js)
+    window.EVLAR_ORACOES = {
+        lista: () => fontesOracoes.map((el) => ({
+            slug: el.dataset.slug, titulo: tituloOracao(el), sub: autorDe(el) || limpa(el.querySelector(".ref")?.textContent),
+            livro: el.dataset.grupo === "Salmos" ? "Salmo" : "Oração",
+            texto: [...el.querySelectorAll("p:not(.ref), li")].map((p) => limpa(textoComQuebras(semNumeros(p)))).join(" "),
+        })),
+        abrir: (slug) => escolheOracao(selInicio, slug),
+    };
+
     document.addEventListener("evlar:leitura", () => { paraSeFor($("leitura")); atualizaEstrelas(); });
-    document.addEventListener("evlar:mensagem", (e) => { paraSeFor($("msg-" + e.detail.id)); atualizaEstrelas(); });
+    document.addEventListener("evlar:mensagem", (e) => { paraSeFor($(e.detail.quadro)); atualizaEstrelas(); });
     document.addEventListener("evlar:favoritos", atualizaEstrelas);
     window.addEventListener("pagehide", () => temVoz && speechSynthesis.cancel());
 

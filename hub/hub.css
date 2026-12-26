@@ -768,3 +768,18 @@ input.chave:focus-visible { outline: 2px solid var(--destaque); outline-offset: 
   .cfg-item select { max-width: 100%; flex: 1 1 100%; }
   .cfg-lista { padding: .2rem .9rem; }
 }
+
+/* ---------- mensagem do dia (selo ou botão, acima dos botões do quadro) ---------- */
+.msg-dia { text-align: center; margin: .2rem 0 .7rem; font-size: .8rem; color: var(--destaque); }
+.msg-dia [hidden] { display: none; }
+body.modo-tv .msg-dia button { display: none; }
+@media print { .msg-dia { display: none; } }
+
+/* ---------- falas de Jesus, Novo Testamento e frases impulsionadoras (abaixo das Orações) ---------- */
+.frases-inicio { margin-top: 1rem; }
+.frases-inicio .oracao-escolha { margin-bottom: 1rem; }
+.frases-inicio .msg-texto { margin-bottom: .5rem; }
+.msg-ref { margin: 0 0 1rem; text-align: right; font-size: .85em; color: var(--suave); }
+.msg-nota { margin: 0 0 1rem; text-align: left; font-size: .88em; line-height: 1.55; color: var(--suave); border-left: 3px solid var(--destaque); padding-left: .8rem; }
+.msg-ref[hidden], .msg-nota[hidden] { display: none; }
+body.modo-tv .frases-inicio, body.tela-cheia .frases-inicio { display: none; }

@@ -1,4 +1,5 @@
-// EvangLar — caixa de busca: procura nas leituras do Evangelho, em Minutos de Sabedoria e em Vida Feliz.
+// EvangLar — caixa de busca: procura nas leituras do Evangelho, em Minutos de Sabedoria, em Vida Feliz,
+// nas falas de Jesus, no Novo Testamento, nas frases impulsionadoras e nas orações e salmos.
 // Ignora acentos e maiúsculas; com várias palavras, mostra o que tiver todas elas.
 (() => {
     const $ = (id) => document.getElementById(id);
@@ -33,8 +34,11 @@
         }
         const M = window.MENSAGENS || {};
         Object.entries(M).forEach(([id, l]) => l.mensagens.forEach((m, i) => {
-            indice.push({ tipo: "msg", id, i, livro: l.titulo, titulo: `${l.titulo} — Mensagem ${m.n}`, sub: l.autor, texto: m.t, nt: norm(m.t), ntit: "" });
+            indice.push({ tipo: "msg", id, i, livro: l.titulo, titulo: `${l.titulo} — ${/\d/.test(m.r || "") ? m.r : `Mensagem ${m.n}`}`, sub: m.r || l.autor, texto: m.t, nt: norm(`${m.t} ${m.r || ""}`), ntit: norm(m.r || "") });
         }));
+        (window.EVLAR_ORACOES?.lista() || []).forEach((o) => {
+            indice.push({ tipo: "oracao", id: o.slug, livro: o.livro, titulo: o.titulo, sub: o.sub, texto: o.texto, nt: norm(o.titulo + " " + o.texto), ntit: norm(o.titulo) });
+        });
     };
 
     const trecho = (item, palavras, q) => {
@@ -107,9 +111,11 @@
         if (it.tipo === "ev") {
             window.EVLAR_LEITURA?.abrir(it.id, it.bloco);
             $("leitura").scrollIntoView({ behavior: "smooth", block: "start" });
+        } else if (it.tipo === "oracao") {
+            window.EVLAR_ORACOES?.abrir(it.id);
         } else {
             window.EVLAR_MSG?.mostrar(it.id, it.i);
-            const card = $(it.id === "minutos" ? "msg-minutos" : "msg-vidafeliz");
+            const card = $(window.EVLAR_MSG?.quadro(it.id));
             card?.scrollIntoView({ behavior: "smooth", block: "center" });
             card?.classList.add("achada");
             setTimeout(() => card?.classList.remove("achada"), 1600);

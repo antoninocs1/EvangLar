@@ -2,6 +2,7 @@
 // Uso: node ferramentas/mensagens.js "<widget>.txt" dados/mensagens.js
 //      node ferramentas/mensagens.js --formatar dados/mensagens.js   (só reescreve o arquivo no formato legível)
 // O arquivo gerado traz uma mensagem por linha, agrupadas por livro, para ficar fácil de ler e conferir.
+// n = número, t = texto, r = referência ou autor da frase, c = comentário (r e c só nas falas de Jesus, no Novo Testamento e nas frases).
 const fs = require("fs");
 const [src, out] = process.argv.slice(2);
 
@@ -13,7 +14,7 @@ function grava(dados, arquivo) {
         const l = dados[id];
         linhas.push("", `    /* ---------- ${l.titulo} — ${l.mensagens.length} mensagens ---------- */`);
         linhas.push(`    ${id}: {`, `        titulo: ${q(l.titulo)},`, `        autor: ${q(l.autor)},`, "        mensagens: [");
-        for (const m of l.mensagens) linhas.push(`            { n: ${q(m.n)}, t: ${q(m.t)} },`);
+        for (const m of l.mensagens) linhas.push(`            { n: ${q(m.n)}, t: ${q(m.t)}${m.r ? `, r: ${q(m.r)}` : ""}${m.c ? `, c: ${q(m.c)}` : ""} },`);
         linhas.push("        ],", k < ids.length - 1 ? "    }," : "    }");
     });
     linhas.push("};", "");
@@ -46,5 +47,11 @@ for (const l of livros) {
     });
     dados[l.id] = { titulo: l.titulo, autor: l.autor, mensagens: msgs };
     console.log(l.titulo, msgs.length, "mensagens");
+}
+// Falas de Jesus, Novo Testamento e frases impulsionadoras foram revisadas à mão: ficam como estão no arquivo atual.
+if (fs.existsSync(out)) {
+    const window = {};
+    eval(fs.readFileSync(out, "utf8"));
+    for (const [id, l] of Object.entries(window.MENSAGENS || {})) if (!dados[id]) dados[id] = l;
 }
 grava(dados, out);

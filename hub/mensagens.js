@@ -1,4 +1,5 @@
-// EvangLar — mensagens aleatórias de "Minutos de Sabedoria" e "Vida Feliz"
+// EvangLar — mensagens aleatórias de "Minutos de Sabedoria" e "Vida Feliz" e, num quadro com lista de escolha,
+// falas de Jesus, outras passagens do Novo Testamento e frases impulsionadoras
 // (mesma ideia do widget de mensagens aleatórias). Dados: dados/mensagens.js.
 (() => {
     const M = window.MENSAGENS;
@@ -9,6 +10,12 @@
         (window.crypto || window.msCrypto).getRandomValues(a);
         return a[0] % n;
     };
+
+    // Mensagem do dia: depende só da data, então é a mesma em todos os aparelhos.
+    // O passo não tem divisor comum com o número de mensagens: todas saem uma vez antes de alguma repetir.
+    const PASSO = { minutos: 103, vidafeliz: 73, jesus: 37, novotestamento: 37, impulso: 37 };
+    const diaNum = () => { const d = new Date(); return Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000); };
+    const doDia = (id, dia = diaNum()) => (dia * PASSO[id]) % M[id].mensagens.length;
 
     const quadros = {};
     const atuais = {};
@@ -35,13 +42,48 @@
         if (i >= 0) return i;
         return n <= lista.length ? n - 1 : -1;
     };
-    Object.entries({ minutos: "msg-minutos", vidafeliz: "msg-vidafeliz" }).forEach(([id, elId]) => {
+    // Quadro → livros que ele mostra. Com mais de um, a lista de escolha (.sel-livro) diz qual está na tela.
+    const QUADROS = { "msg-minutos": ["minutos"], "msg-vidafeliz": ["vidafeliz"], "msg-frases": ["jesus", "novotestamento", "impulso"] };
+    const quadroDe = (id) => Object.keys(QUADROS).find((q) => QUADROS[q].includes(id));
+    const guardado = () => { try { return localStorage.getItem("evlar.frases"); } catch { return null; } };
+    Object.entries(QUADROS).forEach(([elId, todos]) => {
         const el = document.getElementById(elId);
-        const livro = M[id];
-        if (!el || !livro || !livro.mensagens.length) return;
+        const ids = todos.filter((x) => M[x]?.mensagens.length);
+        if (!el || !ids.length) return;
+        const sel = el.querySelector(".sel-livro");
+        let id = sel && ids.includes(guardado()) ? guardado() : ids[0];
+        let livro = M[id];
         let anterior = -1;
+        const poeLivro = (novo) => {
+            id = novo; livro = M[id]; anterior = -1;
+            el.dataset.livro = id;
+            if (!sel) return;
+            sel.value = id;
+            el.querySelector(".msg-livro").textContent = livro.titulo;
+            el.querySelector(".msg-autor").textContent = livro.autor;
+        };
+        if (sel) {
+            sel.replaceChildren(...ids.map((x) => new Option(`${M[x].titulo} (${M[x].mensagens.length})`, x)));
+            poeLivro(id);
+        }
         const pilha = [];   // mensagens que já estiveram neste quadro, para o botão "Voltar"
+        let naTela = null;
         const volta = el.querySelector(".msg-volta");
+
+        // Selo "Mensagem do dia" quando é ela que está na tela; senão, um botão para abri-la.
+        const caixaDia = document.createElement("p");
+        caixaDia.className = "msg-dia";
+        const selo = document.createElement("span");
+        selo.textContent = "Mensagem do dia";
+        const abreDia = document.createElement("button");
+        abreDia.type = "button";
+        abreDia.className = "discreto";
+        abreDia.textContent = "Ver a mensagem do dia";
+        abreDia.title = "A mesma mensagem para toda a família durante o dia";
+        abreDia.addEventListener("click", () => mostrar(doDia(id)));
+        caixaDia.append(selo, abreDia);
+        el.querySelector(".msg-nav").before(caixaDia);
+        const marcaDia = () => { const e = atuais[id] === doDia(id); selo.hidden = !e; abreDia.hidden = e; };
 
         const mostrar = (escolhida, voltando) => {
             const lista = livro.mensagens;
@@ -50,15 +92,19 @@
                 do { i = sorteia(lista.length); } while (lista.length > 1 && i === anterior);
             }
             anterior = i;
-            if (!voltando && Number.isInteger(atuais[id]) && atuais[id] !== i) {
-                pilha.push(atuais[id]);
+            if (!voltando && naTela && (naTela.id !== id || naTela.i !== i)) {
+                pilha.push(naTela);
                 if (pilha.length > 50) pilha.shift();
             }
             atuais[id] = i;
+            naTela = { id, i };
             if (volta) volta.disabled = !pilha.length;
             const m = lista[i];
             el.querySelector(".msg-num").textContent = rotulo(m, i);
             el.querySelector(".msg-texto").textContent = m.t;
+            const poe = (c, t) => { const p = el.querySelector(c); if (p) { p.textContent = t || ""; p.hidden = !t; } };
+            poe(".msg-ref", m.r);
+            poe(".msg-nota", m.c);
             // início / fim do livro, para quem segue em sequência
             el.querySelector(".msg-ant").disabled = i === 0;
             el.querySelector(".msg-prox").disabled = i === lista.length - 1;
@@ -70,14 +116,24 @@
                 el.querySelector(".msg-texto").after(aviso);
             }
             if (aviso) { aviso.textContent = txt; aviso.hidden = !txt; }
+            marcaDia();
             el.classList.remove("troca");
             void el.offsetWidth; // reinicia a animação
             el.classList.add("troca");
-            document.dispatchEvent(new CustomEvent("evlar:mensagem", { detail: { id } }));
+            document.dispatchEvent(new CustomEvent("evlar:mensagem", { detail: { id, quadro: elId } }));
         };
 
         el.querySelector(".msg-nova").addEventListener("click", () => mostrar());
-        volta?.addEventListener("click", () => { if (pilha.length) mostrar(pilha.pop(), true); });
+        volta?.addEventListener("click", () => { if (!pilha.length) return;
+            const v = pilha.pop();
+            if (v.id !== id) poeLivro(v.id);
+            mostrar(v.i, true);
+        });
+        sel?.addEventListener("change", () => {
+            poeLivro(sel.value);
+            try { localStorage.setItem("evlar.frases", id); } catch { /* sem armazenamento */ }
+            mostrar(noDia() ? doDia(id) : undefined);
+        });
         el.querySelector(".msg-ant").addEventListener("click", () => { if (atuais[id] > 0) mostrar(atuais[id] - 1); });
         el.querySelector(".msg-prox").addEventListener("click", () => {
             if (atuais[id] < livro.mensagens.length - 1) mostrar(atuais[id] + 1);
@@ -96,30 +152,47 @@
             inp.value = "";
             inp.blur();
         });
-        livros[id] = livro;
-        quadros[id] = mostrar;
-        mostrar();
+        ids.forEach((x) => {
+            livros[x] = M[x];
+            quadros[x] = (i) => { if (x !== id) poeLivro(x); mostrar(i); };
+        });
+        const noDia = () => window.EVLAR_CONFIG?.get("mensagemDia");
+        mostrar(noDia() ? doDia(id) : undefined);
+
+        // App aberto de um dia para o outro: troca a mensagem do dia, se era ela que estava na tela.
+        let dia = diaNum();
+        document.addEventListener("visibilitychange", () => {
+            if (document.hidden || dia === diaNum()) return;
+            const eraDoDia = atuais[id] === doDia(id, dia);
+            dia = diaNum();
+            if (eraDoDia && noDia()) mostrar(doDia(id)); else marcaDia();
+        });
     });
 
     // usado pela busca (hub/busca.js), favoritos e compartilhar (hub/acoes.js)
     window.EVLAR_MSG = {
         mostrar(id, i) { if (quadros[id]) quadros[id](i); },
+        quadro: quadroDe,   // id do elemento em que o livro aparece
         atual(id) {
             const livro = M[id], i = atuais[id];
             if (!livro || !Number.isInteger(i)) return null;
             const m = livro.mensagens[i];
-            return { id, i, n: m.n, t: m.t, livro: livro.titulo, autor: livro.autor, rotulo: rotulo(m, i) };
+            return { id, i, n: m.n, t: m.t, r: m.r || "", livro: livro.titulo, autor: livro.autor, rotulo: rotulo(m, i) };
         },
         // "minutos-193" / "vidafeliz-200": parte do endereço que abre esta mensagem
         ancora(id) { return Number.isInteger(atuais[id]) ? `${id}-${atuais[id] + 1}` : ""; },
     };
 
-    // Abre as mensagens indicadas no endereço: #minutos-193, #vidafeliz-200
+    // Abre as mensagens indicadas no endereço: #minutos-193, #vidafeliz-200, #jesus-12, #novotestamento-7, #impulso-30
     // ou junto com a leitura: #cap12-5.2&minutos-193&vidafeliz-200 (link do grupo).
     const abrePeloEndereco = () => {
         decodeURIComponent((location.hash || "").slice(1)).split("&").forEach((parte) => {
-            const m = parte.match(/^(minutos|vidafeliz)-(\d+)$/);
-            if (m && quadros[m[1]] && +m[2] >= 1 && +m[2] <= livros[m[1]].mensagens.length) quadros[m[1]](+m[2] - 1);
+            const m = parte.match(/^(minutos|vidafeliz|jesus|novotestamento|impulso)-(\d+)$/);
+            if (m && quadros[m[1]] && +m[2] >= 1 && +m[2] <= livros[m[1]].mensagens.length) {
+                quadros[m[1]](+m[2] - 1);
+                // este quadro fica mais abaixo na página: rola até ele
+                if (quadroDe(m[1]) === "msg-frases") setTimeout(() => document.getElementById("msg-frases").scrollIntoView({ behavior: "smooth", block: "center" }), 150);
+            }
         });
     };
     abrePeloEndereco();
@@ -133,5 +206,6 @@
         if (e.key === "/") { e.preventDefault(); document.getElementById("busca")?.focus(); }
         else if ((e.key === "m" || e.key === "M") && quadros.minutos) quadros.minutos();
         else if ((e.key === "v" || e.key === "V") && quadros.vidafeliz) quadros.vidafeliz();
+        else if ((e.key === "j" || e.key === "J") && document.getElementById("msg-frases")) document.querySelector("#msg-frases .msg-nova").click();
     });
 })();

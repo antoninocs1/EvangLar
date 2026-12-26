@@ -7,6 +7,8 @@
 
     const PADRAO = {
         qualquerMensagem: false,   // Nova Leitura pode abrir a 2ª, 3ª... mensagem do tema
+        mensagemDia: true,         // ao abrir, a mensagem do dia (a mesma em todos os aparelhos) em vez do sorteio
+        oracaoHora: true,          // ao abrir, a Oração da Manhã ou a da Noite já escolhida na lista de orações
         fundoDia: true,            // fundo que segue a hora do dia
         animacoes: true,           // transições suaves
         destacarPalavra: true,     // marca a palavra lida em voz alta
