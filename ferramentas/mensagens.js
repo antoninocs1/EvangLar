@@ -2,7 +2,7 @@
 // Uso: node ferramentas/mensagens.js "<widget>.txt" dados/mensagens.js
 //      node ferramentas/mensagens.js --formatar dados/mensagens.js   (só reescreve o arquivo no formato legível)
 // O arquivo gerado traz uma mensagem por linha, agrupadas por livro, para ficar fácil de ler e conferir.
-// n = número, t = texto, r = referência ou autor da frase, c = comentário (r e c só nas falas de Jesus, no Novo Testamento e nas frases).
+// n = número, t = texto, r = referência ou autor da frase, c = comentário (r e c só no Novo testamento e nas frases; nas falas de Jesus, r vem como "Jesus - (Mateus 5:14)"; nas outras passagens, "(Romanos 13:10)").
 const fs = require("fs");
 const [src, out] = process.argv.slice(2);
 
@@ -48,7 +48,7 @@ for (const l of livros) {
     dados[l.id] = { titulo: l.titulo, autor: l.autor, mensagens: msgs };
     console.log(l.titulo, msgs.length, "mensagens");
 }
-// Falas de Jesus, Novo Testamento e frases impulsionadoras foram revisadas à mão: ficam como estão no arquivo atual.
+// Novo testamento e frases impulsionadoras foram revisadas à mão: ficam como estão no arquivo atual.
 if (fs.existsSync(out)) {
     const window = {};
     eval(fs.readFileSync(out, "utf8"));

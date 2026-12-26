@@ -1,9 +1,32 @@
 // EvangLar — mensagens aleatórias de "Minutos de Sabedoria" e "Vida Feliz" e, num quadro com lista de escolha,
-// falas de Jesus, outras passagens do Novo Testamento e frases impulsionadoras
+// Novo testamento (falas de Jesus e outras passagens) e frases impulsionadoras
 // (mesma ideia do widget de mensagens aleatórias). Dados: dados/mensagens.js.
 (() => {
     const M = window.MENSAGENS;
     if (!M) return;
+
+    // Até a versão 1.037, falas de Jesus e Novo Testamento eram listas separadas. Agora são uma só ("nt"):
+    // primeiro as falas de Jesus, depois as outras passagens. Links, favoritos e escolha antigos continuam valendo.
+    // As frases ("impulso") perderam 16 mensagens e foram renumeradas: agora são "frases".
+    const RETIRADAS = [8, 11, 28, 40, 43, 44, 47, 48, 49, 58, 61, 62, 91, 93, 94, 101];   // números na lista antiga
+    const ANTIGOS = {   // lista antiga → [lista nova, posição nela] (-1: mensagem retirada)
+        jesus: (i) => ["nt", i],
+        novotestamento: (i) => ["nt", i + 104],
+        impulso: (i) => ["frases", RETIRADAS.includes(i + 1) ? -1 : i - RETIRADAS.filter((n) => n <= i).length],
+    };
+    const atualiza = (id, i) => (Object.hasOwn(ANTIGOS, id) ? ANTIGOS[id](i) : [id, i]);
+    try {
+        const favs = JSON.parse(localStorage.getItem("evlar.favoritos") || "[]");
+        if (favs.some((f) => f.tipo === "msg" && Object.hasOwn(ANTIGOS, f.livro))) {
+            localStorage.setItem("evlar.favoritos", JSON.stringify(favs.flatMap((f) => {
+                if (f.tipo !== "msg" || !Object.hasOwn(ANTIGOS, f.livro)) return f;
+                const [livro, i] = atualiza(f.livro, f.i);
+                if (i < 0) return [];   // a frase saiu do app
+                const m = M[livro].mensagens[i];
+                return m ? { ...f, k: `M:${livro}:${i}`, livro, i, titulo: `${M[livro].titulo} — Mensagem ${m.n}`, sub: m.r || M[livro].autor } : f;
+            })));
+        }
+    } catch { /* sem armazenamento */ }
 
     const sorteia = (n) => {
         const a = new Uint32Array(1);
@@ -13,7 +36,7 @@
 
     // Mensagem do dia: depende só da data, então é a mesma em todos os aparelhos.
     // O passo não tem divisor comum com o número de mensagens: todas saem uma vez antes de alguma repetir.
-    const PASSO = { minutos: 103, vidafeliz: 73, jesus: 37, novotestamento: 37, impulso: 37 };
+    const PASSO = { minutos: 103, vidafeliz: 73, nt: 37, frases: 37 };
     const diaNum = () => { const d = new Date(); return Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000); };
     const doDia = (id, dia = diaNum()) => (dia * PASSO[id]) % M[id].mensagens.length;
 
@@ -43,9 +66,9 @@
         return n <= lista.length ? n - 1 : -1;
     };
     // Quadro → livros que ele mostra. Com mais de um, a lista de escolha (.sel-livro) diz qual está na tela.
-    const QUADROS = { "msg-minutos": ["minutos"], "msg-vidafeliz": ["vidafeliz"], "msg-frases": ["jesus", "novotestamento", "impulso"] };
+    const QUADROS = { "msg-minutos": ["minutos"], "msg-vidafeliz": ["vidafeliz"], "msg-frases": ["nt", "frases"] };
     const quadroDe = (id) => Object.keys(QUADROS).find((q) => QUADROS[q].includes(id));
-    const guardado = () => { try { return localStorage.getItem("evlar.frases"); } catch { return null; } };
+    const guardado = () => { try { return atualiza(localStorage.getItem("evlar.frases"), 0)[0]; } catch { return null; } };
     Object.entries(QUADROS).forEach(([elId, todos]) => {
         const el = document.getElementById(elId);
         const ids = todos.filter((x) => M[x]?.mensagens.length);
@@ -183,15 +206,17 @@
         ancora(id) { return Number.isInteger(atuais[id]) ? `${id}-${atuais[id] + 1}` : ""; },
     };
 
-    // Abre as mensagens indicadas no endereço: #minutos-193, #vidafeliz-200, #jesus-12, #novotestamento-7, #impulso-30
+    // Abre as mensagens indicadas no endereço: #minutos-193, #vidafeliz-200, #nt-12, #frases-30 (e os antigos #jesus-12, #novotestamento-7, #impulso-30)
     // ou junto com a leitura: #cap12-5.2&minutos-193&vidafeliz-200 (link do grupo).
     const abrePeloEndereco = () => {
         decodeURIComponent((location.hash || "").slice(1)).split("&").forEach((parte) => {
-            const m = parte.match(/^(minutos|vidafeliz|jesus|novotestamento|impulso)-(\d+)$/);
-            if (m && quadros[m[1]] && +m[2] >= 1 && +m[2] <= livros[m[1]].mensagens.length) {
-                quadros[m[1]](+m[2] - 1);
+            const m = parte.match(/^(minutos|vidafeliz|nt|frases|jesus|novotestamento|impulso)-(\d+)$/);
+            if (!m) return;
+            const [id, i] = atualiza(m[1], +m[2] - 1);
+            if (quadros[id] && i >= 0 && i < livros[id].mensagens.length) {
+                quadros[id](i);
                 // este quadro fica mais abaixo na página: rola até ele
-                if (quadroDe(m[1]) === "msg-frases") setTimeout(() => document.getElementById("msg-frases").scrollIntoView({ behavior: "smooth", block: "center" }), 150);
+                if (quadroDe(id) === "msg-frases") setTimeout(() => document.getElementById("msg-frases").scrollIntoView({ behavior: "smooth", block: "center" }), 150);
             }
         });
     };

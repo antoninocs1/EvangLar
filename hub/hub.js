@@ -9,7 +9,7 @@
     const themeMeta = document.querySelector('meta[name="theme-color"]');
     const mobileQuery = window.matchMedia("(max-width: 860px)");
 
-    const APP_VERSION = "1.037";
+    const APP_VERSION = "1.038";
     $("app-version").textContent = `EvangLar · versão ${APP_VERSION}`;
 
     const storage = {
@@ -22,11 +22,12 @@
     document.querySelectorAll("[data-logo]").forEach((el) => { el.innerHTML = window.EVLAR_LOGO || ""; });
 
     // ---------- páginas ----------
-    // Endereços #como-fazer, #roteiro, #meu e #sobre abrem as páginas; qualquer outro fica na leitura
+    // Endereços #como-fazer, #apoio, #roteiro, #meu e #sobre abrem as páginas (#apoio-jesus-contigo abre a mensagem de apoio); qualquer outro fica na leitura
     // (inclusive #cap12-5.2, que abre uma leitura específica — tratado em leitura.js).
     const PAGES = {
         leitura: { el: $("page-leitura"), title: "Leitura do Evangelho" },
         "como-fazer": { el: $("page-como-fazer"), title: "Como fazer o Evangelho no Lar" },
+        apoio: { el: $("page-apoio"), title: "Mensagens de Apoio" },
         roteiro: { el: $("page-roteiro"), title: "Roteiro do Evangelho no Lar" },
         meu: { el: $("page-meu"), title: "Meu Evangelho no Lar" },
         config: { el: $("page-config"), title: "Configurações" },
@@ -52,10 +53,12 @@
 
     const route = () => {
         const id = decodeURIComponent(location.hash.slice(1));
-        const name = PAGES[id] && id !== "leitura" ? id : "leitura";
+        const apoio = id.startsWith("apoio-") ? $(id) : null;
+        const name = apoio ? apoio.closest(".page").id.replace("page-", "") : PAGES[id] && id !== "leitura" ? id : "leitura";
         const mudou = PAGES[name].el.hidden;
         abrePagina(name);
         if (mudou) window.scrollTo(0, 0);
+        if (apoio) { apoio.open = true; setTimeout(() => apoio.scrollIntoView({ block: "start" }), 80); }
         closeMobileMenu();
     };
 

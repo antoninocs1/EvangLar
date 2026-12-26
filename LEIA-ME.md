@@ -2,7 +2,7 @@
 
 Aplicativo em **HTML, CSS e JavaScript puros** (sem frameworks e sem instalação), no mesmo modelo do MathAcs: menu lateral, tema claro/escuro, PWA e modo offline.
 
-**Versão 1.037**
+**Versão 1.038**
 
 ## Como usar
 Abra `index.html` com dois cliques. Funciona sem internet e sem servidor. Publicado em HTTPS (GitHub Pages ou Vercel), também pode ser **instalado como app** e funciona offline.
@@ -25,15 +25,16 @@ Abra `index.html` com dois cliques. Funciona sem internet e sem servidor. Public
 - **Modo TV** (`T`, sai com `Esc`): letras grandes e fundo escuro, para a família ler junto na TV.
 - **Roteiro**: os passos do Evangelho no Lar, da prece inicial à prece final, com cronômetro e minuto de silêncio (`←` `→` mudam de passo). Acima da linha dos passos ficam os controles: **voltar**, **▶ iniciar / ⏸ pausar**, **adiantar** e **■ parar** (zera o cronômetro); o cronômetro só começa quando você toca em iniciar. Na prece inicial e na final, as orações ficam numa lista de escolha, como na tela inicial.
   Cada oração (Pai Nosso, Ave Maria, Prece de Cáritas, Oração de São Francisco, poemas do *Parnaso de Além-Túmulo* e as sugestões de prece) fica numa caixa, com botões para **ouvir**, **compartilhar** e **copiar**, sempre com a referência. As sugestões de prece inicial e final (Vera Cristina de Oliveira Millano, *Evangelho no Lar: nosso encontro com a paz*, FEESP, 2013) ficam em sub-abas numeradas; as Vibrações trazem o texto da FEESP.
-- **Orações** (tela inicial, abaixo das mensagens): uma lista com as orações do app — as do roteiro (orações, sugestões de prece inicial e final, vibrações) e as **Orações da Manhã** e **da Noite** e os **Salmos** 1, 23, 27, 40, 46, 51, 91, 100, 121 e 130 (num grupo próprio da lista), que só aparecem aqui. A oração escolhida vem numa caixa com **ouvir**, **favoritos**, **compartilhar** e **copiar**. Cada uma tem seu link (`#salmo-91`, `#oracao-da-noite`, `#prece-inicial-sugestao-1`). Das 5h às 12h a Oração da Manhã já vem aberta, e das 18h às 5h a da Noite (opção em Configurações). No celular, as listas de escolha (`<select>`) abrem a lista compacta do DinoGames (`assets/combobox.js`).
-- **Falas de Jesus** (tela inicial, abaixo das Orações): uma lista separa **Falas de Jesus**, **Novo Testamento** e **Frases impulsionadoras**, cada mensagem com a referência ou o autor. Tem mensagem do dia, **Nova mensagem** (`J`), Voltar, Anterior e Próxima, ouvir, favoritos, compartilhar e copiar; cada uma tem seu link (`#jesus-12`, `#novotestamento-7`, `#impulso-30`). A escolha da lista fica guardada no aparelho.
+- **Orações** (tela inicial, abaixo das mensagens): uma lista com as orações do app — as do roteiro (orações, sugestões de prece inicial e final, vibrações) e as **Orações da Manhã** e **da Noite**, 14 mensagens (*Vencerás*, *Inteligência e Amor*, *Sempre com Jesus*, *Na noite de Natal*, *A morte não é nada*, *Mantra para conexão com Deus*, *Procurando a verdade*, *Oração em Metáforas*, *Agradecimento*, *Poema de Gratidão*, *Pegadas na Areia*, *Pai Nosso* de Emmanuel e de *Fonte Viva*, *Deus*) e os **Salmos** 1, 23, 27, 40, 46, 51, 91, 100, 121 e 130 (num grupo próprio da lista), que só aparecem aqui. A oração escolhida vem numa caixa com **ouvir**, **favoritos**, **compartilhar** e **copiar**. Cada uma tem seu link (`#salmo-91`, `#oracao-da-noite`, `#prece-inicial-sugestao-1`). Das 5h às 12h a Oração da Manhã já vem aberta, e das 18h às 5h a da Noite (opção em Configurações). No celular, as listas de escolha (`<select>`) abrem a lista compacta do DinoGames (`assets/combobox.js`).
+- **Novo testamento** (tela inicial, abaixo das Orações): uma lista separa **Novo testamento** (falas de Jesus e outras passagens) e **Frases impulsionadoras**, cada mensagem com a referência ou o autor; nas falas de Jesus a referência começa por *Jesus -* (*Jesus - (Mateus 5:14)*); nas outras passagens vem só a referência entre parênteses (*(Romanos 13:10)*). Tem mensagem do dia, **Nova mensagem** (`J`), Voltar, Anterior e Próxima, ouvir, favoritos, compartilhar e copiar; cada uma tem seu link (`#nt-12`, `#frases-30`; os antigos `#jesus-12`, `#novotestamento-7` e `#impulso-30` continuam abrindo a mesma mensagem). A escolha da lista fica guardada no aparelho.
 - **Compartilhar**: a leitura começa com *O Evangelho Segundo o Espiritismo (Allan Kardec)* — ou *L’Évangile selon le Spiritisme (Allan Kardec)* quando o original em francês está na tela, *The Gospel According to Spiritism (Allan Kardec)* em inglês ou *Il Vangelo secondo lo Spiritismo (Allan Kardec)* em italiano, com a referência no mesmo idioma — e termina com a referência completa. Vai só o texto com o link (sem anexar imagem); a prévia do link (WhatsApp etc.) não traz imagem.
 - **Configurações** (`#config`): mensagem do dia ou sorteio ao abrir, oração conforme a hora, Nova Leitura com qualquer mensagem do tema (2ª, 3ª, 4ª..., preferindo as não lidas), tamanho da letra, velocidade da voz, voz em português, em francês, em inglês e em italiano (as instaladas no aparelho, com botão para experimentar), destacar a palavra e a frase lidas, manter a tela acesa, fundo que segue a hora do dia (madrugada, manhã, dia, entardecer, noite; padrão ligado), tema (automático/claro/escuro), transições suaves, duração prevista do encontro, respiração guiada no minuto de silêncio e **cópia de segurança** (salvar e abrir um arquivo `.json` com todos os dados `evlar.*` do aparelho). Tudo em `evlar.config` (`hub/config.js`).
 - **Botão Início** (casinha) no canto direito do topo, em todas as páginas fora da tela inicial.
 - **Roteiro**: o anel do cronômetro vai se fechando até a duração prevista (fica laranja ao passar); o minuto de silêncio escurece a tela com um círculo que cresce e diminui (inspire… expire…) e um anel que se fecha em 60 segundos.
 - **Leitura do livro** (Meu Evangelho): um trecho ou mensagem conta como lido depois de uns 15 segundos à vista; mostra a porcentagem lida, **Continuar o livro** (próximo trecho não lido a partir de onde parou) e os mapas dos capítulos (Prefácio, Introdução, I a XXVIII, coloridos conforme o que já foi lido; tocar abre o próximo trecho não lido do capítulo) e das mensagens de Minutos de Sabedoria e Vida Feliz.
 - **Meu Evangelho**: favoritos, histórico dos encontros (botão **Registrar** ou ao concluir o roteiro) e lembrete semanal (notificação, com o app aberto ou instalado, e evento na agenda do celular). Tudo fica guardado só neste aparelho (`localStorage`); limpar o cache pelo botão do topo não apaga esses dados.
-- Menu: **Início**, **Leitura do Evangelho**, **Mensagens**, **Como fazer o Evangelho no Lar**, **Roteiro**, **Meu Evangelho**, **Configurações**, **Sobre** e **Outros apps** (MathAcs, SSena, PCF, DinoGames).
+- **Mensagens de Apoio** (`#apoio`): sete textos sobre a importância do Evangelho no Lar e da família, em caixas que abrem, com ouvir, favoritos, compartilhar e copiar; entram na busca e cada um tem seu link (`#apoio-jesus-contigo`).
+- Menu: **Início**, **Leitura do Evangelho**, **Mensagens**, **Como fazer o Evangelho no Lar**, **Mensagens de Apoio**, **Roteiro**, **Meu Evangelho**, **Configurações**, **Sobre** e **Outros apps** (MathAcs, SSena, PCF, DinoGames).
 - Topo: data e hora (relógio que se atualiza; no modo TV, relógio grande no canto), instalar como app, limpar cache e carregar a versão atual, tema claro/escuro e efeito lanterna.
 - Aviso de nova versão e letreiro. No rodapé, o cartão **Visitantes** junta o contador de acessos e o quadro de visitantes por país (Flag Counter, com o link *Ver todos os países e estatísticas*); os dois só aparecem e só contam no site publicado (abrir o arquivo no computador não conta visita).
 - Um link como `index.html#cap12-5` abre direto aquela leitura.
@@ -62,7 +63,7 @@ hub/hub.js              # menu, páginas, tema, instalar como app, botão Iníci
 hub/config.js           # página Configurações, fundo da hora do dia, transições, cópia de segurança
 hub/icons.js            # ícones SVG e logo
 hub/leitura.js          # sorteio e exibição das leituras do Evangelho
-hub/mensagens.js        # mensagens aleatórias (Minutos de Sabedoria, Vida Feliz, falas de Jesus, Novo Testamento e frases)
+hub/mensagens.js        # mensagens aleatórias (Minutos de Sabedoria, Vida Feliz, Novo testamento e frases)
 hub/busca.js            # caixa de busca
 hub/acoes.js            # ouvir, favoritar, compartilhar, copiar; modo TV e tela sempre acesa
 hub/meu.js              # roteiro guiado e página Meu Evangelho (favoritos, histórico, lembrete)
@@ -71,7 +72,7 @@ dados/evangelho.js      # o livro dividido (capítulo → subtema → mensagem p
 dados/evangile.js       # o original francês (3ª edição, 1866): capítulo → número do item → parágrafos
 dados/gospel.js         # tradução inglesa (IA, a partir do francês), mesma estrutura
 dados/vangelo.js        # tradução italiana (IA, a partir do francês), mesma estrutura
-dados/mensagens.js      # 288 mensagens de Minutos de Sabedoria, 200 de Vida Feliz, 104 falas de Jesus, 65 do Novo Testamento e 107 frases impulsionadoras
+dados/mensagens.js      # 288 mensagens de Minutos de Sabedoria, 200 de Vida Feliz, 169 do Novo testamento (104 falas de Jesus e 65 outras passagens) e 91 frases impulsionadoras
 assets/                 # logo (evanglar.svg) e ícones PNG do PWA
 ferramentas/            # scripts que geram os dados e os ícones
 ```

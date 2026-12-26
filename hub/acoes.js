@@ -47,7 +47,7 @@
     const q = (box, sel) => limpa(box.querySelector(sel)?.textContent);
     function textoMensagem(box) {
         const num = q(box, ".msg-num");
-        // falas de Jesus, Novo Testamento e frases: a referência (ou o autor) no lugar do número
+        // Novo testamento e frases: a referência (ou o autor) no lugar do número
         const ref = box.querySelector(".msg-ref");
         if (ref) return `${q(box, ".msg-texto")}\n\n— ${ref.hidden ? q(box, ".msg-livro") : `${limpa(ref.textContent)} · ${q(box, ".msg-livro")}`}`;
         return `${q(box, ".msg-texto")}\n\n— ${q(box, ".msg-livro")}${num ? `, ${num}` : ""} · ${q(box, ".msg-autor")}`;
@@ -261,7 +261,9 @@
         return out;
     }
     const pedacos = (t) => junta(t.match(/[^.!?;:…]+[.!?;:…]*["”»)]*\s*/g) || [t], 220)
-        .flatMap((p) => (p.length > 300 ? junta(p.match(/[^,]+,?\s*/g) || [p], 220) : [p]));
+        .flatMap((p) => (p.length > 300 ? junta(p.match(/[^,]+,?\s*/g) || [p], 220) : [p]))
+        // versos sem pontuação: divide no começo dos versos (letra maiúscula)
+        .flatMap((p) => (p.length > 300 ? junta(p.split(/\s(?=\p{Lu})/u).map((v) => `${v} `), 220) : [p]));
 
     function marca(el) {
         document.querySelectorAll(".lendo").forEach((e) => e.classList.remove("lendo"));
@@ -431,16 +433,19 @@
         // Cada oração do roteiro (Pai Nosso, Ave Maria, Cáritas, São Francisco, sugestões de prece).
         oracao: (bt) => {
             const o = bt.closest(".oracao");
-            const corpo = () => [...o.querySelectorAll("p:not(.ref), li")];
+            const corpo = () => [...o.querySelectorAll("p:not(.ref), li, h4")];
             const titulo = () => tituloOracao(o);
             const ref = () => limpa(o.querySelector(".ref")?.textContent) || o.dataset.ref || "";
             return {
                 caixa: o,
                 falas: () => [{ el: null, texto: titulo() + "." }, ...corpo().map((el) => ({ el, texto: limpa(textoComQuebras(semNumeros(el))) }))],
-                texto: () => [titulo(), ...corpo().map((el) => (el.tagName === "LI" ? "• " : "") + textoComQuebras(el)), ref() ? `— ${ref()}` : ""].filter(Boolean).join("\n\n"),
+                // com várias citações (mensagens de apoio), cada referência vai logo depois do seu trecho
+                texto: () => (o.querySelectorAll(".ref").length > 1
+                    ? [titulo(), ...[...o.querySelectorAll("p, li, h4")].map((el) => (el.matches(".ref") ? "— " : "") + textoComQuebras(el))]
+                    : [titulo(), ...corpo().map((el) => (el.tagName === "LI" ? "• " : "") + textoComQuebras(el)), ref() ? `— ${ref()}` : ""]).filter(Boolean).join("\n\n"),
                 link: () => `${enderecoApp()}#${o.dataset.slug || "roteiro"}`,
                 fav: () => (o.dataset.slug ? {
-                    k: `O:${o.dataset.slug}`, tipo: "oracao", slug: o.dataset.slug, titulo: titulo(), sub: ref() || "Oração",
+                    k: `O:${o.dataset.slug}`, tipo: "oracao", slug: o.dataset.slug, titulo: titulo(), sub: o.dataset.sub || ref() || "Oração",
                     trecho: corta(corpo().slice(0, 2).map((el) => textoComQuebras(semNumeros(el))).join(" ")),
                 } : null),
                 titulo,
@@ -698,14 +703,18 @@
     oracaoPeloEndereco();
     window.addEventListener("hashchange", oracaoPeloEndereco);
 
+    // Mensagens de apoio (página própria, #apoio, e o Significado, no Como fazer): ao fechar a caixa, a voz para.
+    const apoios = [...document.querySelectorAll("#page-apoio > .apoio, #apoio-significado")];
+    apoios.forEach((el) => el.addEventListener("toggle", () => { if (!el.open) paraSeFor(el); }));
+
     // usado pela busca (hub/busca.js)
     window.EVLAR_ORACOES = {
-        lista: () => fontesOracoes.map((el) => ({
-            slug: el.dataset.slug, titulo: tituloOracao(el), sub: autorDe(el) || limpa(el.querySelector(".ref")?.textContent),
-            livro: el.dataset.grupo === "Salmos" ? "Salmo" : "Oração",
-            texto: [...el.querySelectorAll("p:not(.ref), li")].map((p) => limpa(textoComQuebras(semNumeros(p)))).join(" "),
+        lista: () => [...fontesOracoes, ...apoios].map((el) => ({
+            slug: el.dataset.slug, titulo: tituloOracao(el), sub: el.dataset.sub || autorDe(el) || limpa(el.querySelector(".ref")?.textContent),
+            livro: apoios.includes(el) ? "Mensagem de apoio" : el.dataset.grupo === "Salmos" ? "Salmo" : "Oração",
+            texto: [...el.querySelectorAll("p:not(.ref), li, h4")].map((p) => limpa(textoComQuebras(semNumeros(p)))).join(" "),
         })),
-        abrir: (slug) => escolheOracao(selInicio, slug),
+        abrir: (slug) => { if (slug.startsWith("apoio-")) location.hash = slug; else escolheOracao(selInicio, slug); },
     };
 
     document.addEventListener("evlar:leitura", () => { paraSeFor($("leitura")); atualizaEstrelas(); });
