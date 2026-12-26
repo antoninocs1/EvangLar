@@ -808,3 +808,18 @@ body.modo-tv .frases-inicio, body.tela-cheia .frases-inicio { display: none; }
 .apoio h4 { font-weight: normal; font-size: 1.08em; color: var(--destaque); margin: 1.4rem 0 0; }
 #apoio-significado { scroll-margin-top: 7rem; }
 #apoio-significado p:first-of-type { margin-top: .2rem; }
+
+/* ---------- busca de orações: acima da lista de escolha, no celular e no computador ---------- */
+.busca-oracao { max-width: none; margin-bottom: .7rem; }
+.busca-oracao input { width: 100%; box-sizing: border-box; }
+.achados-oracao { max-height: 22rem; overflow-y: auto; margin: 0 0 .8rem; }
+.achados-oracao .res-item > span { display: block; }
+body.modo-tv .busca-oracao { display: none; }
+/* o destaque é a lista de escolha; a busca é um apoio, menor e discreta */
+.oracoes-inicio .busca-oracao { max-width: 19rem; margin: 0 0 .6rem; }
+.oracoes-inicio .busca-oracao input { font-size: .85rem; padding: .35rem .7rem .35rem 2rem; background: transparent; border-radius: 8px; }
+.oracoes-inicio .busca-oracao .busca-lupa { left: .65rem; font-size: .85rem; color: var(--suave); }
+.oracoes-inicio .oracao-escolha > span { font-size: 1rem; color: var(--destaque); }
+.oracoes-inicio .oracao-escolha select { max-width: none; font-size: 1.05rem; padding-top: .65rem; padding-bottom: .65rem; color: var(--destaque); background-color: var(--destaque-claro); border: 2px solid var(--destaque); border-radius: 10px; }
+.oracoes-inicio .oracao-escolha select option, .oracoes-inicio .oracao-escolha select optgroup { color: var(--tinta); background: var(--papel); }
+@media (max-width: 560px) { .oracoes-inicio .oracao-escolha select { flex-basis: 100%; } }

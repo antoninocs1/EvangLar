@@ -673,6 +673,65 @@
     document.querySelectorAll(".passo .sel-oracao").forEach((sel) =>
         montaEscolha(sel, sel.closest("label").nextElementSibling, itensOracoes(oracoesRoteiro)));
 
+    // ---------- busca de orações (acima da lista) ----------
+    // Procura no título, no autor e no texto; ignora acentos, e cada palavra digitada vale como começo de palavra.
+    (() => {
+        const input = $("buscaOracao"), painel = $("achadosOracao"), sel = $("selOracao");
+        if (!input || !painel || !sel) return;
+        // letra a letra, para as posições serem iguais às do texto original; o que não é letra nem número vira espaço
+        const norm = (t) => Array.from(t, (c) => {
+            const n = c.normalize("NFD").toLowerCase()[0];
+            return (/[a-z0-9]/.test(n) ? n : " ") + " ".repeat(c.length - 1);
+        }).join("");
+        const acha = (t, p) => (" " + t).indexOf(" " + p);   // posição em t de uma palavra que começa por p
+        let itens = null;
+        const monta = () => [...sel.options].filter((o) => o.value !== "").map((o) => {
+            const el = fontesOracoes.find((f) => f.dataset.slug === o.dataset.slug);
+            const grupo = o.parentNode.label || "";
+            const titulo = tituloOracao(el), autor = autorDe(el);
+            const texto = [...el.querySelectorAll("p:not(.ref), li")].map((p) => limpa(textoComQuebras(semNumeros(p)))).join(" ");
+            const ref = limpa(el.querySelector(".ref")?.textContent);
+            return { slug: o.dataset.slug, titulo, sub: [grupo, autor.split(" - ")[0]].filter(Boolean).join(" · "), texto,
+                nt: norm(titulo).trim(), na: norm(`${titulo} ${autor} ${ref} ${grupo}`), nx: norm(texto) };
+        });
+        const fecha = () => { painel.hidden = true; painel.replaceChildren(); };
+        const cria = (tag, classe, txt) => { const e = document.createElement(tag); e.className = classe; e.textContent = txt; return e; };
+        function trecho(it, palavras) {
+            const pos = Math.max(0, Math.min(...palavras.map((p) => acha(it.nx, p)).filter((n) => n >= 0)));
+            let ini = pos <= 50 ? 0 : it.texto.indexOf(" ", pos - 50) + 1;
+            if (ini > pos) ini = pos;
+            const p = palavras.find((x) => acha(it.nx, x) === pos);
+            const s = cria("span", "res-trecho", (ini ? "…" : "") + it.texto.slice(ini, pos));
+            s.append(cria("mark", "", it.texto.slice(pos, pos + p.length)), corta(it.texto.slice(pos + p.length), 90).replace(/^/, /^\s/.test(it.texto.slice(pos + p.length)) ? " " : ""));
+            return s;
+        }
+        function busca() {
+            const q = norm(input.value).trim().replace(/\s+/g, " ");
+            if (q.length < 2) return fecha();
+            itens ??= monta();
+            const palavras = q.split(" ");
+            const nota = (it) => (it.nt === q ? 0 : it.nt.startsWith(q) ? 1 : palavras.every((p) => acha(it.nt, p) >= 0) ? 2
+                : palavras.every((p) => acha(it.na, p) >= 0) ? 3 : palavras.every((p) => acha(it.na, p) >= 0 || acha(it.nx, p) >= 0) ? 4 : 9);
+            const achados = itens.map((it) => ({ it, n: nota(it) })).filter((x) => x.n < 9).sort((a, b) => a.n - b.n);
+            const info = cria("p", "res-info", !achados.length ? `Nada encontrado para “${input.value.trim()}”.` : achados.length === 1 ? "1 resultado" : `${achados.length} resultados`);
+            painel.replaceChildren(info, ...achados.map(({ it, n }) => {
+                const b = cria("button", "res-item", "");
+                b.type = "button";
+                b.append(cria("strong", "res-titulo", it.titulo), cria("span", "res-sub", it.sub));
+                if (n === 4) b.append(trecho(it, palavras.filter((p) => acha(it.nx, p) >= 0)));
+                b.addEventListener("click", () => { input.value = ""; fecha(); escolheOracao(sel, it.slug); });
+                return b;
+            }));
+            painel.hidden = false;
+            painel.scrollTop = 0;
+        }
+        input.addEventListener("input", busca);
+        input.addEventListener("keydown", (e) => {
+            if (e.key === "Escape") { input.value = ""; fecha(); }
+            else if (e.key === "Enter") { e.preventDefault(); painel.querySelector(".res-item")?.click(); input.blur(); }
+        });
+    })();
+
     // Oração conforme a hora (Configurações): deixa aberta a da Manhã (5h às 12h) ou a da Noite (18h às 5h), sem rolar a tela.
     // Quando a pessoa escolhe outra na lista, a escolha dela fica.
     const selInicio = $("selOracao");
@@ -711,7 +770,7 @@
     window.EVLAR_ORACOES = {
         lista: () => [...fontesOracoes, ...apoios].map((el) => ({
             slug: el.dataset.slug, titulo: tituloOracao(el), sub: el.dataset.sub || autorDe(el) || limpa(el.querySelector(".ref")?.textContent),
-            livro: apoios.includes(el) ? "Mensagem de apoio" : el.dataset.grupo === "Salmos" ? "Salmo" : "Oração",
+            livro: apoios.includes(el) ? "Mensagem de apoio" : ({ Salmos: "Salmo", "Mensagens e poemas": "Mensagem" })[el.dataset.grupo] || "Oração",
             texto: [...el.querySelectorAll("p:not(.ref), li, h4")].map((p) => limpa(textoComQuebras(semNumeros(p)))).join(" "),
         })),
         abrir: (slug) => { if (slug.startsWith("apoio-")) location.hash = slug; else escolheOracao(selInicio, slug); },

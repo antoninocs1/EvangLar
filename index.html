@@ -35,13 +35,13 @@
         })();
     </script>
     <!-- original em francês: só é baixado quando se escolhe "FR · Original" na lista de idioma (hub/leitura.js) -->
-    <meta name="evlar-frances" content="dados/evangile.js?v=1.038">
+    <meta name="evlar-frances" content="dados/evangile.js?v=1.039">
     <!-- tradução inglesa (IA, a partir do original francês): só é baixada quando se escolhe "EN · English" -->
-    <meta name="evlar-ingles" content="dados/gospel.js?v=1.038">
+    <meta name="evlar-ingles" content="dados/gospel.js?v=1.039">
     <!-- tradução italiana (IA, a partir do original francês): só é baixada quando se escolhe "IT · Italiano" -->
-    <meta name="evlar-italiano" content="dados/vangelo.js?v=1.038">
-    <link rel="stylesheet" href="hub/hub.css?v=1.038">
-    <link rel="stylesheet" href="assets/combobox.css?v=1.038">
+    <meta name="evlar-italiano" content="dados/vangelo.js?v=1.039">
+    <link rel="stylesheet" href="hub/hub.css?v=1.039">
+    <link rel="stylesheet" href="assets/combobox.css?v=1.039">
 </head>
 <body>
     <div class="app">
@@ -303,6 +303,11 @@
                             <p class="msg-autor">Escolha uma oração para ler, ouvir ou compartilhar</p>
                         </div>
                     </header>
+                    <div class="busca busca-oracao">
+                        <span class="busca-lupa" data-icon="search" aria-hidden="true"></span>
+                        <input type="search" id="buscaOracao" placeholder="Buscar oração, salmo ou mensagem…" aria-label="Buscar oração, salmo ou mensagem pelo título, autor ou texto" aria-controls="achadosOracao" autocomplete="off">
+                    </div>
+                    <div class="resultados achados-oracao" id="achadosOracao" aria-live="polite" hidden></div>
                     <label class="oracao-escolha"><span>Oração</span>
                         <select id="selOracao"><option value="">— Escolha uma oração —</option></select>
                     </label>
@@ -335,7 +340,7 @@
                                 <p>Em nome de Jesus, Amém.</p>
                                 <p class="ref">Autor desconhecido (adaptação).</p>
                         </details>
-                        <details class="pai-nosso poema">
+                        <details class="pai-nosso poema" data-grupo="Mensagens e poemas">
                             <summary>Vencerás <small>(Emmanuel - Astronautas do Além - Francisco Cândido Xavier)</small></summary>
                                 <p>Não desanimes.<br>
                                    Persiste mais um tanto.<br>
@@ -370,7 +375,7 @@
                                    E assim vencerás.</p>
                                 <p class="ref">Francisco Cândido Xavier, <em>Astronautas do Além</em>, pelo Espírito Emmanuel.</p>
                         </details>
-                        <details class="pai-nosso">
+                        <details class="pai-nosso" data-grupo="Mensagens e poemas">
                             <summary>Inteligência e Amor <small>(Emmanuel - Francisco Cândido Xavier)</small></summary>
                                 <p>Amigos, Jesus nos abençoe!</p>
                                 <p>A inteligência humana conseguirá atingir as maiores realizações:</p>
@@ -386,7 +391,7 @@
                                 <p>Entretanto, nunca poderá alterar as leis fundamentais de Deus e nem viver sem amor.</p>
                                 <p class="ref">Mensagem de Emmanuel psicografada por Francisco Cândido Xavier no programa “Sexta Super Especial”, da TV Globo, em 23 de maio de 1980, às 21 horas, em homenagem a Chico Xavier: <em>Um Homem Chamado Amor</em>. O programa surgia como apoio e divulgação à campanha para indicação de Chico Xavier ao Prêmio Nobel da Paz.</p>
                         </details>
-                        <details class="pai-nosso poema">
+                        <details class="pai-nosso poema" data-grupo="Mensagens e poemas">
                             <summary>Sempre com Jesus <small>(Auta de Souza - A Gentil Mensageira do Amor - Francisco Cândido Xavier)</small></summary>
                                 <p>Não te detenhas! Segue, alma querida,<br>
                                    Vara o próprio caminho em sombra e vento,<br>
@@ -404,7 +409,7 @@
                                    Anunciando a Nova Madrugada!…</p>
                                 <p class="ref">Francisco Cândido Xavier, <em>A Gentil Mensageira do Amor</em>, pelo Espírito Auta de Souza.</p>
                         </details>
-                        <details class="pai-nosso poema">
+                        <details class="pai-nosso poema" data-grupo="Mensagens e poemas">
                             <summary>Na noite de Natal <small>(João de Deus - Parnaso de Além-Túmulo - Francisco Cândido Xavier)</small></summary>
                                 <p>― Minha mãe, por que Jesus,<br>
                                    Cheio de amor e grandeza,<br>
@@ -432,7 +437,7 @@
                                    As portas do coração.</p>
                                 <p class="ref">Francisco Cândido Xavier, <em>Parnaso de Além-Túmulo</em>, pelo Espírito João de Deus.</p>
                         </details>
-                        <details class="pai-nosso poema">
+                        <details class="pai-nosso poema" data-grupo="Mensagens e poemas">
                             <summary>A morte não é nada <small>(Henry Scott Holland)</small></summary>
                                 <p>A morte não é nada.<br>
                                    Eu somente passei<br>
@@ -487,7 +492,7 @@
                                    Aí estou salvo, seguro e sereno.</p>
                                 <p class="ref">Grupo Espírita Deus, Cristo e Caridade, <em>Caminhos para harmonia interior. Práticas para um viver melhor: mantrans e exercícios</em>. Salvador: O Grupo, 2009.</p>
                         </details>
-                        <details class="pai-nosso poema">
+                        <details class="pai-nosso poema" data-grupo="Mensagens e poemas">
                             <summary>Procurando a verdade <small>(Casimiro Cunha - Cartas do Evangelho - Francisco Cândido Xavier)</small></summary>
                                 <p>Se buscas os bens do céu,<br>
                                    Leva o amor por companhia.<br>
@@ -526,7 +531,7 @@
                                 <p>Ora sempre e sem cessar, abrindo-te ao amor de Nosso Pai, que não cessa de amar e escuta a oração de todos, transformando-a em felicidade de retorno.</p>
                                 <p class="ref">Eros / Divaldo Pereira Franco.</p>
                         </details>
-                        <details class="pai-nosso poema">
+                        <details class="pai-nosso poema" data-grupo="Mensagens e poemas">
                             <summary>Agradecimento</summary>
                                 <p>Se eu fosse medir o tamanho da minha gratidão<br>
                                    Pela intensidade do brilho de sol<br>
@@ -570,7 +575,7 @@
                                    Está presente em mim!</p>
                                 <p class="ref">Antonino Costa da Silva.</p>
                         </details>
-                        <details class="pai-nosso poema">
+                        <details class="pai-nosso poema" data-grupo="Mensagens e poemas">
                             <summary>Poema de Gratidão <small>(Amélia Rodrigues - Divaldo Pereira Franco)</small></summary>
                                 <p>Muito obrigado Senhor!<br>
                                    Muito obrigado pelo que me deste.<br>
@@ -659,7 +664,7 @@
                                    Pelo teu amor, obrigado senhor!</p>
                                 <p class="ref">Amélia Rodrigues (Divaldo Pereira Franco).</p>
                         </details>
-                        <details class="pai-nosso poema">
+                        <details class="pai-nosso poema" data-grupo="Mensagens e poemas">
                             <summary>Pegadas na Areia <small>(José Spera - adaptação de Manoelito Nunes - Mizael)</small></summary>
                                 <p>O sonho que tive esta noite<br>
                                    Foi um exemplo de amor<br>
@@ -722,7 +727,7 @@
                                 <p>Assim Seja!</p>
                                 <p class="ref">Mensagem de Emmanuel / Chico Xavier, 17.07.1948.</p>
                         </details>
-                        <details class="pai-nosso">
+                        <details class="pai-nosso" data-grupo="Mensagens e poemas">
                             <summary>Pai Nosso <small>(Fonte Viva - Emmanuel - Francisco Cândido Xavier)</small></summary>
                                 <p>“Pai Nosso…” — Jesus (Mateus, 6:9).</p>
                                 <p>A grandeza da prece dominical nunca será devidamente compreendida por nós que lhe recebemos as lições divinas.</p>
@@ -1383,7 +1388,7 @@
                                A vossa missão sublime!</p>
                             <p class="ref">Francisco Cândido Xavier, <em>Parnaso de Além-Túmulo</em>, pelo Espírito Amaral Ornellas.</p>
                         </details>
-                        <details class="pai-nosso poema">
+                        <details class="pai-nosso poema" data-grupo="Mensagens e poemas">
                             <summary data-artigo="">Maria <small>(Auta de Souza - Parnaso de Além-Túmulo - Francisco Cândido Xavier)</small></summary>
                             <p>Toda a expressão de ternura<br>
                                Do mundo de provação,<br>
@@ -1399,7 +1404,7 @@
                                Paz dos Céus! Ave-Maria!</p>
                             <p class="ref">Francisco Cândido Xavier, <em>Parnaso de Além-Túmulo</em>, pelo Espírito Auta de Souza.</p>
                         </details>
-                        <details class="pai-nosso">
+                        <details class="pai-nosso" data-grupo="Mensagens e poemas">
                             <summary data-artigo="a prece">Confia Sempre <small>(Meimei - Cartas do Coração - Francisco Cândido Xavier)</small></summary>
                             <p>Não percas a tua fé entre as sombras do mundo.</p>
                             <p>Ainda que os teus pés estejam sangrando, segue para a frente, erguendo-a por luz celeste, acima de ti mesmo.</p>
@@ -1777,7 +1782,7 @@
                     <li><strong>Modo TV</strong> (tecla <kbd>T</kbd>): letras grandes e fundo escuro, para a família ler junto na TV.</li>
                     <li><strong>Roteiro</strong>: os passos do Evangelho no Lar, da prece inicial à prece final, com cronômetro (▶ iniciar/pausar, voltar, adiantar e ■ parar, acima da linha dos passos; ele só começa quando você pedir) e minuto de silêncio. As sugestões de prece inicial e final ficam em sub-abas numeradas (1, 2, 3...). Na prece inicial e na final, as orações (Pai Nosso, Ave Maria, Prece de Cáritas, Oração de São Francisco...) ficam numa lista de escolha; a escolhida aparece numa caixa, com botões para <strong>ouvir</strong>, <strong>compartilhar</strong> e <strong>copiar</strong>.</li>
                     <li><strong>Novo testamento</strong> (na tela inicial, abaixo das Orações): na lista, escolha entre <strong>Novo testamento</strong> (falas de Jesus, com a referência começando por <em>Jesus -</em>, cartas dos apóstolos e outras passagens) e <strong>Frases impulsionadoras</strong>; o app lembra a sua escolha. <strong>↻ Nova mensagem</strong> (tecla <kbd>J</kbd>) sorteia outra.</li>
-                    <li><strong>Orações</strong> (na tela inicial, abaixo das mensagens): escolha na lista uma das orações do app (as do roteiro, as Orações da Manhã e da Noite, <em>Vencerás</em>, <em>Sempre com Jesus</em>, <em>Pegadas na Areia</em>, <em>Agradecimento</em>, <em>Poema de Gratidão</em> e outras mensagens, e os Salmos 1, 23, 27, 40, 46, 51, 91, 100, 121 e 130); ela aparece numa caixa com botões para <strong>ouvir</strong>, guardar nos <strong>favoritos</strong>, <strong>compartilhar</strong> (o link abre direto a oração) e <strong>copiar</strong>. De manhã e à noite, a oração da hora já vem aberta (dá para desligar em Configurações).</li>
+                    <li><strong>Orações</strong> (na tela inicial, abaixo das mensagens): <strong>busque</strong> pelo título, autor ou texto (sem precisar de acentos) ou escolha na lista, dividida em orações, mensagens e poemas, salmos e sugestões de prece (as do roteiro, as Orações da Manhã e da Noite, <em>Vencerás</em>, <em>Sempre com Jesus</em>, <em>Pegadas na Areia</em>, <em>Agradecimento</em>, <em>Poema de Gratidão</em> e outras mensagens, e os Salmos 1, 23, 27, 40, 46, 51, 91, 100, 121 e 130); ela aparece numa caixa com botões para <strong>ouvir</strong>, guardar nos <strong>favoritos</strong>, <strong>compartilhar</strong> (o link abre direto a oração) e <strong>copiar</strong>. De manhã e à noite, a oração da hora já vem aberta (dá para desligar em Configurações).</li>
                     <li>Ao compartilhar uma leitura, o texto começa com <em>O Evangelho Segundo o Espiritismo (Allan Kardec)</em> — ou <em lang="fr">L’Évangile selon le Spiritisme (Allan Kardec)</em> no original em francês — e termina com a referência completa; onde o aparelho permite, o ícone do EvangLar vai junto.</li>
                     <li><strong>Meu Evangelho</strong>: favoritos, histórico dos encontros e lembrete semanal (notificação e agenda do celular). Tudo fica guardado só neste aparelho.</li>
                     <li><strong>↶ Voltar</strong> (tecla <kbd>B</kbd>), ao lado de Nova Leitura, e em cada quadro de mensagem: volta à leitura ou à mensagem que estava na tela antes.</li>
@@ -1859,17 +1864,17 @@
         <button class="principal" id="btn-update" type="button">Atualizar</button>
     </div>
 
-    <script src="hub/icons.js?v=1.038"></script>
-    <script src="dados/evangelho.js?v=1.038"></script>
-    <script src="dados/mensagens.js?v=1.038"></script>
-    <script src="hub/hub.js?v=1.038"></script>
-    <script src="hub/config.js?v=1.038"></script>
-    <script src="hub/leitura.js?v=1.038"></script>
-    <script src="hub/mensagens.js?v=1.038"></script>
-    <script src="hub/busca.js?v=1.038"></script>
-    <script src="hub/acoes.js?v=1.038"></script>
-    <script src="hub/meu.js?v=1.038"></script>
-    <script src="hub/progresso.js?v=1.038"></script>
-    <script src="assets/combobox.js?v=1.038"></script>
+    <script src="hub/icons.js?v=1.039"></script>
+    <script src="dados/evangelho.js?v=1.039"></script>
+    <script src="dados/mensagens.js?v=1.039"></script>
+    <script src="hub/hub.js?v=1.039"></script>
+    <script src="hub/config.js?v=1.039"></script>
+    <script src="hub/leitura.js?v=1.039"></script>
+    <script src="hub/mensagens.js?v=1.039"></script>
+    <script src="hub/busca.js?v=1.039"></script>
+    <script src="hub/acoes.js?v=1.039"></script>
+    <script src="hub/meu.js?v=1.039"></script>
+    <script src="hub/progresso.js?v=1.039"></script>
+    <script src="assets/combobox.js?v=1.039"></script>
 </body>
 </html>
