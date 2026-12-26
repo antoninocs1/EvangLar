@@ -1,6 +1,6 @@
 // Service worker do EvangLar: deixa o app disponível offline e permite instalar como app.
 // Ao publicar uma nova versão, aumente CACHE_VERSION (e os ?v= do index.html).
-const CACHE_VERSION = "evanglar-v1.041";
+const CACHE_VERSION = "evanglar-v1.042";
 
 // Francês, inglês e italiano (uns 800 KB cada) não são baixados na instalação: ficam guardados para o modo offline
 // na primeira vez que a pessoa escolhe o idioma, num cache próprio que continua de uma versão para a outra.
