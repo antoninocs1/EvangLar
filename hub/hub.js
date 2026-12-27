@@ -9,7 +9,7 @@
     const themeMeta = document.querySelector('meta[name="theme-color"]');
     const mobileQuery = window.matchMedia("(max-width: 860px)");
 
-    const APP_VERSION = "1.042";
+    const APP_VERSION = "1.043";
     $("app-version").textContent = `EvangLar · versão ${APP_VERSION}`;
 
     const storage = {
@@ -205,17 +205,32 @@
     const modal = $("install-modal");
     let installPrompt = null;
     const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    const isAndroid = /android/i.test(navigator.userAgent);
     const isStandalone = () => window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
     const syncInstall = () => { installBtn.hidden = isStandalone() || location.protocol === "file:"; };
 
     const showSteps = () => {
         $("install-steps").innerHTML = isIos
             ? "<li>Toque no botão <strong>Compartilhar</strong> do Safari.</li><li>Escolha <strong>Adicionar à Tela de Início</strong>.</li><li>Confirme em <strong>Adicionar</strong>.</li>"
+            : isAndroid
+            ? "<li>Toque em <strong>Abrir no Chrome</strong>, aqui embaixo.</li><li>No Chrome, toque de novo em <strong>Instalar</strong> (a setinha no topo) ou no menu <strong>⋮</strong> → <strong>Adicionar à tela inicial</strong>.</li><li>Confirme em <strong>Instalar</strong>.</li>"
             : "<li>Abra o menu do navegador (<strong>⋮</strong> ou <strong>…</strong>).</li><li>Escolha <strong>Instalar aplicativo</strong> ou <strong>Adicionar à tela inicial</strong>.</li><li>Confirme a instalação.</li>";
-        $("install-note").textContent = isIos ? "" : "Se a opção não aparecer, use o Chrome, Edge ou Samsung Internet com o site aberto em HTTPS.";
+        $("install-note").textContent = isIos ? "" : isAndroid
+            ? "Se há um ✕ no canto de cima, o EvangLar está aberto dentro de outro app (WhatsApp, por exemplo), e ali o Android não deixa instalar. Se o botão não funcionar, copie o link e cole no Chrome."
+            : "Se a opção não aparecer, use o Chrome, Edge ou Samsung Internet com o site aberto em HTTPS.";
+        // Android: abre este mesmo endereço no Chrome, saindo da janela de dentro de outro app.
+        const endereco = location.origin + location.pathname;
+        const chrome = $("install-chrome");
+        chrome.hidden = $("install-copiar").hidden = !isAndroid;
+        $("install-ok").classList.toggle("principal", !isAndroid);
+        if (isAndroid) chrome.href = `intent://${endereco.replace(/^https?:\/\//, "")}#Intent;scheme=${location.protocol.slice(0, -1)};package=com.android.chrome;end`;
         modal.hidden = false;
         $("install-ok").focus();
     };
+    $("install-copiar").addEventListener("click", async () => {
+        const ok = await window.EVLAR_ACOES?.copiaTexto(location.origin + location.pathname);
+        $("install-copiar").textContent = ok === false ? "Não foi possível copiar" : "Link copiado";
+    });
     $("install-ok").addEventListener("click", () => (modal.hidden = true));
     modal.addEventListener("click", (e) => e.target === modal && (modal.hidden = true));
     installBtn.addEventListener("click", async () => {

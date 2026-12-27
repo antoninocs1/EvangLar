@@ -900,8 +900,9 @@ body.modo-tv .cartao-abertura, body.tela-cheia .cartao-abertura { display: none;
 .cfg-lista { grid-template-columns: minmax(0, 1fr); }
 @media (max-width: 560px) { .cfg-texto { flex: 1 1 0; } .cfg-item:has(select) .cfg-texto { flex-basis: 100%; } }
 
-/* retrato em Fontes (Sobre): só o traço, com fundo transparente; no tema escuro, um fundo claro para o traço aparecer */
-.retrato-fontes { width: 150px; max-width: 45%; margin: .4rem 0 1rem; }
+/* retratos em Fontes (Sobre), de 360x406 e fundo transparente; no tema escuro, um fundo claro para o desenho aparecer */
+.retratos { display: flex; gap: 1.2rem; align-items: flex-start; margin: .4rem 0 1rem; }
+.retrato-fontes { width: 150px; max-width: 45%; margin: 0; }
 .retrato-fontes img { display: block; width: 100%; height: auto; }
 .retrato-fontes figcaption { margin-top: .3rem; text-align: center; font-size: .85rem; color: var(--suave); }
 :root[data-theme="dark"] .retrato-fontes img { background: #ece5d8; border-radius: 12px; padding: .5rem .5rem 0; }
