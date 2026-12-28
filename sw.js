@@ -1,6 +1,6 @@
 // Service worker do EvangLar: deixa o app disponível offline e permite instalar como app.
 // Ao publicar uma nova versão, aumente CACHE_VERSION (e os ?v= do index.html).
-const CACHE_VERSION = "evanglar-v1.044";
+const CACHE_VERSION = "evanglar-v1.045";
 
 // Francês, inglês e italiano (uns 800 KB cada) não são baixados na instalação: ficam guardados para o modo offline
 // na primeira vez que a pessoa escolhe o idioma, num cache próprio que continua de uma versão para a outra.
@@ -49,10 +49,11 @@ self.addEventListener("install", (event) => {
     );
 });
 
+// Apaga só as versões antigas do EvangLar: os outros apps do mesmo endereço dividem este armazenamento.
 self.addEventListener("activate", (event) => {
     event.waitUntil(
         caches.keys()
-            .then((keys) => Promise.all(keys.filter((k) => k !== CACHE_VERSION && k !== CACHE_IDIOMAS).map(async (k) => {
+            .then((keys) => Promise.all(keys.filter((k) => k.startsWith("evanglar-") && k !== CACHE_VERSION && k !== CACHE_IDIOMAS).map(async (k) => {
                 await guardaIdiomas(k);
                 await caches.delete(k);
             })))

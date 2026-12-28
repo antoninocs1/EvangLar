@@ -9,7 +9,7 @@
     const themeMeta = document.querySelector('meta[name="theme-color"]');
     const mobileQuery = window.matchMedia("(max-width: 860px)");
 
-    const APP_VERSION = "1.044";
+    const APP_VERSION = "1.045";
     $("app-version").textContent = `EvangLar · versão ${APP_VERSION}`;
 
     const storage = {
@@ -158,20 +158,18 @@
     };
     glowBtn.addEventListener("click", () => setGlow(glowBtn.getAttribute("aria-pressed") !== "true"));
 
-    // ---------- limpar cookies/cache e carregar a versão atual ----------
+    // ---------- limpar o cache e carregar a versão atual ----------
+    // Só o que é do EvangLar: PCF, DinoGames, MathAcs, SSena e EvangLar ficam no mesmo endereço e dividem caches e cookies.
     $("btn-refresh-cache").addEventListener("click", async () => {
-        if (!confirm("Limpar cookies/cache deste navegador e recarregar a versão atual?\n(As opções e o ciclo de leituras continuam salvos.)")) return;
+        if (!confirm("Limpar o cache do EvangLar e recarregar a versão atual?\n(As opções e o ciclo de leituras continuam salvos.)")) return;
         try {
-            document.cookie.split(";").forEach((c) => {
-                const name = c.split("=")[0].trim();
-                if (name) document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/`;
-            });
-            if (window.caches) await Promise.all((await caches.keys()).map((k) => caches.delete(k)));
+            if (window.caches) await Promise.all((await caches.keys()).filter((k) => k.startsWith("evanglar-")).map((k) => caches.delete(k)));
             if ("serviceWorker" in navigator) {
-                await Promise.all((await navigator.serviceWorker.getRegistrations()).map((r) => r.unregister()));
+                const escopo = new URL("./", location.href).href;
+                await Promise.all((await navigator.serviceWorker.getRegistrations()).filter((r) => r.scope === escopo).map((r) => r.unregister()));
             }
         } catch (err) {
-            console.warn("[EvangLar] Falha ao limpar cache/cookies:", err);
+            console.warn("[EvangLar] Falha ao limpar o cache:", err);
         } finally {
             const url = new URL(location.href);
             url.searchParams.set("refresh", Date.now().toString());
