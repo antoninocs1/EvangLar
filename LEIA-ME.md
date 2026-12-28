@@ -2,7 +2,7 @@
 
 Aplicativo em **HTML, CSS e JavaScript puros** (sem frameworks e sem instalação), no mesmo modelo do MathAcs: menu lateral, tema claro/escuro, PWA e modo offline.
 
-**Versão 1.044**
+**Versão 1.047**
 
 ## Como usar
 Abra `index.html` com dois cliques. Funciona sem internet e sem servidor. Publicado em HTTPS (GitHub Pages ou Vercel), também pode ser **instalado como app** e funciona offline.
@@ -47,7 +47,7 @@ Abra `index.html` com dois cliques. Funciona sem internet e sem servidor. Public
 ## Rodar localmente e nova versão
 ```
 npm start                 # ou: node server.js  ->  http://localhost:8080
-npm run versao            # 1.000 -> 1.001: rodapé, cache do PWA e ?v= dos arquivos
+npm run versao            # 1.000 -> 1.001: rodapé, cache do PWA, ?v= dos arquivos e este LEIA-ME
 ```
 
 ## Publicar
@@ -66,19 +66,26 @@ sw.js                   # modo offline (aumente CACHE_VERSION a cada nova versã
 hub/hub.css             # estilos (menu lateral + leitura + mensagens), tema claro/escuro
 hub/hub.js              # menu, páginas, tema, instalar como app, botão Início
 hub/config.js           # página Configurações, fundo da hora do dia, transições, cópia de segurança
+hub/util.js             # funções usadas por vários módulos (dados guardados, sorteio, data, atalhos, baixar arquivo)
 hub/icons.js            # ícones SVG e logo
 hub/leitura.js          # sorteio e exibição das leituras do Evangelho
-hub/mensagens.js        # mensagens aleatórias (Minutos de Sabedoria, Vida Feliz, Novo testamento e frases)
+hub/mensagens.js        # quadros de mensagens: Minutos de Sabedoria e Vida Feliz
+hub/frases.js           # quadro do Novo testamento e das frases impulsionadoras (lista de escolha, links antigos)
 hub/busca.js            # caixa de busca
 hub/acoes.js            # ouvir, favoritar, compartilhar, copiar; modo TV e tela sempre acesa
-hub/meu.js              # roteiro guiado e página Meu Evangelho (favoritos, histórico, lembrete)
+hub/oracoes.js          # orações: listas de escolha, sugestões em abas, busca de orações, oração conforme a hora
+hub/roteiro.js          # roteiro guiado: passos, cronômetro, perguntas, anotações, minuto de silêncio
+hub/meu.js              # página Meu Evangelho (favoritos, histórico, calendário, lembrete)
 hub/progresso.js        # trechos e mensagens lidos, Continuar o livro e mapas
+dados/oracoes.js        # textos das orações, mensagens, poemas e salmos
+dados/roteiro.js        # textos dos passos do roteiro
 dados/evangelho.js      # o livro dividido (capítulo → subtema → mensagem por autor → parágrafos)
 dados/evangile.js       # o original francês (3ª edição, 1866): capítulo → número do item → parágrafos
 dados/gospel.js         # tradução inglesa (IA, a partir do francês), mesma estrutura
 dados/vangelo.js        # tradução italiana (IA, a partir do francês), mesma estrutura
 dados/perguntas.js      # perguntas para conversar, por capítulo (passo Comentários)
-dados/mensagens.js      # 288 mensagens de Minutos de Sabedoria, 200 de Vida Feliz, 169 do Novo testamento (104 falas de Jesus e 65 outras passagens) e 91 frases impulsionadoras
+dados/mensagens.js      # 288 mensagens de Minutos de Sabedoria e 200 de Vida Feliz
+dados/frases.js         # 169 mensagens do Novo testamento (104 falas de Jesus e 65 outras passagens) e 91 frases impulsionadoras
 assets/                 # logo (evanglar.svg) e ícones PNG do PWA
 ferramentas/            # scripts que geram os dados e os ícones
 ```

@@ -9,7 +9,7 @@
     const themeMeta = document.querySelector('meta[name="theme-color"]');
     const mobileQuery = window.matchMedia("(max-width: 860px)");
 
-    const APP_VERSION = "1.045";
+    const APP_VERSION = "1.047";
     $("app-version").textContent = `EvangLar · versão ${APP_VERSION}`;
 
     const storage = {
@@ -52,7 +52,7 @@
     };
 
     const route = () => {
-        const id = decodeURIComponent(location.hash.slice(1));
+        const id = window.EVLAR_UTIL.endereco();
         const apoio = id.startsWith("apoio-") ? $(id) : null;
         const name = apoio ? apoio.closest(".page").id.replace("page-", "") : PAGES[id] && id !== "leitura" ? id : "leitura";
         const mudou = PAGES[name].el.hidden;

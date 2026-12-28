@@ -7,3 +7,4 @@ Thumbs.db
 _test*.html
 *.zip
 __pycache__/
+.github/modernize/

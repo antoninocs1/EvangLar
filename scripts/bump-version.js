@@ -7,6 +7,7 @@
 //   - APP_VERSION em hub/hub.js (aparece no rodapé do menu)
 //   - CACHE_VERSION em sw.js (o PWA baixa os arquivos novos e mostra "Nova versão disponível")
 //   - os ?v= dos .js/.css no index.html (o navegador não usa arquivo antigo)
+//   - a versão no LEIA-ME.md
 "use strict";
 
 const fs = require("fs");
@@ -35,10 +36,12 @@ write("hub/hub.js", hub.replace(match[0], `const APP_VERSION = "${next}";`));
 const sw = read("sw.js").replace(/const CACHE_VERSION = "[^"]*";/, `const CACHE_VERSION = "evanglar-v${next}";`);
 write("sw.js", sw);
 
+write("LEIA-ME.md", read("LEIA-ME.md").replace(/\*\*Versão [\d.]+\*\*/, `**Versão ${next}**`));
+
 const pages = ["index.html", ...fs.readdirSync(ROOT, { withFileTypes: true })
     .filter((d) => d.isDirectory() && fs.existsSync(file(`${d.name}/index.html`)))
     .map((d) => `${d.name}/index.html`)];
 pages.forEach((page) => write(page, read(page).replace(/\?v=[\w.]+"/g, `?v=${next}"`)));
 
 console.log(`Versão ${current} -> ${next}`);
-console.log(`Atualizados: hub/hub.js, sw.js, ${pages.join(", ")}`);
+console.log(`Atualizados: hub/hub.js, sw.js, LEIA-ME.md, ${pages.join(", ")}`);

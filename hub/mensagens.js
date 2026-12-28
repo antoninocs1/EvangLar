@@ -1,38 +1,9 @@
-// EvangLar — mensagens aleatórias de "Minutos de Sabedoria" e "Vida Feliz" e, num quadro com lista de escolha,
-// Novo testamento (falas de Jesus e outras passagens) e frases impulsionadoras
-// (mesma ideia do widget de mensagens aleatórias). Dados: dados/mensagens.js.
+// EvangLar — quadros de mensagens: Minutos de Sabedoria e Vida Feliz (dados/mensagens.js).
+// O quadro do Novo testamento e das frases impulsionadoras usa o mesmo montaQuadro, em hub/frases.js.
 (() => {
     const M = window.MENSAGENS;
     if (!M) return;
-
-    // Até a versão 1.037, falas de Jesus e Novo Testamento eram listas separadas. Agora são uma só ("nt"):
-    // primeiro as falas de Jesus, depois as outras passagens. Links, favoritos e escolha antigos continuam valendo.
-    // As frases ("impulso") perderam 16 mensagens e foram renumeradas: agora são "frases".
-    const RETIRADAS = [8, 11, 28, 40, 43, 44, 47, 48, 49, 58, 61, 62, 91, 93, 94, 101];   // números na lista antiga
-    const ANTIGOS = {   // lista antiga → [lista nova, posição nela] (-1: mensagem retirada)
-        jesus: (i) => ["nt", i],
-        novotestamento: (i) => ["nt", i + 104],
-        impulso: (i) => ["frases", RETIRADAS.includes(i + 1) ? -1 : i - RETIRADAS.filter((n) => n <= i).length],
-    };
-    const atualiza = (id, i) => (Object.hasOwn(ANTIGOS, id) ? ANTIGOS[id](i) : [id, i]);
-    try {
-        const favs = JSON.parse(localStorage.getItem("evlar.favoritos") || "[]");
-        if (favs.some((f) => f.tipo === "msg" && Object.hasOwn(ANTIGOS, f.livro))) {
-            localStorage.setItem("evlar.favoritos", JSON.stringify(favs.flatMap((f) => {
-                if (f.tipo !== "msg" || !Object.hasOwn(ANTIGOS, f.livro)) return f;
-                const [livro, i] = atualiza(f.livro, f.i);
-                if (i < 0) return [];   // a frase saiu do app
-                const m = M[livro].mensagens[i];
-                return m ? { ...f, k: `M:${livro}:${i}`, livro, i, titulo: `${M[livro].titulo} — Mensagem ${m.n}`, sub: m.r || M[livro].autor } : f;
-            })));
-        }
-    } catch { /* sem armazenamento */ }
-
-    const sorteia = (n) => {
-        const a = new Uint32Array(1);
-        (window.crypto || window.msCrypto).getRandomValues(a);
-        return a[0] % n;
-    };
+    const { endereco, sorteia, teclaLivre } = window.EVLAR_UTIL;
 
     // Mensagem do dia: depende só da data, então é a mesma em todos os aparelhos.
     // O passo não tem divisor comum com o número de mensagens: todas saem uma vez antes de alguma repetir.
@@ -42,7 +13,6 @@
 
     const quadros = {};
     const atuais = {};
-    const livros = {};
 
     // Vida Feliz é numerada em romanos no livro: mostra também o número decimal.
     const ROM = { M: 1000, CM: 900, D: 500, CD: 400, C: 100, XC: 90, L: 50, XL: 40, X: 10, IX: 9, V: 5, IV: 4, I: 1 };
@@ -65,16 +35,15 @@
         if (i >= 0) return i;
         return n <= lista.length ? n - 1 : -1;
     };
-    // Quadro → livros que ele mostra. Com mais de um, a lista de escolha (.sel-livro) diz qual está na tela.
-    const QUADROS = { "msg-minutos": ["minutos"], "msg-vidafeliz": ["vidafeliz"], "msg-frases": ["nt", "frases"] };
-    const quadroDe = (id) => Object.keys(QUADROS).find((q) => QUADROS[q].includes(id));
-    const guardado = () => { try { return atualiza(localStorage.getItem("evlar.frases"), 0)[0]; } catch { return null; } };
-    Object.entries(QUADROS).forEach(([elId, todos]) => {
+    // Monta um quadro (elId) com os livros que ele mostra. Com mais de um, a lista de escolha (.sel-livro) diz qual está
+    // na tela: "inicial" é o que começa aberto e aoEscolher(id) avisa quando a pessoa troca.
+    const quadroDe = {};   // livro → id do quadro
+    function montaQuadro(elId, todos, { inicial, aoEscolher } = {}) {
         const el = document.getElementById(elId);
         const ids = todos.filter((x) => M[x]?.mensagens.length);
         if (!el || !ids.length) return;
         const sel = el.querySelector(".sel-livro");
-        let id = sel && ids.includes(guardado()) ? guardado() : ids[0];
+        let id = ids.includes(inicial) ? inicial : ids[0];
         let livro = M[id];
         let anterior = -1;
         const poeLivro = (novo) => {
@@ -154,7 +123,7 @@
         });
         sel?.addEventListener("change", () => {
             poeLivro(sel.value);
-            try { localStorage.setItem("evlar.frases", id); } catch { /* sem armazenamento */ }
+            aoEscolher?.(id);
             mostrar(noDia() ? doDia(id) : undefined);
         });
         el.querySelector(".msg-ant").addEventListener("click", () => { if (atuais[id] > 0) mostrar(atuais[id] - 1); });
@@ -176,7 +145,7 @@
             inp.blur();
         });
         ids.forEach((x) => {
-            livros[x] = M[x];
+            quadroDe[x] = elId;
             quadros[x] = (i) => { if (x !== id) poeLivro(x); mostrar(i); };
         });
         const noDia = () => window.EVLAR_CONFIG?.get("mensagemDia");
@@ -190,12 +159,15 @@
             dia = diaNum();
             if (eraDoDia && noDia()) mostrar(doDia(id)); else marcaDia();
         });
-    });
+    }
+    montaQuadro("msg-minutos", ["minutos"]);
+    montaQuadro("msg-vidafeliz", ["vidafeliz"]);
 
-    // usado pela busca (hub/busca.js), favoritos e compartilhar (hub/acoes.js)
+    // usado pelas frases (hub/frases.js), pela busca (hub/busca.js), favoritos e compartilhar (hub/acoes.js)
     window.EVLAR_MSG = {
         mostrar(id, i) { if (quadros[id]) quadros[id](i); },
-        quadro: quadroDe,   // id do elemento em que o livro aparece
+        montaQuadro,
+        quadro: (id) => quadroDe[id],   // id do elemento em que o livro aparece
         atual(id) {
             const livro = M[id], i = atuais[id];
             if (!livro || !Number.isInteger(i)) return null;
@@ -206,31 +178,19 @@
         ancora(id) { return Number.isInteger(atuais[id]) ? `${id}-${atuais[id] + 1}` : ""; },
     };
 
-    // Abre as mensagens indicadas no endereço: #minutos-193, #vidafeliz-200, #nt-12, #frases-30 (e os antigos #jesus-12, #novotestamento-7, #impulso-30)
+    // Abre as mensagens indicadas no endereço (#minutos-193, #vidafeliz-200), sozinhas
     // ou junto com a leitura: #cap12-5.2&minutos-193&vidafeliz-200 (link do grupo).
-    const abrePeloEndereco = () => {
-        decodeURIComponent((location.hash || "").slice(1)).split("&").forEach((parte) => {
-            const m = parte.match(/^(minutos|vidafeliz|nt|frases|jesus|novotestamento|impulso)-(\d+)$/);
-            if (!m) return;
-            const [id, i] = atualiza(m[1], +m[2] - 1);
-            if (quadros[id] && i >= 0 && i < livros[id].mensagens.length) {
-                quadros[id](i);
-                // este quadro fica mais abaixo na página: rola até ele
-                if (quadroDe(id) === "msg-frases") setTimeout(() => document.getElementById("msg-frases").scrollIntoView({ behavior: "smooth", block: "center" }), 150);
-            }
-        });
-    };
+    const abrePeloEndereco = () => endereco().split("&").forEach((parte) => {
+        const m = parte.match(/^(minutos|vidafeliz)-(\d+)$/);
+        if (m && +m[2] >= 1 && +m[2] <= M[m[1]].mensagens.length) quadros[m[1]]?.(+m[2] - 1);
+    });
     abrePeloEndereco();
     window.addEventListener("hashchange", abrePeloEndereco);
 
     document.addEventListener("keydown", (e) => {
-        if (e.ctrlKey || e.metaKey || e.altKey) return;
-        const tag = (e.target.tagName || "").toLowerCase();
-        if (tag === "select" || tag === "input" || tag === "textarea") return;
-        if (document.getElementById("page-leitura").hidden) return;
+        if (!teclaLivre(e) || document.getElementById("page-leitura").hidden) return;
         if (e.key === "/") { e.preventDefault(); document.getElementById("busca")?.focus(); }
         else if ((e.key === "m" || e.key === "M") && quadros.minutos) quadros.minutos();
         else if ((e.key === "v" || e.key === "V") && quadros.vidafeliz) quadros.vidafeliz();
-        else if ((e.key === "j" || e.key === "J") && document.getElementById("msg-frases")) document.querySelector("#msg-frases .msg-nova").click();
     });
 })();

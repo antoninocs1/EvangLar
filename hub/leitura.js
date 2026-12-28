@@ -7,13 +7,8 @@
   const D = window.EVANGELHO || (typeof EVANGELHO !== 'undefined' ? EVANGELHO : null);
   const $ = (id) => document.getElementById(id);
   const leitura = $('leitura');
+  const { store, endereco, sorteia, teclaLivre } = window.EVLAR_UTIL;
   if (!D) { leitura.textContent = 'Não encontrei o arquivo dados/evangelho.js.'; return; }
-
-  // ---------- armazenamento local (pode falhar em alguns navegadores) ----------
-  const store = {
-    get(k, def) { try { const v = localStorage.getItem('evlar.' + k); return v === null ? def : JSON.parse(v); } catch (e) { return def; } },
-    set(k, v) { try { localStorage.setItem('evlar.' + k, JSON.stringify(v)); } catch (e) { /* sem armazenamento */ } }
-  };
 
   // ---------- lista plana de subtemas ----------
   const SECOES = [];
@@ -60,11 +55,6 @@
   }
 
   // ---------- sorteio ----------
-  const aleatorio = (n) => {
-    const arr = new Uint32Array(1);
-    (window.crypto || window.msCrypto).getRandomValues(arr);
-    return arr[0] % n;
-  };
   // Configurações → "Nova Leitura pode trazer qualquer mensagem do tema": sorteia também a mensagem
   // (2ª, 3ª, 4ª...), dando preferência às que ainda não foram lidas (progresso, hub/progresso.js).
   function blocoSorteado(s) {
@@ -74,7 +64,7 @@
     const todos = Array.from({ length: n }, (_, i) => i);
     const naoLidos = todos.filter((i) => !lidos.has(s.id + '.' + i));
     const pool = naoLidos.length ? naoLidos : todos;
-    return pool[aleatorio(pool.length)];
+    return pool[sorteia(pool.length)];
   }
   function sortear(lista, chaveHist) {
     if (!lista.length) return null;
@@ -87,7 +77,7 @@
     }
     const atual = estado.secao && estado.secao.id;
     if (pool.length > 1) pool = pool.filter((s) => s.id !== atual);
-    const escolhido = pool[aleatorio(pool.length)];
+    const escolhido = pool[sorteia(pool.length)];
     hist.push(escolhido.id);
     store.set(chaveHist, hist);
     return escolhido;
@@ -139,17 +129,17 @@
   // Cada arquivo (uns 800 KB) só é baixado quando se pede o idioma (lista de idioma, teclas L / E / I).
   const LINGUAS = {
     fr: {
-      meta: 'evlar-frances', arq: 'dados/evangile.js', carregando: 'Carregando o original…',
+      meta: 'evlar-frances', onde: 'no original em francês', arq: 'dados/evangile.js', carregando: 'Carregando o original…',
       erro: 'Não foi possível abrir o original em francês (sem internet?). Tente de novo.',
       pega: () => window.EVANGILE || (typeof EVANGILE !== 'undefined' ? EVANGILE : null),
     },
     en: {
-      meta: 'evlar-ingles', arq: 'dados/gospel.js', carregando: 'Loading English…',
+      meta: 'evlar-ingles', onde: 'na tradução inglesa', arq: 'dados/gospel.js', carregando: 'Loading English…',
       erro: 'Não foi possível abrir o texto em inglês (sem internet?). Tente de novo.',
       pega: () => window.GOSPEL || (typeof GOSPEL !== 'undefined' ? GOSPEL : null),
     },
     it: {
-      meta: 'evlar-italiano', arq: 'dados/vangelo.js', carregando: 'Caricamento dell’italiano…',
+      meta: 'evlar-italiano', onde: 'na tradução italiana', arq: 'dados/vangelo.js', carregando: 'Caricamento dell’italiano…',
       erro: 'Não foi possível abrir o texto em italiano (sem internet?). Tente de novo.',
       pega: () => window.VANGELO || (typeof VANGELO !== 'undefined' ? VANGELO : null),
     },
@@ -421,7 +411,7 @@
       `<p><span class="ref-rotulo">Referência:</span> <em>O Evangelho Segundo o Espiritismo</em> — Allan Kardec. ${comChamadas(ref, {})}.</p>` +
       (tf ? `<p${lg}><span class="ref-rotulo">${TXT[idioma].ref}</span> <em>${TXT[idioma].obra}</em> — Allan Kardec. ${esc(refOutra(cap, tf, itensRef, idioma))}.</p>` : '') +
       (fr ? TXT[idioma].fonte : '<p><span class="ref-rotulo">Tradução da 3ª edição por:</span> Guillon Ribeiro.</p>') +
-      (X && !fr ? `<p class="info">Este trecho não foi encontrado ${idioma === 'fr' ? 'no original em francês' : 'na tradução inglesa'}; mostrando em português.</p>` : '') +
+      (X && !fr ? `<p class="info">Este trecho não foi encontrado ${LINGUAS[idioma].onde}; mostrando em português.</p>` : '') +
       '</footer>';
 
     leitura.classList.remove('vazia');
@@ -600,10 +590,7 @@
   });
 
   document.addEventListener('keydown', (e) => {
-    if (e.ctrlKey || e.metaKey || e.altKey) return;
-    const tag = (e.target.tagName || '').toLowerCase();
-    if (tag === 'select' || tag === 'input' || tag === 'textarea') return;
-    if ($('page-leitura').hidden) return;
+    if (!teclaLivre(e) || $('page-leitura').hidden) return;
     const k = e.key;
     if (k === 'ArrowRight' || k === 'n' || k === 'N') { seguir(1); e.preventDefault(); }
     else if (k === 'ArrowLeft') { seguir(-1); e.preventDefault(); }
@@ -621,7 +608,7 @@
 
   // Abre a leitura indicada no endereço (#cap12-5.2), se houver (link compartilhado).
   function abrePeloEndereco() {
-    const h = decodeURIComponent((location.hash || '').slice(1)).split('&')[0];
+    const h = endereco().split('&')[0];
     if (!h) return false;
     const [id, b] = h.split('.');
     if (!porId[id]) return false;

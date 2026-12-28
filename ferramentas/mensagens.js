@@ -1,6 +1,6 @@
 // Gera dados/mensagens.js a partir do widget de mensagens aleatórias (arquivo .txt do WordPress).
 // Uso: node ferramentas/mensagens.js "<widget>.txt" dados/mensagens.js
-//      node ferramentas/mensagens.js --formatar dados/mensagens.js   (só reescreve o arquivo no formato legível)
+//      node ferramentas/mensagens.js --formatar dados/mensagens.js   (só reescreve o arquivo no formato legível; vale também para dados/frases.js)
 // O arquivo gerado traz uma mensagem por linha, agrupadas por livro, para ficar fácil de ler e conferir.
 // n = número, t = texto, r = referência ou autor da frase, c = comentário (r e c só no Novo testamento e nas frases; nas falas de Jesus, r vem como "Jesus - (Mateus 5:14)"; nas outras passagens, "(Romanos 13:10)").
 const fs = require("fs");
@@ -8,7 +8,12 @@ const [src, out] = process.argv.slice(2);
 
 const q = (v) => JSON.stringify(v);
 function grava(dados, arquivo) {
-    const linhas = ["// Gerado por ferramentas/mensagens.js — não editar à mão.", "window.MENSAGENS = {"];
+    const frases = /frases\.js$/.test(arquivo);   // revisado à mão; acrescenta as suas listas às de dados/mensagens.js
+    const linhas = frases
+        ? ["// Novo testamento (falas de Jesus e outras passagens) e frases impulsionadoras, revisados à mão.",
+            "// n = número, t = texto, r = referência ou autor, c = comentário. Carregado depois de dados/mensagens.js.",
+            "Object.assign(window.MENSAGENS, {"]
+        : ["// Gerado por ferramentas/mensagens.js — não editar à mão.", "window.MENSAGENS = {"];
     const ids = Object.keys(dados);
     ids.forEach((id, k) => {
         const l = dados[id];
@@ -17,12 +22,12 @@ function grava(dados, arquivo) {
         for (const m of l.mensagens) linhas.push(`            { n: ${q(m.n)}, t: ${q(m.t)}${m.r ? `, r: ${q(m.r)}` : ""}${m.c ? `, c: ${q(m.c)}` : ""} },`);
         linhas.push("        ],", k < ids.length - 1 ? "    }," : "    }");
     });
-    linhas.push("};", "");
+    linhas.push(frases ? "});" : "};", "");
     fs.writeFileSync(arquivo, linhas.join("\n"));
 }
 
 if (src === "--formatar") {
-    const window = {};
+    const window = { MENSAGENS: {} };
     eval(fs.readFileSync(out, "utf8"));
     grava(window.MENSAGENS, out);
     console.log("formatado:", out);
@@ -48,10 +53,5 @@ for (const l of livros) {
     dados[l.id] = { titulo: l.titulo, autor: l.autor, mensagens: msgs };
     console.log(l.titulo, msgs.length, "mensagens");
 }
-// Novo testamento e frases impulsionadoras foram revisadas à mão: ficam como estão no arquivo atual.
-if (fs.existsSync(out)) {
-    const window = {};
-    eval(fs.readFileSync(out, "utf8"));
-    for (const [id, l] of Object.entries(window.MENSAGENS || {})) if (!dados[id]) dados[id] = l;
-}
+// Novo testamento e frases impulsionadoras são revisados à mão e ficam em dados/frases.js.
 grava(dados, out);

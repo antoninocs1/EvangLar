@@ -43,21 +43,6 @@ def titlecase(s):
     rest = rest.replace('pobres de Espírito', 'pobres de espírito').replace('corpo e do Espírito', 'corpo e do espírito').replace('meu pai', 'meu Pai').replace(': Mãe', ': mãe')
     return pre + rest
 
-def titlecase_old(s):
-    small = {'a','o','as','os','e','de','do','da','dos','das','em','no','na','nos','nas','ao','aos','à','às','por','para','pelo','pela','pelos','pelas','que','se','um','uma','com','sem','sob','é'}
-    words = s.lower().split(' ')
-    out = []
-    for i, w in enumerate(words):
-        if i > 0 and w in small: out.append(w)
-        else:
-            out.append(re.sub(r'^([^\wÀ-ÿ]*)([\wÀ-ÿ])', lambda m: m.group(1) + m.group(2).upper(), w))
-    s = ' '.join(out)
-    # siglas / nomes próprios
-    for nome in ['Deus','Jesus','Cristo','Espírito','Espíritos','Espiritismo','Mamon','Terra','Senhor','Igreja','Paulo','Zaqueu','Sócrates','Platão','Moisés','Jeremias','César','Doutrina','Espírita','Verdade','S.']:
-        s = re.sub(r'\b' + re.escape(nome.lower()) + r'\b', nome, s)
-    s = re.sub(r'\b(i|ii|iii|iv|v)\b(?= –)', lambda m: m.group(1).upper(), s)
-    return s
-
 # ---------- 1. classificação das linhas ----------
 rows = []
 for r in L:
@@ -372,7 +357,7 @@ for c in caps:
 data = {'fonte': 'O Evangelho Segundo o Espiritismo — Allan Kardec. Tradução de Guillon Ribeiro (FEB). Versão digital de Ery Lopes, 2007.',
         'notas': notas, 'capitulos': caps}
 with open(OUT, 'w', encoding='utf-8') as f:
-    f.write('// Gerado automaticamente a partir do PDF. Não editar à mão: rode tools/build.py\n')
+    f.write('// Gerado automaticamente a partir do PDF. Não editar à mão: rode ferramentas/build.py\n')
     f.write('const EVANGELHO = ')
     json.dump(data, f, ensure_ascii=False, indent=1)
     f.write(';\n')

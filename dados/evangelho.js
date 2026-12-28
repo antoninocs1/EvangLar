@@ -1,4 +1,4 @@
-// Gerado automaticamente a partir do PDF. Não editar à mão: rode tools/build.py
+// Gerado automaticamente a partir do PDF. Não editar à mão: rode ferramentas/build.py
 const EVANGELHO = {
  "fonte": "O Evangelho Segundo o Espiritismo — Allan Kardec. Tradução de Guillon Ribeiro (FEB). Versão digital de Ery Lopes, 2007.",
  "notas": {

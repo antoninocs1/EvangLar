@@ -4,6 +4,7 @@
 (() => {
     const $ = (id) => document.getElementById(id);
     const root = document.documentElement;
+    const { diaLocal, baixa } = window.EVLAR_UTIL;
 
     const PADRAO = {
         qualquerMensagem: false,   // Nova Leitura pode abrir a 2ª, 3ª... mensagem do tema
@@ -93,13 +94,8 @@
             }
         } catch { /* sem armazenamento */ }
         const d = new Date();
-        const dia = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
         const arquivo = { app: "EvangLar", tipo: "copia-de-seguranca", criado: d.toISOString(), dados };
-        const url = URL.createObjectURL(new Blob([JSON.stringify(arquivo, null, 1)], { type: "application/json" }));
-        const a = document.createElement("a");
-        a.href = url; a.download = `evanglar-copia-${dia}.json`;
-        document.body.appendChild(a); a.click(); a.remove();
-        setTimeout(() => URL.revokeObjectURL(url), 5000);
+        baixa(`evanglar-copia-${diaLocal(d)}.json`, JSON.stringify(arquivo, null, 1), "application/json");
         aviso("Cópia salva. Guarde o arquivo ou mande para o outro aparelho.");
     });
     $("cfgImportar")?.addEventListener("click", () => $("cfgArquivo").click());

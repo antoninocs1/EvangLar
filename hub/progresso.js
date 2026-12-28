@@ -5,7 +5,8 @@
     const A = window.EVLAR_ACOES, L = window.EVLAR_LEITURA, M = window.MENSAGENS;
     if (!A || !L) return;
     const $ = (id) => document.getElementById(id);
-    const { store, aviso } = A;
+    const { store } = window.EVLAR_UTIL;
+    const { aviso } = A;
     const SEGUNDOS = 15;
 
     // { t: ["cap5-3.0", ...], m: { minutos: [0, 12, ...], vidafeliz: [...] } }
