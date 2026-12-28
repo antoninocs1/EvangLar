@@ -1,5 +1,5 @@
 // EvangLar — orações: listas de escolha (tela inicial e roteiro), sugestões de prece em abas, busca,
-// oração conforme a hora e links (#salmo-91). Os textos ficam em dados/oracoes.js e dados/roteiro.js;
+// oração conforme a hora e links (#salmo-91). Os textos ficam em dados/oracoes.js, dados/roteiro.js e dados/apoio.js;
 // os botões ouvir, favoritar, compartilhar e copiar são os de hub/acoes.js.
 (() => {
     const A = window.EVLAR_ACOES;

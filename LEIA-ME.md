@@ -2,7 +2,7 @@
 
 Aplicativo em **HTML, CSS e JavaScript puros** (sem frameworks e sem instalação), no mesmo modelo do MathAcs: menu lateral, tema claro/escuro, PWA e modo offline.
 
-**Versão 1.047**
+**Versão 1.048**
 
 ## Como usar
 Abra `index.html` com dois cliques. Funciona sem internet e sem servidor. Publicado em HTTPS (GitHub Pages ou Vercel), também pode ser **instalado como app** e funciona offline.
@@ -79,6 +79,7 @@ hub/meu.js              # página Meu Evangelho (favoritos, histórico, calendá
 hub/progresso.js        # trechos e mensagens lidos, Continuar o livro e mapas
 dados/oracoes.js        # textos das orações, mensagens, poemas e salmos
 dados/roteiro.js        # textos dos passos do roteiro
+dados/apoio.js          # textos da página Mensagens de Apoio
 dados/evangelho.js      # o livro dividido (capítulo → subtema → mensagem por autor → parágrafos)
 dados/evangile.js       # o original francês (3ª edição, 1866): capítulo → número do item → parágrafos
 dados/gospel.js         # tradução inglesa (IA, a partir do francês), mesma estrutura
