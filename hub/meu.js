@@ -187,19 +187,32 @@
 
     // minuto de silêncio nas vibrações
     let silencio = 0;
-    function sininho() {
+    // Bip suave no fim (Configurações), para quem fica de olhos fechados. O som é preparado no toque do botão:
+    // vários celulares bloqueiam o áudio criado depois, sem toque.
+    let som = null;
+    function preparaBip() {
+        som = null;
+        if (cfg("bipSilencio") === false) return;
         try {
-            const ctx = new (window.AudioContext || window.webkitAudioContext)();
-            [0, 0.5].forEach((d) => {
-                const o = ctx.createOscillator(), g = ctx.createGain();
-                o.type = "sine"; o.frequency.value = 660;
-                g.gain.setValueAtTime(0.0001, ctx.currentTime + d);
-                g.gain.exponentialRampToValueAtTime(0.25, ctx.currentTime + d + 0.03);
-                g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + d + 1.4);
-                o.connect(g).connect(ctx.destination);
-                o.start(ctx.currentTime + d); o.stop(ctx.currentTime + d + 1.5);
-            });
-            setTimeout(() => ctx.close(), 2500);
+            som = new (window.AudioContext || window.webkitAudioContext)();
+            som.resume?.()?.catch?.(() => {});
+        } catch { som = null; }
+    }
+    function soltaSom() { const s = som; som = null; s?.close?.()?.catch?.(() => {}); }
+    async function bip() {
+        const ctx = som;
+        som = null;
+        if (!ctx) return;
+        try {
+            if (ctx.state !== "running") await ctx.resume();
+            const o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime + 0.05;
+            o.type = "sine"; o.frequency.value = 528;
+            g.gain.setValueAtTime(0.0001, t);
+            g.gain.exponentialRampToValueAtTime(0.1, t + 0.25);
+            g.gain.exponentialRampToValueAtTime(0.0001, t + 2.2);
+            o.connect(g).connect(ctx.destination);
+            o.onended = () => ctx.close();
+            o.start(t); o.stop(t + 2.3);
         } catch { /* sem som */ }
     }
     // Respiração guiada (Configurações): a tela escurece, o círculo cresce (inspire) e diminui (expire) a cada 4 s
@@ -212,12 +225,14 @@
     }
     function paraSilencio() {
         clearInterval(silencio); silencio = 0;
+        soltaSom();
         $("rotSilencio").textContent = "Iniciar 1 minuto de silêncio";
         if (!tela.hidden) { tela.hidden = true; $("rotSilencio").focus?.(); }
     }
     $("rotSilencio").addEventListener("click", () => {
         if (silencio) { paraSilencio(); return; }
         let resta = 60;
+        preparaBip();
         const b = $("rotSilencio");
         b.textContent = `Silêncio… ${resta}s (tocar para parar)`;
         if (cfg("respiracao") !== false) {
@@ -227,7 +242,7 @@
         }
         silencio = setInterval(() => {
             resta--;
-            if (resta <= 0) { paraSilencio(); sininho(); return; }
+            if (resta <= 0) { bip(); paraSilencio(); return; }
             b.textContent = `Silêncio… ${resta}s (tocar para parar)`;
             if (!tela.hidden) mostraSilencio(resta);
         }, 1000);

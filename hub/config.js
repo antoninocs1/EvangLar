@@ -17,6 +17,7 @@
         destacarPalavra: true,     // marca a palavra lida em voz alta
         destacarFrase: true,       // marca a frase lida em voz alta
         respiracao: true,          // respiração guiada no minuto de silêncio
+        bipSilencio: true,         // um bip suave no fim do minuto de silêncio
         duracao: 30,               // minutos previstos para o encontro (anel do cronômetro)
         vozPt: "", vozFr: "", vozEn: "", vozIt: "",      // nome da voz escolhida ("" = automática)
     };
