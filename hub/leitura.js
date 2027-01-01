@@ -125,8 +125,8 @@
     return html;
   }
 
-  // ---------- outro idioma: original francês (dados/evangile.js) e traduções inglesa (dados/gospel.js) e italiana (dados/vangelo.js) ----------
-  // Cada arquivo (uns 800 KB) só é baixado quando se pede o idioma (lista de idioma, teclas L / E / I).
+  // ---------- outro idioma: original francês (dados/evangile.js) e traduções inglesa (dados/gospel.js) e italiana (dados/vangelo.js) e a edição espanhola (dados/evangelio.js) ----------
+  // Cada arquivo (uns 800 KB) só é baixado quando se pede o idioma (lista de idioma, teclas L / E / I / H).
   const LINGUAS = {
     fr: {
       meta: 'evlar-frances', onde: 'no original em francês', arq: 'dados/evangile.js', carregando: 'Carregando o original…',
@@ -143,8 +143,13 @@
       erro: 'Não foi possível abrir o texto em italiano (sem internet?). Tente de novo.',
       pega: () => window.VANGELO || (typeof VANGELO !== 'undefined' ? VANGELO : null),
     },
+    es: {
+      meta: 'evlar-espanhol', onde: 'na edição em espanhol', arq: 'dados/evangelio.js', carregando: 'Cargando el español…',
+      erro: 'Não foi possível abrir o texto em espanhol (sem internet?). Tente de novo.',
+      pega: () => window.EVANGELIO || (typeof EVANGELIO !== 'undefined' ? EVANGELIO : null),
+    },
   };
-  const dados = { fr: LINGUAS.fr.pega(), en: LINGUAS.en.pega(), it: LINGUAS.it.pega() };
+  const dados = { fr: LINGUAS.fr.pega(), en: LINGUAS.en.pega(), it: LINGUAS.it.pega(), es: LINGUAS.es.pega() };
   const carregando = {};
   function carregaLingua(l) {
     if (dados[l]) return Promise.resolve(dados[l]);
@@ -255,6 +260,26 @@
         (cap.id === 'prefacio' ? 'della Prefazione' : cap.id === 'introducao' ? 'dell’Introduzione' : 'del ' + nome),
       fonte: '<p lang="it"><span class="ref-rotulo">Traduzione:</span> traduzione italiana fatta con l’intelligenza artificiale dall’originale francese di Allan Kardec (<em lang="fr">L’Évangile selon le Spiritisme</em>, 3ª edizione, 1866, di pubblico dominio); non è stata rivista.</p>',
     },
+    es: {
+      cap: 'Capítulo', prefacio: 'Prefacio', intro: 'Introducción', obra: 'El Evangelio según el Espiritismo',
+      INTRO: {
+        I: 'I. Objeto de esta obra',
+        II: 'II. Autoridad de la doctrina espiritista. Comprobación universal de la enseñanza de los espíritus',
+        III: 'III. Noticias históricas',
+        IV: 'IV. Sócrates y Platón, precursores de la idea cristiana y del Espiritismo',
+        resumo: 'Resumen de la doctrina de Sócrates y Platón',
+      },
+      GRUPOS: {
+        I: 'I. Oraciones generales', II: 'II. Oraciones para sí mismo', III: 'III. Oraciones para otro',
+        IV: 'IV. Oraciones para los que ya no están en la tierra', V: 'V. Oraciones para los enfermos y los obsesados',
+      },
+      partes: ['Colección de oraciones espiritistas', 'Prefacio', 'Introducción — Allan Kardec', 'Instrucciones de los espíritus', 'El Evangelio y los comentarios de Allan Kardec'],
+      itens: (s) => `${/\D/.test(s) ? 'núms.' : 'núm.'} ${s}`,
+      ref: 'Referencia:',
+      limite: (qual, cap, nome) => (qual === 'inicio' ? 'Inicio ' : 'Fin ') +
+        (cap.id === 'prefacio' ? 'del Prefacio' : cap.id === 'introducao' ? 'de la Introducción' : 'del ' + nome),
+      fonte: '<p lang="es"><span class="ref-rotulo">Texto:</span> edición en lengua española (Editorial Barcelona), obtenida por reconocimiento óptico (OCR) de un PDF y aún sin revisar; puede contener errores de reconocimiento.</p>',
+    },
   };
   function titulosOutra(secao, b, X, l) {
     const { cap, sec } = secao;
@@ -275,8 +300,8 @@
   }
   let idioma = store.get('idioma', 'pt');
   if (!LINGUAS[idioma]) idioma = 'pt';
-  // Lista de idioma (PT · Português / FR · Original / EN · English / IT · Italiano) na barra de ferramentas da leitura.
-  const ROTULOS = { pt: 'PT · Português', fr: 'FR · Original', en: 'EN · English', it: 'IT · Italiano' };
+  // Lista de idioma (PT · Português / FR · Original / EN · English / IT · Italiano / ES · Español) na barra de ferramentas da leitura.
+  const ROTULOS = { pt: 'PT · Português', fr: 'FR · Original', en: 'EN · English', it: 'IT · Italiano', es: 'ES · Español' };
   function atualizaBotaoIdioma() {
     const sel = $('selIdioma');
     if (!sel) return;
@@ -287,7 +312,7 @@
     });
     sel.value = idioma;
   }
-  // tecla L / E / I: liga o francês / inglês / italiano, ou volta ao português se já estiver nele
+  // tecla L / E / I / H: liga o francês / inglês / italiano / espanhol, ou volta ao português se já estiver nele
   function trocaIdioma(l) { defineIdioma(idioma === l ? 'pt' : l); }
   function defineIdioma(l) {
     if (idioma !== 'pt' && carregando[idioma] && !dados[idioma]) return;     // já está baixando
@@ -600,6 +625,7 @@
     else if (k === 'l' || k === 'L') trocaIdioma('fr');
     else if (k === 'e' || k === 'E') trocaIdioma('en');
     else if (k === 'i' || k === 'I') trocaIdioma('it');
+    else if (k === 'h' || k === 'H') trocaIdioma('es');
     else if (k === 'b' || k === 'B') voltar();
     else if (k === 'Escape' && document.body.classList.contains('tela-cheia')) telaCheia();
   });

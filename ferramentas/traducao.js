@@ -1,7 +1,10 @@
 // Junta as partes traduzidas por IA a partir do original francês (dados/evangile.js) num arquivo de dados
 // com as mesmas chaves:  en -> ferramentas/ingles/*.json   -> dados/gospel.js  (window.GOSPEL)
 //                        it -> ferramentas/italiano/*.json -> dados/vangelo.js (window.VANGELO)
-// Uso:  node ferramentas/traducao.js en|it            -> confere as partes e gera o arquivo de dados
+//                        es -> ferramentas/espanol/*.json  -> dados/evangelio.js (window.EVANGELIO)
+//                              (edição em espanhol, não traduzida do francês: os itens e as chaves são conferidos,
+//                               mas os parágrafos podem ser divididos de outro modo)
+// Uso:  node ferramentas/traducao.js en|it|es         -> confere as partes e gera o arquivo de dados
 //       node ferramentas/traducao.js partes DIR       -> grava em DIR o francês de cada parte (para traduzir)
 const fs = require('fs');
 const path = require('path');
@@ -14,6 +17,10 @@ const LINGUAS = {
   it: {
     pasta: 'italiano', arq: 'vangelo.js', nome: 'VANGELO',
     fonte: 'Il Vangelo secondo lo Spiritismo — Allan Kardec. Traduzione italiana fatta con l’intelligenza artificiale (non rivista) dalla 3ª edizione francese (1866), di pubblico dominio.',
+  },
+  es: {
+    pasta: 'espanol', arq: 'evangelio.js', nome: 'EVANGELIO', solto: true,
+    fonte: 'El Evangelio según el Espiritismo — Allan Kardec. Edición en lengua española (Editorial Barcelona), texto obtenido por reconocimiento óptico (OCR) de un PDF y sin revisar; puede contener errores.',
   },
 };
 const le = (f, nome) => { const w = {}; new Function('window', fs.readFileSync(f, 'utf8').replace('const ' + nome, 'window.' + nome))(w); return w[nome]; };
@@ -35,7 +42,7 @@ if (process.argv[2] === 'partes') {
 }
 
 const L = LINGUAS[process.argv[2]];
-if (!L) { console.error('Uso: node ferramentas/traducao.js en|it   ou   node ferramentas/traducao.js partes DIR'); process.exit(1); }
+if (!L) { console.error('Uso: node ferramentas/traducao.js en|it|es   ou   node ferramentas/traducao.js partes DIR'); process.exit(1); }
 const pasta = path.join(__dirname, L.pasta);
 const E = { fonte: L.fonte, prefacio: null, introducao: {}, capitulos: {}, titulos: {} };
 const faltam = [];
@@ -46,6 +53,7 @@ for (const [k, fr] of Object.entries(partes())) {
   // confere se a parte traduzida tem os mesmos itens e o mesmo número de parágrafos do francês
   const confere = (a, b, onde) => {
     if (Array.isArray(a)) {
+      if (L.solto) { if (!Array.isArray(b) || !b.length) throw new Error(`${k}: ${onde} vazio`); return; }
       if (!Array.isArray(b) || a.length !== b.length) throw new Error(`${k}: ${onde} tem ${b && b.length} parágrafos, o francês tem ${a.length}`);
       a.forEach((x, i) => { if ((x[0] === '§') !== (b[i][0] === '§')) throw new Error(`${k}: ${onde}[${i}] título (§) diferente`); });
     } else if (a && typeof a === 'object') {

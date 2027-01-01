@@ -2,7 +2,7 @@
 
 Aplicativo web (PWA) para o Evangelho no Lar: leituras de *O Evangelho Segundo o Espiritismo*, mensagens, orações e um roteiro guiado para a reunião em família.
 
-**Versão 1.048** · HTML, CSS e JavaScript puros · sem frameworks, sem dependências e sem etapa de build
+**Versão 1.050** · HTML, CSS e JavaScript puros · sem frameworks, sem dependências e sem etapa de build
 
 Site: [GitHub Pages](https://antoninocs1.github.io/EvangLar/) · [Vercel](https://evanglar1.vercel.app/)
 
@@ -47,7 +47,7 @@ O projeto não tem testes automatizados.
 | Área | Recursos | Código principal |
 |---|---|---|
 | Leitura | Sorteio sem repetição, leitura sequencial, voltar, escolha por capítulo e tema | `hub/leitura.js` |
-| Idiomas | Português, original francês, inglês e italiano (traduções feitas com IA, não revisadas) | `hub/leitura.js` |
+| Idiomas | Português, original francês, inglês e italiano (traduções feitas com IA, não revisadas) e a edição em espanhol (texto de PDF por OCR, não revisado) | `hub/leitura.js` |
 | Mensagens | Minutos de Sabedoria, Vida Feliz, Novo Testamento e frases, com mensagem do dia | `hub/mensagens.js`, `hub/frases.js` |
 | Orações | Listas de escolha, busca, salmos, oração conforme a hora | `hub/oracoes.js` |
 | Busca | Procura em todos os textos, sem diferenciar acentos nem maiúsculas | `hub/busca.js` |
@@ -71,7 +71,8 @@ EvangLar/
 ├── assets/                 imagens, ícones e a lista de escolha para celular
 ├── ferramentas/            scripts que geram os arquivos de dados/ e os ícones
 │   ├── ingles/             tradução inglesa, um JSON por parte do livro
-│   └── italiano/           tradução italiana, idem
+│   ├── italiano/           tradução italiana, idem
+│   └── espanol/            edição em espanhol (texto de PDF por OCR), idem
 └── scripts/
     └── bump-version.js     troca o número da versão em todos os lugares
 ```
@@ -100,7 +101,7 @@ Três dependências explicam boa parte dessa ordem:
 - `dados/frases.js` acrescenta listas ao objeto criado por `dados/mensagens.js`.
 - `hub/oracoes.js`, `roteiro.js`, `meu.js` e `progresso.js` usam `EVLAR_ACOES`, criado por `hub/acoes.js`.
 
-Os arquivos de idioma (`evangile.js`, `gospel.js`, `vangelo.js`) têm cerca de 800 KB cada e só são baixados quando a pessoa escolhe o idioma.
+Os arquivos de idioma (`evangile.js`, `gospel.js`, `vangelo.js`, `evangelio.js`) têm cerca de 800 KB cada e só são baixados quando a pessoa escolhe o idioma.
 
 ### Comunicação entre módulos
 
@@ -143,6 +144,7 @@ Todo o estilo do app fica em `hub/hub.css`, exceto o da lista de escolha (`asset
 | `evangelho.js` | O livro em português: 30 partes, 204 temas, 239 trechos | Gerado: `ferramentas/build.py` e `junta.js` |
 | `evangile.js` | Original francês (3ª edição, 1866) | Gerado: `ferramentas/frances.py` |
 | `gospel.js`, `vangelo.js` | Traduções inglesa e italiana | Edite os JSON de `ferramentas/` e rode `traducao.js` |
+| `evangelio.js` | Edição em espanhol (PDF com OCR, sem revisão) | Edite os JSON de `ferramentas/espanol/` e rode `node ferramentas/traducao.js es` |
 | `mensagens.js` | 288 de Minutos de Sabedoria e 200 de Vida Feliz | Gerado: `ferramentas/mensagens.js` |
 | `frases.js` | 169 do Novo Testamento e 91 frases | À mão |
 | `perguntas.js` | Perguntas para conversar, por capítulo | À mão |

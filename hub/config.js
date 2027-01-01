@@ -20,7 +20,7 @@
         respiracao: true,          // respiração guiada no minuto de silêncio
         bipSilencio: true,         // um bip suave no fim do minuto de silêncio
         duracao: 30,               // minutos previstos para o encontro (anel do cronômetro)
-        vozPt: "", vozFr: "", vozEn: "", vozIt: "",      // nome da voz escolhida ("" = automática)
+        vozPt: "", vozFr: "", vozEn: "", vozIt: "", vozEs: "",      // nome da voz escolhida ("" = automática)
     };
     const le = () => { try { return JSON.parse(localStorage.getItem("evlar.config") || "{}") || {}; } catch { return {}; } };
     let cfg = { ...PADRAO, ...le() };
