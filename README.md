@@ -2,7 +2,7 @@
 
 Aplicativo web (PWA) para o Evangelho no Lar: leituras de *O Evangelho Segundo o Espiritismo*, mensagens, orações e um roteiro guiado para a reunião em família.
 
-**Versão 1.050** · HTML, CSS e JavaScript puros · sem frameworks, sem dependências e sem etapa de build
+**Versão 1.051** · HTML, CSS e JavaScript puros · sem frameworks, sem dependências e sem etapa de build
 
 Site: [GitHub Pages](https://antoninocs1.github.io/EvangLar/) · [Vercel](https://evanglar1.vercel.app/)
 
